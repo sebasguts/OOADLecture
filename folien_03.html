@@ -882,55 +882,57 @@ class Bestellung:
 
 ---
 
-## Architekturentscheidung: Wo speichern wir unsere Daten?
+## Modularitäts-Fallstudie: Entkopplung von Fachlogik und Datenspeicherung
+
+Ein zentraler Prüfstein für modulare Softwarearchitektur ist die Frage: **Wie unabhängig ist unsere Fachlogik von technischer Infrastruktur?**
 
 | Speicher-Alternative | Vorteile (+) | Nachteile (–) |
 | :--- | :--- | :--- |
-| **1. In-Memory (`dict` im RAM)** | Sehr schnell (`< 1 ms`), kein Setup nötig, gut geeignet für Unit-Tests. | Bei Programmende gehen alle Daten verloren. |
+| **1. In-Memory (`dict` im RAM)** | Extrem schnell (< 1 ms), kein Setup nötig, ideal für isolierte Unit-Tests. | Bei Programmende gehen alle Daten verloren. |
 | **2. Lokale Datei (JSON / CSV)** | Einfach lesbar, Daten bleiben nach Neustart erhalten. | Langsam bei großen Datenmengen; Konflikte bei gleichzeitigem Schreibzugriff. |
-| **3. SQL-Datenbank (SQLite / Postgres)** | Transaktionssicher bei gleichzeitigem Zugriff, skaliert für große Datenmengen. | Höherer Einrichtungsaufwand; macht Unit-Tests langsamer. |
-| **4. Cloud-Storage** | Automatische Backups, von mehreren Servern erreichbar. | Erfordert Netzwerkverbindung; laufende Kosten. |
+| **3. SQL-Datenbank (SQLite / Postgres)** | Transaktionssicher (ACID) bei parallelem Zugriff, skaliert für große Datenmengen. | Setup-Aufwand; verlangsamt Unit-Tests durch I/O- und Tabellen-Overhead. |
+| **4. Cloud-Storage** | Automatische Backups, verteilt von mehreren Servern erreichbar. | Erfordert Netzwerkverbindung; Latenz & laufende Betriebskosten. |
 
 <div class="col-card" style="margin-top: 12px; font-size: 0.84em;">
 
-**Konsequenz für die Architektur:** Für schnelle automatisierte Unit-Tests benötigen wir **In-Memory**, für den Produktivbetrieb dagegen eine **SQL-Datenbank**. Die Fachlogik sollte daher so entworfen werden, dass sich die Speichertechnik austauschen lässt, ohne den Fachcode zu ändern.
+**Die modulare Herausforderung:** Im Entwicklungs- und Testalltag wollen wir **In-Memory** (Null Wartezeit, keine externe DB). Im Produktivbetrieb brauchen wir eine **SQL-Datenbank**. Ein sauberes modulares Design zeichnet sich dadurch aus, dass sich die Speichertechnologie **ohne Änderung einer einzigen Zeile Fachlogik** austauschen lässt.
 
 </div>
 
 ---
 
-## Klassische Schichtenarchitektur & die „Datenbank-Dominanz“
+## Die Falle der „Datenbank-Dominanz“: Wenn Datenmodelle die Modularität zerstören
 
 <div class="two-cols">
 <div class="col">
 
-### Die 3 klassischen Schichten:
-1. **Präsentation (Oben – UI / API):** Nimmt Benutzereingaben entgegen.
-2. **Geschäftslogik (Mitte – Fachmodule):** `BestellService`, `LagerService`.
-3. **Datenzugriff (Unten – Datenbank):** Speichert Daten per SQL.
+### Was bedeutet „Datenbank-Dominanz“?
+In klassischen Entwürfen steht die Datenbank im Mittelpunkt des Denkens: Man beginnt mit SQL-Tabellen und Foreign Keys, woraufhin die Fachlogik direkt auf DB-Verbindungen und ORM-Modelle aufbaut.
 
-### Das Problem dieser Struktur:
-Die Abhängigkeiten (`import`) verlaufen **von oben nach unten**:
-* Die **`Geschäftslogik` importiert direkt die `Datenbank`**.
-* **Folge:** Die Fachlogik ist eng an die SQL-Datenbank gekoppelt und lässt sich nicht isoliert im Arbeitsspeicher testen.
+### Warum das die Modularität zerstört:
+1. **Engste technische Kopplung:** Die Geschäftslogik (`BestellService`) importiert SQL-Bibliotheken oder ORMs direkt.
+2. **Keine isolierten Modul-Tests:** Fachlogik kann nicht ohne laufende Test-Datenbank getestet werden. Tests werden langsam und instabil.
+3. **Leaky Abstraction:** Technische Details (SQL-Datentypen, Tabellen-IDs, Nullable-Spalten) sickern tief in fachliche Domänenobjekte ein.
+
+> **Modulares Ziel:** Das Fachmodul muss das **autonome Zentrum** sein. Persistenz ist nur ein austauschbares technisches Detail am Rand!
 
 </div>
 <div class="col">
 
 ```mermaid
 flowchart TD
-    subgraph Layer3["1. Präsentation (Oben)"]
+    subgraph Layer3["1. Präsentation (UI / API)"]
         UI["Webshop UI / Kasse"]
     end
-    subgraph Layer2["2. Geschäftslogik (Mitte)"]
+    subgraph Layer2["2. Geschäftslogik (Fachmodule)"]
         Service["BestellService & LagerService"]
     end
-    subgraph Layer1["3. Datenzugriff (Unten)"]
+    subgraph Layer1["3. Datenzugriff (Infrastruktur)"]
         SQL["SQLite / PostgreSQL"]
     end
     
     UI -->|"ruft auf"| Service
-    Service -->|"hängt direkt ab von"| SQL
+    Service -->|"hängt direkt ab von (Kopplung!)"| SQL
     
     style Layer3 fill:#e3f2fd,stroke:#1565c0
     style Layer2 fill:#e8f5e9,stroke:#2e7d32
@@ -947,38 +949,42 @@ flowchart TD
 <div class="two-cols">
 <div class="col">
 
-Wir kehren die Abhängigkeitsrichtung mithilfe des **Dependency Inversion Principle (SOLID)** um:
+### Was bedeutet „Hexagonale Architektur“?
+Alistair Cockburn wählte die Metapher des **Hexagons (Sechsecks)**, um mit der vertikalen Schichten-Hierarchie (oben vs. unten) zu brechen:
+* **Kein Oben und Unten:** Es gibt nur ein **Innen (reine Domäne)** und ein **Außen (technische Umwelt)**.
+* **Das Hexagon als Metapher:** Ein Sechseck hat mehrere Kanten – jede Kante steht für einen **Port** (Ein-/Ausgang), an den verschiedene **Adapter** (Stecker) gesteckt werden können.
 
-1. **Innen: Fachlogik (Domäne)**  
-   Kennt nur Fachklassen (`Bestellung`, `Artikel`, `Geldbetrag`) und keinen Datenbank-Code.
-2. **Der Port = Die Schnittstelle (`typing.Protocol`)**  
-   Die Fachlogik definiert als Interface, welche Methoden ein Speicher bereitstellen muss (`speichere(b)` und `lade(id)`).
-3. **Der Adapter = Die technische Umsetzung (Außen)**  
-   * **Adapter A (`InMemoryAdapter`):** Speichert im RAM-`dict` (für Tests).
-   * **Adapter B (`SqliteAdapter`):** Speichert in SQLite (für den Betrieb).
+### Das Prinzip der Modularisierung:
+1. **Innen (Kern / Domäne):**  
+   Kennt ausschließlich Fachregeln (`Bestellung`, `Geldbetrag`). Weiß weder von SQL noch von HTTP oder JSON.
+2. **Der Port (Schnittstelle, z. B. `Protocol`):**  
+   Die Domäne definiert ihren eigenen Wunsch-Vertrag: *„Ich brauche jemanden, der `speichere(b)` und `lade(id)` anbietet.“*
+3. **Die Adapter (Außen am Hexagon):**  
+   * **`InMemoryAdapter`:** Stecker für schnelle RAM-Unit-Tests.
+   * **`SqliteAdapter`:** Stecker für dauerhafte Speicherung per SQL.
 
 </div>
 <div class="col">
 
 ```mermaid
 flowchart TD
-    subgraph Innen["INNEN: Fachlogik"]
+    subgraph Innen["INNEN: Kern / Domäne (Hexagon)"]
         Service["BestellService"] --> Port["Port (Schnittstelle)<br/>&lt;&lt;Protocol&gt;&gt; BestellSpeicherPort"]
     end
 
-    subgraph Aussen["AUSSEN: Technik-Adapter"]
+    subgraph Aussen["AUSSEN: Technische Adapter"]
         AdaptMem["Adapter 1: InMemory"]
         AdaptSQL["Adapter 2: SqliteDB"]
     end
 
-    AdaptMem -.->|implementiert| Port
-    AdaptSQL -.->|implementiert| Port
+    AdaptMem -.->|erfüllt Vertrag| Port
+    AdaptSQL -.->|erfüllt Vertrag| Port
 
     style Innen fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
     style Aussen fill:#f8fafc,stroke:#64748b,stroke-dasharray: 5 5
 ```
 
-> **Prinzip:** Die Datenbank-Adapter hängen von der Schnittstelle der Fachlogik ab – nicht umgekehrt.
+> **Architektur-Gewinn:** Abhängigkeitsumkehr (Dependency Inversion). Die Adapter hängen von der Schnittstelle der Domäne ab – nicht umgekehrt!
 
 </div>
 </div>

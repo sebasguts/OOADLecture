@@ -326,7 +326,7 @@
                 </div>
                 <div class="header-title" style="margin-top: 12px;">
                     <h1>Modul 4: Aspekte, Entwurfsmuster & Funktionale Programmierung</h1>
-                    <p>Alle 29 Folien auf einer Seite – Zum Lesen, Lernen und als PDF drucken</p>
+                    <p>Alle 31 Folien auf einer Seite – Zum Lesen, Lernen und als PDF drucken</p>
                 </div>
             </div>
             <div>
@@ -337,7 +337,7 @@
         <main>
             
         <article class="slide-card" id="folie-1">
-            <div class="slide-badge">Folie 1 / 29</div>
+            <div class="slide-badge">Folie 1 / 31</div>
             <div class="slide-content">
                 <h1>Objektorientierte Analyse &amp; Design</h1>
 <h2>Modul 4: Aspekte, Entwurfsmuster &amp; Funktionales Design</h2>
@@ -345,7 +345,7 @@
             </div>
         </article>
         <article class="slide-card" id="folie-2">
-            <div class="slide-badge">Folie 2 / 29</div>
+            <div class="slide-badge">Folie 2 / 31</div>
             <div class="slide-content">
                 <h3>Präzise Lernziele</h3>
 <div class="two-cols">
@@ -353,12 +353,12 @@
 
 <div class="col-card">
 
-<h4>Teil 1: Aspekte &amp; Entwurfsmuster</h4>
+<h4>Teil 1: Aspekte &amp; Ereignisgesteuerte Entkopplung</h4>
 <ol>
-<li><strong>Querschneidende Belange analysieren:</strong> Die Gefahren von <em>Code Tangling</em> (Verfilzung) und <em>Code Scattering</em> (Verstreuung) im Softwareentwurf identifizieren.</li>
-<li><strong>Aspekte im Klassendiagramm modellieren:</strong> Aspekte mit dem Stereotyp <code>&lt;&lt;aspect&gt;&gt;</code>, Pointcuts und Abhängigkeitspfeilen dokumentieren.</li>
-<li><strong>Aspekte mit Python-Decorators umsetzen:</strong> Querschneidende Funktionen (Logging, Caching, Resilienz mit <code>@retry_with_backoff</code>) sauber von der Fachlogik trennen.</li>
-<li><strong>Ereignisgesteuerte Entkopplung realisieren:</strong> Das <em>Observer Pattern</em> verstehen und einen typsicheren <code>EventBus</code> für lose gekoppelte Modulkommunikation implementieren.</li>
+<li><strong>Querschneidende Belange analysieren:</strong> Die Probleme von <em>Code Tangling</em> (Verfilzung) und <em>Code Scattering</em> (Verstreuung) im Softwareentwurf erkennen.</li>
+<li><strong>Aspekte im Klassendiagramm modellieren:</strong> Aspekte mit dem Stereotyp <code>&lt;&lt;aspect&gt;&gt;</code>, Joinpoints und Abhängigkeitspfeilen darstellen.</li>
+<li><strong>Aspekte mit Python-Decorators umsetzen:</strong> Querschnittsaufgaben (<code>@measure_time</code>, <code>@retry_with_backoff</code>) von der Fachlogik trennen und gezielt stapeln (<em>Stacking</em>).</li>
+<li><strong>Lose Kopplung über Events realisieren:</strong> Das <em>Observer Pattern</em> verstehen und einen typsicheren <code>EventBus</code> zur Entkopplung von Modulen implementieren.</li>
 </ol>
 </div>
 
@@ -369,11 +369,10 @@
 
 <h4>Teil 2: Funktionales Design &amp; Pattern Matching</h4>
 <ol start="5">
-<li><strong>Mathematischer Funktionsbegriff &amp; Immutability:</strong> Pure Functions ohne Seiteneffekte und unveränderliche Datenstrukturen einsetzen.</li>
-<li><strong>Typensystem im Funktionalen Design:</strong> Primitive Typen, Produkt-Typen (Tupel), Union-Typen und Listen für Geschäftsobjekte definieren.</li>
-<li><strong>Higher-Order Functions &amp; Currying:</strong> Funktionen als First-Class Citizens (Daten) übergeben, spezialisieren und partiell applizieren.</li>
-<li><strong>Datenflüsse &amp; Pipelines entwerfen:</strong> Programme als gerichtete Sequenz seiteneffektfreier Funktionsboxen modellieren.</li>
-<li><strong>Structural Pattern Matching beherrschen:</strong> <code>match/case</code> gezielt gegen fehleranfälliges <code>isinstance</code>-Spaghetti abgrenzen und anwenden.</li>
+<li><strong>Pure Functions &amp; Immutability anwenden:</strong> Seiteneffektfreie Funktionen und unveränderliche Datenstrukturen (<code>frozen=True</code>, <code>replace</code>) zur Vermeidung von Aliasing-Bugs einsetzen.</li>
+<li><strong>Algebraische Datentypen modellieren:</strong> Produkt-Typen (<code>NamedTuple</code>), Union-Typen (<code>|</code>) und Totale Funktionen für robuste Geschäftslogik definieren.</li>
+<li><strong>Higher-Order Functions &amp; Pipelines bauen:</strong> Funktionen als Daten (<em>First-Class Citizens</em>, Closures, <code>partial</code>) in deklarativen Datenflüssen kombinieren.</li>
+<li><strong>Pattern Matching &amp; Synthese beherrschen:</strong> <code>match/case</code> mit Guards einsetzen und OOP mit funktionalem Design (<em>Functional Core, Imperative Shell</em>) verbinden.</li>
 </ol>
 </div>
 
@@ -383,7 +382,7 @@
             </div>
         </article>
         <article class="slide-card" id="folie-3">
-            <div class="slide-badge">Folie 3 / 29</div>
+            <div class="slide-badge">Folie 3 / 31</div>
             <div class="slide-content">
                 <h3>Agenda</h3>
 <div class="two-cols">
@@ -391,15 +390,13 @@
 
 <h4>Teil 1: Aspekte &amp; Cross-Cutting Concerns</h4>
 <ol>
-<li><strong>Das Problem:</strong> Code Tangling &amp; Code Scattering</li>
-<li><strong>Die Lösung:</strong> Aspektorientierte Programmierung (AOP)</li>
-<li><strong>UML-Modellierung:</strong> Aspekte im Klassendiagramm</li>
-<li><strong>Grundlage in Python:</strong> Funktionen als Objekte (<em>First-Class Citizens</em>)</li>
-<li><strong>Python Decorators verstehen:</strong> Das Zwiebelschalen-Prinzip (<code>@measure_time</code>)</li>
-<li><strong>Praxisbeispiel Resilienz:</strong> Der <code>@retry_with_backoff</code>-Decorator</li>
+<li><strong>Das Problem:</strong> Querschneidende Belange, Tangling &amp; Scattering</li>
+<li><strong>Die Lösung:</strong> Aspektorientierte Programmierung (AOP) &amp; UML (<code>&lt;&lt;aspect&gt;&gt;</code>)</li>
+<li><strong>Grundlage in Python:</strong> Funktionen als Objekte (<em>First-Class Citizens</em> &amp; <code>lambda</code>)</li>
+<li><strong>Python Decorators:</strong> <code>@measure_time</code>, <code>@retry_with_backoff</code> &amp; Stacking</li>
 </ol>
 <h4>Teil 2: Ereignissteuerung &amp; Entwurfsmuster</h4>
-<ol start="7">
+<ol start="5">
 <li><strong>Das Observer Pattern:</strong> Lose Kopplung zwischen den Modulen aus Modul 3</li>
 <li><strong>Implementierung:</strong> Ein typsicherer <code>EventBus</code> in Python</li>
 </ol>
@@ -407,61 +404,48 @@
 <div class="col">
 
 <h4>Teil 3: Funktionales Design, Typen &amp; Datenflüsse</h4>
-<ol start="8">
-<li><strong>Warum Funktionales Design?</strong> Mutability &amp; Seiteneffekte</li>
-<li><strong>Mathematische Funktionen:</strong> Pure Functions &amp; Immutability</li>
-<li><strong>Typen:</strong> Primitive Typen &amp; Produkt-Typen (Tupel)</li>
-<li><strong>Typen:</strong> Union-Typen &amp; Listen</li>
-<li><strong>Funktionstypen &amp; Vollständigkeit</strong></li>
-<li><strong>Higher-Order Functions:</strong> Funktionen als Daten</li>
-<li><strong>Currying &amp; Partielle Applikation</strong></li>
-<li><strong>Ada&#39;s Blumenladen:</strong> Datenfluss mit Daten- &amp; Funktionsboxen</li>
-<li><strong>Datenstrom-Verarbeitung:</strong> Pipelines in modernem Python</li>
+<ol start="7">
+<li><strong>Warum Funktionales Design?</strong> Der Mutability- &amp; Aliasing-Bug</li>
+<li><strong>Grundprinzipien:</strong> Pure Functions (Seiteneffektfreiheit) &amp; Immutability</li>
+<li><strong>Typensystem:</strong> Produkt-Typen (<code>NamedTuple</code>), Union-Typen (<code>|</code>) &amp; Totale Funktionen</li>
+<li><strong>Funktionen höherer Ordnung:</strong> Closures („Rucksack“) &amp; <code>functools.partial</code></li>
+<li><strong>Funktionaler Datenfluss:</strong> Pipelines (<code>map</code>, <code>filter</code>, Comprehensions) &amp; Synthese</li>
 </ol>
-<h4>Teil 4: Pattern Matching &amp; Synthese</h4>
-<ol start="17">
-<li><strong>Das Gegenbeispiel:</strong> Spaghetti-<code>if/isinstance</code> (Anti-Pattern)</li>
-<li><strong>Die Lösung:</strong> Structural Pattern Matching (<code>match/case</code>)</li>
-<li><strong>Zusammenfassung &amp; Reflexionsfragen</strong></li>
+<h4>Teil 4: Pattern Matching &amp; Architektur-Synthese</h4>
+<ol start="12">
+<li><strong>Structural Pattern Matching:</strong> <code>match/case</code> mit Destructuring &amp; Guards (<code>if</code>)</li>
+<li><strong>Architektur-Synthese:</strong> Wann nutze ich OOP, wann Funktionales Design?</li>
 </ol>
 </div>
 </div>
-
 
             </div>
         </article>
         <article class="slide-card" id="folie-4">
-            <div class="slide-badge">Folie 4 / 29</div>
+            <div class="slide-badge">Folie 4 / 31</div>
             <div class="slide-content">
-                <h3>Einordnung in die Vorlesung: Von Modulen zu Aspekten &amp; Funktionalen Mustern</h3>
+                <h3>Einordnung in die Vorlesung: Der rote Faden aus Modul 3</h3>
 <div class="two-cols">
 <div class="col">
 
 <h3>Rückblick auf Modul 3:</h3>
-<ul>
-<li>Wir haben saubere Packages, Ports und Adapter geschaffen.</li>
-</ul>
-<h3>Das neue Problem:</h3>
-<ul>
-<li>Was passiert mit Querschnittsaufgaben wie <strong>Logging, Caching, Retry oder Performance-Messung</strong>?</li>
-<li>Wenn wir diesen Hilfscode in jeden Service schreiben, verletzen wir erneut das Single Responsibility Principle!</li>
-<li><strong>Ziel dieses Moduls:</strong><ul>
-<li>Aspektorientierte Programmierung (Dekoratoren in Python).</li>
-<li>Observer-Pattern (<code>EventBus</code>) zur Entkopplung.</li>
-<li>Funktionale Programmierung &amp; Pattern Matching (<code>match/case</code>).</li>
-</ul>
-</li>
-</ul>
+<p>Wir haben Adas System in fachliche Module (<code>verkauf</code>, <code>lager</code>, <code>logistik</code>, <code>common</code>) geschnitten und die Datenbank über Ports &amp; Adapters abgetrennt.</p>
+<h3>Welche drei Probleme sind noch offen?</h3>
+<ol>
+<li><strong>Technischer Hilfscode in jeder Methode:</strong><br>Zeitmessung, Logging und Netzwerk-Retries verschmutzen unsere Fachklassen → <strong>Teil 1: Aspekte &amp; Decorators</strong>.</li>
+<li><strong>Direkte Kopplung zwischen Fachmodulen:</strong><br>Wenn <code>verkauf</code> nach einer Zahlung direkt <code>lager</code> und <code>logistik</code> aufruft, kleben die Module wieder aneinander → <strong>Teil 2: Observer &amp; <code>EventBus</code></strong>.</li>
+<li><strong>Gefährliche Zustandsänderungen bei Events &amp; Berechnungen:</strong><br>Wenn mehrere Module dasselbe Event- oder Preis-Objekt verarbeiten, führen nachträgliche Änderungen zu schwer auffindbaren Fehlern → <strong>Teil 3 &amp; 4: Funktionales Design &amp; Pattern Matching</strong>.</li>
+</ol>
 </div>
 <div class="col">
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M3 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M4 fill:#9b59b6,stroke:#8e44ad,stroke-width:3px,color:#fff
@@ -472,26 +456,25 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-5">
-            <div class="slide-badge">Folie 5 / 29</div>
+            <div class="slide-badge">Folie 5 / 31</div>
             <div class="slide-content">
-                <h3>Das Problem: Querschneidende Belange</h3>
+                <h3>Das Problem: Querschneidende Belange (Cross-Cutting Concerns)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>In jedem Softwaresystem gibt es zwei Arten von Code:</p>
+<p>In jedem größeren Softwaresystem begegnen uns zwei Arten von Anforderungen:</p>
 <h4>1. Fachlogik (Core Concerns)</h4>
 <ul>
-<li>Das eigentliche Geschäftsziel: &quot;Bestellung aufgeben&quot;, &quot;Pflanze gießen&quot;, &quot;Lagerbestand prüfen&quot;.</li>
-<li>Gehört klar in eine bestimmte Fachklasse (<code>BestellService</code>).</li>
+<li>Das eigentliche fachliche Ziel eines Moduls: <em>„Bestellung aufgeben“</em>, <em>„Lagerbestand prüfen“</em>, <em>„Workshop-Platz reservieren“</em>.</li>
+<li>Gehört eindeutig in eine zuständige Fachklasse (<code>BestellService</code>, <code>LagerService</code>).</li>
 </ul>
 <h4>2. Querschneidende Belange (Cross-Cutting Concerns)</h4>
 <ul>
-<li>Aufgaben, die <strong>in fast jedem Modul</strong> gebraucht werden:<ul>
-<li>Logging &amp; Audit-Trails</li>
-<li>Caching von Datenbank-Abfragen</li>
-<li>Performance-Messung</li>
-<li>Sicherheits- &amp; Authentifizierungsprüfungen</li>
-<li>Fehlerbehandlung &amp; Retries</li>
+<li>Technische Aufgaben, die <strong>quer durch fast alle Module</strong> benötigt werden:<ul>
+<li><strong>Logging &amp; Audit-Trails</strong> (Wer hat wann welche Methode aufgerufen?)</li>
+<li><strong>Performance-Messung</strong> (Wie lange dauert der Aufruf?)</li>
+<li><strong>Resilienz &amp; Retries</strong> (Automatische Wiederholung bei kurzen Netzwerkausfällen)</li>
+<li><strong>Caching &amp; Autorisierungsprüfungen</strong></li>
 </ul>
 </li>
 </ul>
@@ -500,11 +483,11 @@ flowchart TD
 
 <div class="col-card">
 
-<h4>Die Alltagsanalogie: <em>Salz in der Küche</em></h4>
+<h4>Anschauliche Analogie: <em>Kochen vs. Hygiene in der Küche</em></h4>
 <ul>
-<li>Ein Koch kocht Pasta, brät Steak oder backt Brot (das sind die <strong>Fachgerichte</strong>).</li>
-<li>Aber in <strong>jedem einzelnen Gericht</strong> braucht er Salz, Pfeffer und eine saubere Arbeitsplatte.</li>
-<li><em>Das Problem:</em> Wenn das Würzen und Putzen 80 % der Rezeptbeschreibung ausmacht, geht das eigentliche Kochen unter!</li>
+<li>In einem Restaurant bereitet eine Station Pasta zu, eine andere Steaks und eine dritte Desserts (das sind die <strong>Fachmodule</strong>).</li>
+<li>An <strong>jeder einzelnen Station</strong> gelten jedoch dieselben Querschnittsregeln: Hände desinfizieren, Temperatur protokollieren, Arbeitsfläche reinigen.</li>
+<li><strong>Das Problem im Code:</strong> Wenn in jedem Rezept zu 80 % Hygiene- und Protokollvorschriften stehen, findet man die eigentlichen Kochschritte kaum noch wieder.</li>
 </ul>
 </div>
 
@@ -514,29 +497,31 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-6">
-            <div class="slide-badge">Folie 6 / 29</div>
+            <div class="slide-badge">Folie 6 / 31</div>
             <div class="slide-content">
-                <h3>Die Zwillingsprobleme: Tangling &amp; Scattering</h3>
+                <h3>Die Zwillingsprobleme: Code Tangling &amp; Code Scattering</h3>
 <div class="two-cols">
 <div class="col">
 
 <div class="col-card">
 
 <h4>1. Code Tangling (Verfilzung)</h4>
-<p>Fachlicher Code wird von technischem Hilfscode überwuchert.<br>Die Kernlogik ist kaum noch erkennbar!</p>
-<pre><code class="language-python"># ❌ Verfilzte Methode (Tangling):
-def bestelle_pflanze(id: str, kunde: str):
-    log.info(&quot;Start Bestellung&quot;)       # Logging
-    t0 = time.time()                   # Timing
-    if not auth.is_logged_in(kunde):   # Sicherheit
-        raise AuthError()
-    # 2 Zeilen eigentliche Fachlogik:
-    item = db.get(id)
-    order = db.create_order(item)
-    
-    cache.set(f&quot;order:{order.id}&quot;, order) # Caching
-    metrics.record(&quot;order_time&quot;, time.time() - t0)
-    return order
+<p>In einer einzelnen Methode vermischt sich die Fachlogik mit vielen Zeilen technischem Hilfscode:</p>
+<pre><code class="language-python"># Negativbeispiel: Verfilzte Methode (Tangling)
+def bestelle_pflanze(art_nr: str, kunde_id: str):
+    log.info(f&quot;Start: {art_nr}&quot;)          # 1. Logging
+    t0 = time.perf_counter()              # 2. Zeitmessung
+    if not auth.ist_eingeloggt(kunde_id): # 3. Sicherheit
+        raise PermissionError(&quot;Nicht eingeloggt&quot;)
+
+    # --- Eigentliche Fachlogik (nur 2 Zeilen!) ---
+    artikel = katalog.lade(art_nr)
+    bestellung = verkauf.erzeuge_auftrag(artikel, kunde_id)
+    # ---------------------------------------------
+
+    dauer = time.perf_counter() - t0       # 4. Zeitmessung
+    metrics.record(&quot;order_ms&quot;, dauer)
+    return bestellung
 </code></pre>
 </div>
 
@@ -546,10 +531,11 @@ def bestelle_pflanze(id: str, kunde: str):
 <div class="col-card">
 
 <h4>2. Code Scattering (Verstreuung)</h4>
-<p>Derselbe Logging-, Caching- oder Sicherheits-Code ist redundant über 30 Klassen im ganzen Projekt verstreut.</p>
+<p>Derselbe technische Code für Logging, Zeitmessung oder Fehlerwiederholung wird per Copy &amp; Paste über 30 Klassen im gesamten Projekt verteilt.</p>
 <ul>
-<li><strong>Wartungs-Albtraum:</strong><br>Ändert sich das Logging-Format oder der Cache-Server, müssen <strong>alle 30 Klassen manuell angefasst</strong> werden!</li>
-<li><strong>Vergesslichkeit:</strong><br>Ein Entwickler vergisst in einer neuen Methode den Try-Catch-Block ⇒ System stürzt ab.</li>
+<li><strong>Hoher Wartungsaufwand (Verstoß gegen DRY – Don&#39;t Repeat Yourself):</strong><br>Ändert sich das Format des Loggers oder die Metrik-Bibliothek, müssen <strong>alle 30 Klassen manuell angepasst</strong> werden.</li>
+<li><strong>Verstoß gegen das Single Responsibility Principle (Modul 1):</strong><br>Der <code>BestellService</code> hat plötzlich mehrere Gründe zur Änderung (Fachregel geändert <em>oder</em> Logging-Technik geändert).</li>
+<li><strong>Fehleranfälligkeit:</strong><br>Wird der Schutz-Code in einer neuen Methode vergessen, verhält sich das System inkonsistent.</li>
 </ul>
 </div>
 
@@ -559,42 +545,42 @@ def bestelle_pflanze(id: str, kunde: str):
             </div>
         </article>
         <article class="slide-card" id="folie-7">
-            <div class="slide-badge">Folie 7 / 29</div>
+            <div class="slide-badge">Folie 7 / 31</div>
             <div class="slide-content">
-                <h3>Die Lösung: Aspektorientierte Programmierung</h3>
+                <h3>Die Lösung: Aspektorientierte Programmierung (AOP)</h3>
 <div class="two-cols">
 <div class="col">
 
 <blockquote>
-<p><strong>Aspektorientierte Programmierung (AOP)</strong> trennt querschneidende Belange (Aspekte) sauber von der fachlichen Geschäftslogik.</p>
+<p><strong>Aspektorientierte Programmierung (AOP)</strong> trennt querschneidende technische Belange (<strong>Aspekte</strong>) modular von der fachlichen Geschäftslogik.</p>
 </blockquote>
 <ul>
-<li><strong>Reiner Fachcode:</strong> Fachklassen kümmern sich zu 100 % um ihr Geschäftsziel.</li>
-<li><strong>Zentrale Definition:</strong> Jeder Aspekt (z. B. Logging, Caching) existiert genau einmal.</li>
-<li><strong>Automatisches Einweben:</strong> Das System fügt den Aspekt zur Laufzeit oder Übersetzungszeit vor/nach der Zielmethode ein.</li>
-<li><strong>In Python:</strong> Wir nutzen dafür das mächtige Sprachmittel der <strong>Decorators</strong>!</li>
+<li><strong>Fokussierter Fachcode:</strong> Fachklassen enthalten ausschließlich ihre fachlichen Regeln.</li>
+<li><strong>Zentrale Definition:</strong> Jeder Aspekt (z. B. Zeitmessung, Retry) wird an <strong>einer einzigen Stelle</strong> programmiert und getestet.</li>
+<li><strong>Deklaratives Verbinden:</strong> Der Aspekt wird von außen wie eine Hülle um die gewünschte Zielmethode gelegt.</li>
+<li><strong>Umsetzung in Python:</strong> Python bietet dafür ein direkt eingebautes Sprachmittel – <strong>Decorators (<code>@</code>)</strong>.</li>
 </ul>
 </div>
 <div class="col">
 
 <div class="mermaid">
 flowchart TD
-    subgraph Fachlogik["Reine Fachlogik"]
-        M1["BestellService"]
-        M2["LagerService"]
-        M3["ZahlungsService"]
+    subgraph Fachlogik[&quot;Reine Fachlogik&quot;]
+        M1[&quot;BestellService&quot;]
+        M2[&quot;LagerService&quot;]
+        M3[&quot;GrosshaendlerClient&quot;]
     end
     
-    subgraph Aspekte["Zentrale Aspekte"]
-        C1["@audit_log"]
-        C2["@cached"]
-        C3["@retry_on_<br/>failure"]
+    subgraph Aspekte[&quot;Zentrale Aspekte (Decorators)&quot;]
+        C1[&quot;@audit_log&quot;]
+        C2[&quot;@measure_time&quot;]
+        C3[&quot;@retry_with_backoff&quot;]
     end
 
-    C1 -.-> M1
-    C1 -.-> M2
-    C2 -.-> M1
-    C3 -.-> M3
+    C1 -.-&gt;|umhüllt| M1
+    C1 -.-&gt;|umhüllt| M2
+    C2 -.-&gt;|umhüllt| M1
+    C3 -.-&gt;|umhüllt| M3
 </div>
 </div>
 </div>
@@ -602,43 +588,42 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-8">
-            <div class="slide-badge">Folie 8 / 29</div>
+            <div class="slide-badge">Folie 8 / 31</div>
             <div class="slide-content">
-                <h3>Aspekte im UML-Klassendiagramm modellieren</h3>
+                <h3>Aspekte im UML-Klassendiagramm modellieren (<code>&lt;&lt;aspect&gt;&gt;</code>)</h3>
 <div class="two-cols">
 <div class="col">
 
-<h4>Das Entwurfs-Dilemma bei Aspekten:</h4>
-<p>Da ein Aspekt im Hintergrund agiert (die Fachklasse ruft ihn im eigenen Code gar nicht selbst auf), ist er im normalen Klassendiagramm leicht zu übersehen!</p>
-<h4>Fachbegriffe einfach erklärt:</h4>
-<ul>
-<li><strong>Joinpoint (Einhängepunkt):</strong> Die konkrete Methode im Fachcode, bei der eingegriffen wird (z. B. <code>erstelleBestellung</code>).</li>
-<li><strong>Pointcut (Auswahlregel):</strong> Die Regel, <em>welche</em> Methoden überwacht werden sollen.</li>
-<li><strong>Advice (Zusatzaktion):</strong> <em>Was</em> und <em>wann</em> der Aspekt etwas tut (<code>before</code> = vorher, <code>after</code> = nachher, <code>around</code> = drumherum).</li>
-<li><strong>UML-Notation:</strong> Wir kennzeichnen Aspekt-Klassen mit <code>&lt;&lt;aspect&gt;&gt;</code> und zeichnen einen gestrichelten Pfeil <code>&lt;&lt;uses aspect&gt;&gt;</code>.</li>
-</ul>
+<h4>Warum modellieren wir Aspekte im Diagramm?</h4>
+<p>Da ein Aspekt von außen um eine Methode gelegt wird, taucht er im normalen Code der Fachklasse nur als schmale <code>@</code>-Zeile auf. Im Architekturdiagramm machen wir diese wichtigen Querschnittsmechanismen explizit sichtbar:</p>
+<h4>Die vier Grundbegriffe der AOP:</h4>
+<ol>
+<li><strong>Aspect (<code>&lt;&lt;aspect&gt;&gt;</code>):</strong> Das Modul bzw. der Decorator, der die Querschnittsaufgabe kapselt (z. B. <code>RetryAspect</code>).</li>
+<li><strong>Joinpoint (Einhängepunkt):</strong> Die konkrete Methode im Fachcode, an der eingegriffen wird (z. B. <code>frage_preis_an()</code>).</li>
+<li><strong>Pointcut (Auswahlregel):</strong> Die Festlegung, <em>welche</em> Joinpoints mit dem Aspekt versehen werden.</li>
+<li><strong>Advice (Zusatzaktion):</strong> <em>Wann</em> der Aspekt eingreift: <strong><code>before</code></strong> (vor dem Aufruf), <strong><code>after</code></strong> (nach dem Aufruf) oder <strong><code>around</code></strong> (umschließt den Aufruf komplett, z. B. für Zeitmessung oder Retry).</li>
+</ol>
 </div>
 <div class="col">
 
 <div class="mermaid">
 classDiagram
     class BestellService {
-        +erstelleBestellung(kundeId, items)
-        +frageGrosshaendlerPreis(artNr)
+        +erstelle_bestellung(kunde_id : str)
+        +frage_preis_an(art_nr : str) int
     }
     class RetryAspect {
-        <<aspect>>
-        +max_retries: int = 3
-        +delay: float = 0.5
+        &lt;&lt;aspect&gt;&gt;
+        +max_retries : int = 3
+        +delay_sec : float = 0.5
         +around(joinpoint) Any
     }
-    class AuditLogAspect {
-        <<aspect>>
-        +before(joinpoint) void
-        +after(joinpoint) void
+    class TimingAspect {
+        &lt;&lt;aspect&gt;&gt;
+        +around(joinpoint) Any
     }
-    BestellService ..> RetryAspect : "uses aspect (frageGrosshaendlerPreis)"
-    BestellService ..> AuditLogAspect : "uses aspect (erstelleBestellung)"
+    BestellService ..&gt; RetryAspect : &quot;uses aspect (frage_preis_an)&quot;
+    BestellService ..&gt; TimingAspect : &quot;uses aspect (erstelle_bestellung)&quot;
 </div>
 </div>
 </div>
@@ -646,47 +631,47 @@ classDiagram
             </div>
         </article>
         <article class="slide-card" id="folie-9">
-            <div class="slide-badge">Folie 9 / 29</div>
+            <div class="slide-badge">Folie 9 / 31</div>
             <div class="slide-content">
-                <h3>Vorwissen für Decorators: Funktionen sind in Python normale Objekte!</h3>
+                <h3>Vorwissen für Decorators: Funktionen sind Objekte (<em>First-Class Citizens</em>)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Bevor wir verstehen können, wie ein <code>@decorator</code> funktioniert, müssen wir eine besondere Eigenschaft von Python kennenlernen:</p>
+<p>Um zu verstehen, wie ein <code>@decorator</code> in Python funktioniert, benötigt man ein zentrales Sprachkonzept:</p>
 <blockquote>
-<p><strong>First-Class Citizens (Bürger erster Klasse):</strong><br>In Python sind Funktionen keine starren Befehle, sondern <strong>ganz normale Objekte</strong> – genau wie Zahlen (<code>42</code>), Texte (<code>&quot;Hallo&quot;</code>) oder Listen!</p>
+<p><strong>First-Class Citizens (Bürger erster Klasse):</strong><br>In Python sind Funktionen <strong>normale Objekte</strong> – genau wie Ganzzahlen (<code>42</code>), Strings (<code>&quot;Monstera&quot;</code>) oder Listen.</p>
 </blockquote>
-<h4>Was bedeutet das konkret?</h4>
+<h4>Zwei wichtige Schreibweisen in Python:</h4>
 <ol>
-<li><strong>Mit Klammern <code>sag_hallo()</code>:</strong><br>Die Funktion wird <strong>sofort ausgeführt</strong>; wir erhalten ihr Ergebnis (den Rückgabewert).</li>
-<li><strong>Ohne Klammern <code>sag_hallo</code>:</strong><br>Die Funktion wird <strong>nicht ausgeführt</strong>, sondern wie ein Paket als Wert in einer Variable gespeichert oder an eine andere Funktion übergeben!</li>
+<li><strong>Mit Klammern <code>begruessung(&quot;Anna&quot;)</code> → Ausführen:</strong><br>Die Funktion wird <strong>sofort gestartet</strong>; wir erhalten ihren Rückgabewert.</li>
+<li><strong>Ohne Klammern <code>begruessung</code> → Als Objekt weiterreichen:</strong><br>Die Funktion wird <strong>noch nicht gestartet</strong>, sondern wie ein Datenpaket in einer Variable gespeichert oder als Parameter an eine andere Funktion übergeben.</li>
+<li><strong>Kurzschreibweise <code>lambda</code> (Anonyme Funktion):</strong><br>Für kleine Einzeiler-Funktionen ohne eigenen <code>def</code>-Block schreibt man <code>lambda parameter: ausdruck</code>.</li>
 </ol>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Schritt-für-Schritt im Code:</h4>
 <pre><code class="language-python">def begruessung(name: str) -&gt; str:
     return f&quot;Willkommen bei Ada, {name}!&quot;
 
-# 1. Funktion OHNE () einer Variable zuweisen:
-meine_aktion = begruessung
-print(meine_aktion(&quot;Max&quot;))  # &quot;Willkommen bei Ada, Max!&quot;
+# 1. Funktion OHNE Klammern einer Variable zuweisen:
+aktion = begruessung
+print(aktion(&quot;Max&quot;))  # &quot;Willkommen bei Ada, Max!&quot;
 
 # 2. Funktion als Parameter an andere Funktion übergeben:
-def fuehre_mit_log_aus(funktions_objekt, kunde: str):
-    print(f&quot;📢 Starte Funktion: {funktions_objekt.__name__}&quot;)
-    ergebnis = funktions_objekt(kunde)  # Hier erst Aufruf mit ()!
-    print(&quot;✅ Fertig!&quot;)
+def fuehre_mit_log_aus(fn, kunde: str) -&gt; str:
+    print(f&quot;[LOG] Starte {fn.__name__}&quot;)
+    ergebnis = fn(kunde)  # Erst HIER erfolgt der Aufruf mit ()
+    print(f&quot;[LOG] Beendet {fn.__name__}&quot;)
     return ergebnis
 
-# Wir übergeben &#39;begruessung&#39; OHNE Klammern:
 fuehre_mit_log_aus(begruessung, &quot;Anna&quot;)
+
+# 3. Kurzform mit lambda (anonyme Einzeiler-Funktion):
+verdopple_cent = lambda cent: cent * 2
+print(verdopple_cent(1500))  # 3000
 </code></pre>
-<ul>
-<li>Genau dieses Prinzip nutzen <strong>Decorators</strong>: Sie nehmen eine Funktion entgegen und bauen eine schützende Hülle darum!</li>
-</ul>
 </div>
 
 </div>
@@ -695,18 +680,18 @@ fuehre_mit_log_aus(begruessung, &quot;Anna&quot;)
             </div>
         </article>
         <article class="slide-card" id="folie-10">
-            <div class="slide-badge">Folie 10 / 29</div>
+            <div class="slide-badge">Folie 10 / 31</div>
             <div class="slide-content">
-                <h3>Python Decorators Schritt für Schritt (Das Zwiebelschalen-Prinzip)</h3>
+                <h3>Python Decorators Schritt für Schritt: Das Zwiebelschalen-Prinzip</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Ein <strong>Decorator</strong> ist eine Funktion, die eine andere Funktion (<code>func</code>) entgegennimmt, sie in eine Hülle (<strong>Wrapper</strong> = Geschenkpapier / Zwiebelschale) einpackt und die verpackte Funktion zurückgibt.</p>
-<h4>Was passiert im Hintergrund?</h4>
+<p>Ein <strong>Decorator</strong> ist eine Funktion, die eine andere Funktion (<code>func</code>) als Parameter entgegennimmt, sie in eine innere Hüllfunktion (<code>wrapper</code>) einpackt und diese Hüllfunktion zurückgibt.</p>
+<h4>Was bedeuten die Bausteine im Code rechts?</h4>
 <ul>
-<li>Die Schreibweise <code>@measure_time</code> über einer Funktion ist nur eine elegante Abkürzung (<strong>Syntactic Sugar</strong>) für:<br><code>berechne = measure_time(berechne)</code></li>
-<li><strong><code>*args, **kwargs</code>:</strong><br>Bedeutet: <em>&quot;Nimm beliebig viele Parameter entgegen und reiche sie unverändert an die Originalfunktion weiter.&quot;</em></li>
-<li><strong><code>@wraps(func)</code>:</strong><br>Sorgt dafür, dass die verpackte Funktion ihren echten Namen und Docstring behält.</li>
+<li><strong><code>@measure_time</code> über <code>def</code>:</strong><br>Ist eine Kurzschreibweise (<em>Syntactic Sugar</em>) für:<br><code>berechne_inventurwert = measure_time(berechne_inventurwert)</code></li>
+<li><strong><code>*args, **kwargs</code>:</strong><br>Leitet beliebig viele Positions- und Schlüsselwort-Parameter unverändert an die Originalfunktion <code>func</code> weiter.</li>
+<li><strong><code>@wraps(func)</code> (aus <code>functools</code>):</strong><br>Kopiert den ursprünglichen Funktionsnamen (<code>__name__</code>) und Docstring auf den <code>wrapper</code>, damit Debugging und Dokumentation erhalten bleiben.</li>
 </ul>
 </div>
 <div class="col">
@@ -715,25 +700,24 @@ fuehre_mit_log_aus(begruessung, &quot;Anna&quot;)
 from functools import wraps
 
 def measure_time(func):
-    &quot;&quot;&quot;Zentraler Timing-Aspekt (Die äußere Zwiebelschale)&quot;&quot;&quot;
+    &quot;&quot;&quot;Timing-Aspekt (Around-Advice als Zwiebelschale).&quot;&quot;&quot;
     @wraps(func)
     def wrapper(*args, **kwargs):
-        # 1. VORHER (Before-Advice): Stoppuhr starten
+        # 1. VORHER (Before): Stoppuhr starten
         start = time.perf_counter()
         
-        # 2. ORIGINAL-FUNKTION aufrufen:
+        # 2. ORIGINAL-FUNKTION ausführen:
         result = func(*args, **kwargs)
         
-        # 3. NACHHER (After-Advice): Zeit messen
+        # 3. NACHHER (After): Dauer berechnen
         dauer = time.perf_counter() - start
-        print(f&quot;⏱️ {func.__name__} brauchte {dauer:.4f}s&quot;)
+        print(f&quot;[TIMING] {func.__name__}: {dauer:.4f}s&quot;)
         return result
-    return wrapper
+        
+    return wrapper  # Gibt die Hüllfunktion OHNE () zurück!
 
-# Anwendung mit sauberer @-Syntax:
 @measure_time
 def berechne_inventurwert(preise_cent: list[int]) -&gt; int:
-    time.sleep(0.1)  # Simuliere Arbeit
     return sum(preise_cent)
 </code></pre>
 </div>
@@ -742,46 +726,51 @@ def berechne_inventurwert(preise_cent: list[int]) -&gt; int:
             </div>
         </article>
         <article class="slide-card" id="folie-11">
-            <div class="slide-badge">Folie 11 / 29</div>
+            <div class="slide-badge">Folie 11 / 31</div>
             <div class="slide-content">
-                <h3>Praxis-Aspekt: Resilienz mit <code>@retry_with_backoff</code></h3>
+                <h3>Praxis-Aspekt: Resilienz mit <code>@retry_with_backoff</code> (Decorator mit Parametern)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>In echten Systemen schlagen Netzwerkaufrufe (z. B. zur Großhändler-API oder zu WLAN-Bodenfeuchtesensoren) manchmal kurzzeitig fehl.</p>
+<p>Netzwerkaufrufe (z. B. zur Großhändler-API oder zu WLAN-Sensoren im Gewächshaus) können kurzzeitig fehlschlagen.</p>
 <h4>Zwei wichtige Fachbegriffe:</h4>
 <ul>
-<li><strong>Resilienz (Widerstandsfähigkeit):</strong><br>Die Fähigkeit eines Systems, bei Teilausfällen nicht sofort abzustürzen, sondern sich selbst zu erholen.</li>
-<li><strong>Exponential Backoff (Exponentielles Abwarten):</strong><br>Wenn ein Server überlastet ist, bombardieren wir ihn nicht im Millisekundentakt weiter! Wir <strong>verdoppeln</strong> nach jedem Fehlversuch die Pause (z. B. 1 s → 2 s → 4 s), damit sich der Server erholen kann.</li>
+<li><strong>Resilienz (Widerstandsfähigkeit):</strong><br>Ein System fängt vorübergehende Teilausfälle selbstständig ab, statt sofort komplett abzustürzen.</li>
+<li><strong>Exponential Backoff (Exponentielles Abwarten):</strong><br>Nach jedem Fehlversuch wird die Wartezeit <strong>verdoppelt</strong> (z. B. <code>0.5s → 1.0s → 2.0s</code>), damit ein überlasteter Server Zeit zur Erholung bekommt.</li>
 </ul>
-<p><em>(Da dieser Decorator eigene Parameter wie <code>max_retries=3</code> annimmt, hat er eine äußere Konfigurations-Schale um den Decorator.)</em></p>
+<h4>Warum hat dieser Code 3 verschachtelte <code>def</code>-Ebenen?</h4>
+<ol>
+<li><strong><code>def retry_with_backoff(max_retries, delay)</code>:</strong> Nimmt die <strong>Konfigurationsparameter</strong> entgegen.</li>
+<li><strong><code>def decorator(func)</code>:</strong> Nimmt die <strong>zu schützende Funktion</strong> entgegen.</li>
+<li><strong><code>def wrapper(*args, **kwargs)</code>:</strong> Führt bei jedem Aufruf die <strong>Retry-Schleife</strong> aus.</li>
+</ol>
 </div>
 <div class="col">
 
 <pre><code class="language-python">import time
 from functools import wraps
 
-def retry_with_backoff(max_retries=3, delay=1.0):
+def retry_with_backoff(max_retries: int = 3, delay: float = 0.5):
+    # Ebene 1: Konfiguration gespeichert
     def decorator(func):
+        # Ebene 2: Originalfunktion entgegengenommen
         @wraps(func)
         def wrapper(*args, **kwargs):
-            current_delay = delay
-            for attempt in range(1, max_retries + 1):
+            # Ebene 3: Ausführung mit Retry-Schleife
+            aktuelle_pause = delay
+            for versuch in range(1, max_retries + 1):
                 try:
                     return func(*args, **kwargs)
                 except (ConnectionError, TimeoutError):
-                    if attempt == max_retries:
-                        raise  # Letzter Versuch gescheitert!
-                    print(f&quot;⚠️ Versuch {attempt} fehlgeschlagen. &quot;
-                          f&quot;Warte {current_delay}s...&quot;)
-                    time.sleep(current_delay)
-                    current_delay *= 2.0  # Wartezeit verdoppeln!
+                    if versuch == max_retries:
+                        raise  # Nach letztem Versuch Fehler weiterreichen
+                    time.sleep(aktuelle_pause)
+                    aktuelle_pause *= 2.0  # Pause verdoppeln
         return wrapper
     return decorator
 
 @retry_with_backoff(max_retries=3, delay=0.5)
 def frage_grosshaendler_preis(art_nr: str) -&gt; int:
-    # Fachcode bleibt zu 100 % frei von Retry-Schleifen!
     return api_client.get_price_cents(art_nr)
 </code></pre>
 </div>
@@ -790,7 +779,49 @@ def frage_grosshaendler_preis(art_nr: str) -&gt; int:
             </div>
         </article>
         <article class="slide-card" id="folie-12">
-            <div class="slide-badge">Folie 12 / 29</div>
+            <div class="slide-badge">Folie 12 / 31</div>
+            <div class="slide-content">
+                <h3>Decorators stapeln (Stacking): Auf die Reihenfolge kommt es an!</h3>
+<p>Mehrere Aspekte können über einer Funktion kombiniert werden (<strong>Decorator Stacking</strong>).<br><strong>Regel:</strong> Python wickelt Decorators <strong>von unten nach oben (von innen nach außen)</strong> um die Funktion!</p>
+<div class="two-cols">
+<div class="col">
+
+<div class="col-card">
+
+<h4>Variante A: <code>@measure_time</code> steht außen (oben)</h4>
+<pre><code class="language-python">@measure_time
+@retry_with_backoff(versuche=3)
+def lade_daten(): ...
+</code></pre>
+<ul>
+<li><strong>Verschachtelung:</strong><br><code>measure_time(retry(lade_daten))</code></li>
+<li><strong>Wirkung der Stoppuhr:</strong><br>Sitzt ganz außen: Misst <strong>einmal die Gesamtdauer</strong> aller Wiederholungen inklusive der Wartepausen.</li>
+</ul>
+</div>
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+<h4>Variante B: <code>@retry_with_backoff</code> steht außen (oben)</h4>
+<pre><code class="language-python">@retry_with_backoff(versuche=3)
+@measure_time
+def lade_daten(): ...
+</code></pre>
+<ul>
+<li><strong>Verschachtelung:</strong><br><code>retry(measure_time(lade_daten))</code></li>
+<li><strong>Wirkung der Stoppuhr:</strong><br>Sitzt direkt um die Fachfunktion: Misst <strong>jeden einzelnen Versuch separat</strong> (ohne die Wartepausen).</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+            </div>
+        </article>
+        <article class="slide-card" id="folie-13">
+            <div class="slide-badge">Folie 13 / 31</div>
             <div class="slide-content">
                 <h3>Das Observer Pattern: Module entkoppeln (Brücke zu Modul 3)</h3>
 <div class="two-cols">
@@ -801,121 +832,84 @@ def frage_grosshaendler_preis(art_nr: str) -&gt; int:
 <h4>Das Problem bei direktem Aufruf:</h4>
 <p>Wenn eine Bestellung bezahlt wird, müssen <code>lager</code> (Ware reservieren) und <code>logistik</code> (Kurier planen) reagieren.</p>
 <ul>
-<li>Importiert der <code>BestellService</code> (in <code>verkauf</code>) nun direkt den <code>LagerService</code> und <code>KurierService</code>, entsteht wieder <strong>starke Kopplung</strong>!</li>
-<li>Kommt morgen ein <code>RechnungsService</code> hinzu, müssen wir den <code>BestellService</code> schon wieder umbauen (Verstoß gegen das <em>Open-Closed-Prinzip</em> aus Modul 1!).</li>
+<li>Importiert der <code>BestellService</code> (in <code>verkauf</code>) nun direkt den <code>LagerService</code> und <code>KurierService</code>, entsteht wieder <strong>enge Kopplung</strong>.</li>
+<li>Kommt später ein <code>TreuepunkteService</code> hinzu, muss der Code in <code>verkauf</code> jedes Mal geändert werden (Verstoß gegen das <em>Open-Closed-Prinzip</em> aus Modul 1).</li>
 </ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Die Lösung: Das Radio-Sender-Prinzip (Observer)</h4>
+<h4>Die Lösung: Das Radio-Sender-Prinzip (Observer Pattern)</h4>
 <ul>
-<li>Der <code>BestellService</code> (<strong>Sender / Publisher</strong>) ruft niemanden direkt auf.</li>
-<li>Er sendet eine Nachricht in einen neutralen <strong>EventBus</strong> (im <code>common</code>-Modul):<br><em>&quot;Ereignis: Bestellung #101 wurde platziert!&quot;</em></li>
-<li>Beliebig viele <strong>Beobachter (Observer / Subscriber)</strong> aus anderen Modulen hören diese Frequenz und reagieren selbstständig.</li>
-<li><strong>Vorteil:</strong> <code>verkauf</code> kennt weder <code>lager</code> noch <code>logistik</code>!</li>
+<li>Der <code>BestellService</code> (<strong>Publisher / Sender</strong>) ruft kein anderes Modul direkt auf.</li>
+<li>Er veröffentlicht ein Ereignis-Objekt (<strong>Event</strong>) an einen zentralen <strong><code>EventBus</code></strong> (im <code>common</code>-Modul):<br><em>„Ereignis: Bestellung <code>BEST-101</code> wurde bezahlt!“</em></li>
+<li>Beliebig viele <strong>Subscriber (Beobachter / Listener)</strong> aus anderen Modulen abonnieren diesen Event-Typ und reagieren eigenständig.</li>
+<li><strong>Architektur-Vorteil:</strong> <code>verkauf</code> muss weder <code>lager</code> noch <code>logistik</code> importieren.</li>
 </ul>
 </div>
 
-</div>
-</div>
-
-            </div>
-        </article>
-        <article class="slide-card" id="folie-13">
-            <div class="slide-badge">Folie 13 / 29</div>
-            <div class="slide-content">
-                <h3>Implementierung: Ein typsicherer <code>EventBus</code></h3>
-<div class="two-cols-wide-left">
-<div class="col">
-
-<div class="mermaid">
-classDiagram
-    class EventBus {
-        -dict _subscribers
-        +subscribe(Type eventType, Callable handler) void
-        +publish(Object event) void
-    }
-    class LagerListener {
-        +onBestellung(BestellEvent e) void
-    }
-    class KurierListener {
-        +onBestellung(BestellEvent e) void
-    }
-    EventBus --> LagerListener : benachrichtigt
-    EventBus --> KurierListener : benachrichtigt
-</div>
-</div>
-<div class="col">
-
-<pre><code class="language-python">from collections import defaultdict
-from typing import Callable, Type, Any
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class BestellungPlatziert:
-    bestell_nr: str
-    gesamtbetrag: float
-
-class EventBus:
-    def __init__(self):
-        self._subscribers: dict[Type, list[Callable]] = defaultdict(list)
-
-    def subscribe(self, event_type: Type, handler: Callable[[Any], None]):
-        self._subscribers[event_type].append(handler)
-
-    def publish(self, event: Any):
-        for handler in self._subscribers[type(event)]:
-            handler(event)
-
-# Nutzung:
-bus = EventBus()
-bus.subscribe(BestellungPlatziert, lambda e: print(f&quot;📦 Lager packt: {e.bestell_nr}&quot;))
-bus.subscribe(BestellungPlatziert, lambda e: print(f&quot;🚚 Kurier plant Tour für {e.bestell_nr}&quot;))
-
-bus.publish(BestellungPlatziert(&quot;BEST-101&quot;, 49.90))
-</code></pre>
 </div>
 </div>
 
             </div>
         </article>
         <article class="slide-card" id="folie-14">
-            <div class="slide-badge">Folie 14 / 29</div>
+            <div class="slide-badge">Folie 14 / 31</div>
             <div class="slide-content">
-                <h3>Warum Funktionales Design? Der Mutability-Bug</h3>
-<div class="two-cols">
+                <h3>Implementierung: Ein typsicherer <code>EventBus</code> in Python</h3>
+<div class="two-cols-wide-left">
 <div class="col">
 
-<p>In rein objektorientierten Programmen wird der Zustand von Objekten ständig im Speicher verändert (<strong>veränderlicher Zustand / Mutability</strong>).</p>
-<h4>Der gefürchtete &quot;Aliasing-Bug&quot;:</h4>
-<ul>
-<li>Zwei Variablen verweisen im Arbeitsspeicher auf <strong>dasselbe Objekt</strong>.</li>
-<li>Funktion A ändert den Zustand im Glauben, alleine damit zu arbeiten.</li>
-<li>Funktion B stürzt später an völlig anderer Stelle ab, weil sich die Daten &quot;von Geisterhand&quot; verändert haben!</li>
-<li>In nebenläufigen Systemen (Threads/Async) führt das zu katastrophalen Race Conditions.</li>
-</ul>
+<div class="mermaid">
+classDiagram
+    class EventBus {
+        -_subscribers : dict~Type, list~Callable~~
+        +subscribe(event_type : Type, handler : Callable) None
+        +publish(event : Any) None
+    }
+    class LagerListener {
+        +on_bestellung(e : BestellungBezahlt) None
+    }
+    class KurierListener {
+        +on_bestellung(e : BestellungBezahlt) None
+    }
+    EventBus --&gt; LagerListener : benachrichtigt
+    EventBus --&gt; KurierListener : benachrichtigt
+</div>
+<div style="font-size: 0.8em; color: #1e293b; margin-top: 8px; background: #fef9e7; border-left: 4px solid #f39c12; padding: 8px 12px;">
+<strong>Überleitungsfrage zu Teil 3:</strong> Warum ist <code>BestellungBezahlt</code> rechts mit <code>@dataclass(frozen=True)</code> markiert? Was würde passieren, wenn der erste Listener das Event-Objekt verändert, bevor der zweite Listener es erhält?
+</div>
+
 </div>
 <div class="col">
 
-<pre><code class="language-python"># ❌ Der heimliche Mutability-Bug:
-class Pflanze:
-    def __init__(self, name: str, preis: float):
-        self.name = name
-        self.preis = preis
+<pre><code class="language-python">from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any, Callable, Type
 
-def wende_sonderrabatt_an(p: Pflanze):
-    p.preis *= 0.5  # 💥 Verändert das Originalobjekt!
+@dataclass(frozen=True)
+class BestellungBezahlt:
+    bestell_nr: str
+    betrag_cent: int
 
-katalog_monstera = Pflanze(&quot;Monstera&quot;, 40.0)
+class EventBus:
+    def __init__(self) -&gt; None:
+        self._subscribers: dict[Type, list[Callable]] = defaultdict(list)
 
-# Kunde bekommt Rabatt berechnet:
-wende_sonderrabatt_an(katalog_monstera)
+    def subscribe(self, event_type: Type, handler: Callable[[Any], None]) -&gt; None:
+        self._subscribers[event_type].append(handler)
 
-# Böses Erwachen: Im Katalog kostet die Monstera 
-# ab jetzt für ALLE Kunden nur noch 20.00 €!
-print(katalog_monstera.preis)  # 20.0 (Unerwünschter Seiteneffekt!)
+    def publish(self, event: Any) -&gt; None:
+        for handler in self._subscribers[type(event)]:
+            handler(event)
+
+# Nutzung über Modulgrenzen hinweg:
+bus = EventBus()
+bus.subscribe(BestellungBezahlt, lambda e: print(f&quot;Lager packt {e.bestell_nr}&quot;))
+bus.subscribe(BestellungBezahlt, lambda e: print(f&quot;Kurier plant {e.bestell_nr}&quot;))
+
+bus.publish(BestellungBezahlt(&quot;BEST-101&quot;, betrag_cent=4990))
 </code></pre>
 </div>
 </div>
@@ -923,48 +917,92 @@ print(katalog_monstera.preis)  # 20.0 (Unerwünschter Seiteneffekt!)
             </div>
         </article>
         <article class="slide-card" id="folie-15">
-            <div class="slide-badge">Folie 15 / 29</div>
+            <div class="slide-badge">Folie 15 / 31</div>
             <div class="slide-content">
-                <h3>Was ist Funktionale Programmierung?</h3>
+                <h3>Warum Funktionales Design? Der Mutability- &amp; Aliasing-Bug</h3>
 <div class="two-cols">
 <div class="col">
 
-<h4>Der mathematische Funktionsbegriff einfach erklärt:</h4>
-<p>In der Mathematik ist eine Funktion <em>f</em> wie eine verlässliche Maschine:</p>
-<div style="background: #f1f5f9; padding: 6px 12px; border-radius: 6px; font-family: monospace; font-size: 0.9em; text-align: center; margin: 8px 0; color: #1e293b; font-weight: 600;">
-    f: D → Z, &nbsp; x ↦ f(x)
-</div>
-Für jede **Eingabe** *x* (aus der Eingabemenge *D*) kommt **garantiert immer dieselbe Ausgabe** *y* (aus der Zielmenge *Z*) heraus.
-
-<h4>Die 3 Kernprinzipien im Code:</h4>
+<p>In klassisch imperativen oder objektorientierten Programmen werden Objekte oft direkt im Arbeitsspeicher überschrieben (<strong>veränderlicher Zustand / Mutability</strong>).</p>
+<h4>Was ist der „Aliasing-Bug“?</h4>
 <ul>
-<li><strong>Deterministisch:</strong> Gleiche Eingabe → <strong>immer</strong> exakt gleiche Ausgabe.</li>
-<li><strong>Seiteneffektfrei (Stateless):</strong> Die Funktion ändert heimlich nichts im Hintergrund (keine globalen Variablen, keine übergebenen Objekte).</li>
-<li><strong>Ersetzbarkeit (<em>Referenzielle Transparenz</em>):</strong> Man kann den Aufruf <code>f(x)</code> überall durch sein Ergebnis ersetzen, ohne dass sich das Programm anders verhält!</li>
+<li>Zwei Programmteile (z. B. der globale Produktkatalog und eine Rabattfunktion, oder zwei EventBus-Subscriber) halten eine Referenz auf <strong>dasselbe Objekt im Speicher</strong>.</li>
+<li>Funktion A verändert ein Attribut (<code>p.preis_cent //= 2</code>) in der Annahme, nur ihre lokale Berechnung anzupassen.</li>
+<li><strong>Die Folge:</strong> Da beide Variablen auf dieselbe Speicheradresse zeigen, ist der Preis ab sofort im gesamten System für alle Kunden verändert (<strong>unerwünschter Seiteneffekt</strong>).</li>
 </ul>
+</div>
+<div class="col">
+
+<pre><code class="language-python"># Negativbeispiel: Veränderliches Objekt führt zu Aliasing-Bug
+class Pflanze:
+    def __init__(self, name: str, preis_cent: int) -&gt; None:
+        self.name = name
+        self.preis_cent = preis_cent
+
+def berechne_aktionspreis(p: Pflanze) -&gt; int:
+    p.preis_cent //= 2  # Überschreibt das übergebene Originalobjekt!
+    return p.preis_cent
+
+katalog_monstera = Pflanze(&quot;Monstera&quot;, 4000)  # 40,00 EUR im Katalog
+
+# Für einen einzelnen Aktions-Flyer wird der halbe Preis abgefragt:
+aktions_cent = berechne_aktionspreis(katalog_monstera)
+
+# Fehlerfolge: Im Hauptkatalog kostet die Monstera
+# ab sofort für ALLE Kunden nur noch 20,00 EUR (2000 Cent)!
+print(katalog_monstera.preis_cent)  # 2000 statt 4000!
+</code></pre>
+</div>
+</div>
+
+            </div>
+        </article>
+        <article class="slide-card" id="folie-16">
+            <div class="slide-badge">Folie 16 / 31</div>
+            <div class="slide-content">
+                <h3>Prinzip 1 des Funktionalen Designs: Pure Functions (Reine Funktionen)</h3>
+<div class="two-cols">
+<div class="col">
+
+<h4>Der mathematische Funktionsbegriff als Vorbild:</h4>
+<p>In der Mathematik ordnet eine Funktion f: D → Z jedem Eingabewert x ∈ D eindeutig einen Ausgabewert f(x) ∈ Z zu – ohne dabei die Welt außerhalb der Funktion zu verändern.</p>
+<h4>Wann heißt eine Python-Funktion „Pure Function“?</h4>
+<ol>
+<li><strong>Deterministisch:</strong><br>Gleiche Eingabeparameter liefern <strong>immer</strong> exakt dasselbe Ergebnis (unabhängig von Uhrzeit, Zufall oder globalen Variablen).</li>
+<li><strong>Frei von Seiteneffekten (<em>No Side Effects</em>):</strong><br>Was gilt als verbotener Seiteneffekt?<ul>
+<li>Ändern globaler oder äußerer Variablen (<code>global</code>, Listen außerhalb der Funktion).</li>
+<li>Verändern (Mutieren) übergebener Parameter-Objekte.</li>
+<li>Versteckte Ein-/Ausgabe (Schreiben in Datenbanken, Dateien oder Netzwerk mitten in einer Rechenfunktion).</li>
+</ul>
+</li>
+<li><strong>Referenzielle Transparenz:</strong><br>Man kann den Funktionsaufruf überall durch seinen Rückgabewert ersetzen, ohne das Programmverhalten zu ändern.</li>
+</ol>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Gegenüberstellung: Seiteneffekt vs. Pure Function</h4>
-<pre><code class="language-python"># ❌ Imperativ mit Seiteneffekt (Impure):
-kontostand = 100.0
+<h4>Gegenüberstellung: Impure vs. Pure Function</h4>
+<pre><code class="language-python"># 1. Impure Function (Mit Seiteneffekt):
+gesamt_umsatz_cent = 10_000
 
-def buche_ab(betrag: float):
-    global kontostand
-    kontostand -= betrag  # Ändert globalen Zustand!
+def addiere_zum_umsatz_impure(betrag_cent: int) -&gt; None:
+    global gesamt_umsatz_cent
+    gesamt_umsatz_cent += betrag_cent  # Ändert globalen Zustand!
 
-# ✅ Funktional ohne Seiteneffekt (Pure):
-def berechne_neuen_stand(stand: float, 
-                         betrag: float) -&gt; float:
-    # Verändert nichts, gibt nur neues Ergebnis zurück:
-    return stand - betrag
 
-neuer_stand = berechne_neuen_stand(kontostand, 30.0)
+# 2. Pure Function (Ohne Seiteneffekt):
+def berechne_neuen_umsatz(
+    aktueller_umsatz_cent: int,
+    betrag_cent: int,
+) -&gt; int:
+    # Verändert nichts im Hintergrund, gibt neuen Wert zurück:
+    return aktueller_umsatz_cent + betrag_cent
+
+neuer_stand = berechne_neuen_umsatz(gesamt_umsatz_cent, 2500)
 </code></pre>
 <blockquote>
-<p><strong>Wichtig für Anfänger:</strong> In der FP wird das Ergebnis <strong>immer als Rückgabewert (<code>return</code>) weitergereicht</strong>, statt bestehende Variablen im Speicher zu überschreiben! <em>(Hinweis: Für kompakte FP-Formeln nutzen wir hier <code>float</code>, in echten Kassensystemen <code>Geldbetrag</code> mit <code>cent: int</code> aus Modul 2.)</em></p>
+<p><strong>Test-Vorteil:</strong> Eine Pure Function benötigt für Unit-Tests keinerlei Mock-Objekte oder Setup – ein einfaches <code>assert berechne_neuen_umsatz(100, 50) == 150</code> genügt.</p>
 </blockquote>
 </div>
 
@@ -973,164 +1011,95 @@ neuer_stand = berechne_neuen_stand(kontostand, 30.0)
 
             </div>
         </article>
-        <article class="slide-card" id="folie-16">
-            <div class="slide-badge">Folie 16 / 29</div>
+        <article class="slide-card" id="folie-17">
+            <div class="slide-badge">Folie 17 / 31</div>
             <div class="slide-content">
-                <h3>Pure Functions &amp; Unveränderlichkeit (Immutability)</h3>
+                <h3>Prinzip 2 des Funktionalen Designs: Immutability (<code>frozen=True</code> &amp; <code>replace</code>)</h3>
 <div class="two-cols">
 <div class="col">
 
-<h4>1. Pure Functions (Reine Funktionen)</h4>
+<p>Wie verhindern wir technisch, dass irgendeine Funktion im System ein Datenobjekt versehentlich überschreibt?</p>
+<h4>Unveränderlichkeit (Immutability):</h4>
 <ul>
-<li><strong>Deterministisch:</strong> Gleicher Input erzeugt <strong>immer</strong> exakt denselben Output.</li>
-<li><strong>Keine Seiteneffekte (No Side Effects):</strong><br>Keine globalen Variablen ändern, keine Parameter manipulieren, keine Festplatten- oder Datenbankänderungen im Verborgenen.</li>
-<li>Extrem einfach zu testen (<code>assert fn(x) == y</code>) und parallel auszuführen!</li>
+<li>Ein unveränderliches Datenobjekt ist wie ein <strong>ausgedruckter Kassenbon</strong>: Sobald er erstellt wurde, kann keine Zahl darauf mehr ausradiert werden (<code>@dataclass(frozen=True)</code>).</li>
+<li>Jeder Versuch, ein Attribut nachträglich zu überschreiben (<code>p.preis_cent = 2000</code>), wird von Python sofort mit einem <code>FrozenInstanceError</code> gestoppt.</li>
 </ul>
-<h4>2. Immutability (Unveränderlichkeit)</h4>
+<h4>Wie aktualisiert man dann Werte? (<em>Copy-on-Write</em>)</h4>
 <ul>
-<li>Ein Datenobjekt ist wie ein <strong>ausgedruckter Kassenbon</strong>: Nach der Erstellung kann er <strong>niemals überschrieben werden</strong> (<code>@dataclass(frozen=True)</code>).</li>
-<li>Bei einer Preisänderung wird mit <code>replace()</code> ein <strong>neues Objekt</strong> erzeugt – das Original im Katalog bleibt geschützt!</li>
+<li>Statt das alte Objekt im Speicher zu ändern, erzeugt <code>dataclasses.replace(objekt, feld=neuer_wert)</code> eine <strong>neue Kopie mit dem geänderten Wert</strong>.</li>
+<li>Das Originalobjekt im Katalog bleibt garantiert unverändert!</li>
 </ul>
 </div>
 <div class="col">
 
 <pre><code class="language-python">from dataclasses import dataclass, replace
 
-# ✅ Unveränderliche Datenstruktur (frozen=True):
+# 1. Unveränderliche Datenstruktur (frozen=True):
 @dataclass(frozen=True)
 class Pflanze:
     botanischer_name: str
-    preis: float
+    preis_cent: int
 
-# ✅ Reine Funktion (Pure Function):
-def berechne_rabattierten_preis(p: Pflanze, faktor: float) -&gt; Pflanze:
-    # Original &#39;p&#39; bleibt zu 100% unangetastet!
-    return replace(p, preis=p.preis * faktor)
+# 2. Pure Function erzeugt neues Objekt per replace():
+def wende_rabatt_an(p: Pflanze, rabatt_prozent: int) -&gt; Pflanze:
+    neuer_preis = (p.preis_cent * (100 - rabatt_prozent)) // 100
+    return replace(p, preis_cent=neuer_preis)
 
-katalog_monstera = Pflanze(&quot;Monstera&quot;, 40.0)
-angebots_monstera = berechne_rabattierten_preis(katalog_monstera, 0.5)
+katalog_monstera = Pflanze(&quot;Monstera&quot;, 4000)
+aktions_monstera = wende_rabatt_an(katalog_monstera, 50)
 
-print(katalog_monstera.preis)   # 40.0 (Unverändert sicher!)
-print(angebots_monstera.preis)  # 20.0 (Neues Objekt!)
+print(katalog_monstera.preis_cent)  # 4000 (Original im Katalog geschützt!)
+print(aktions_monstera.preis_cent)  # 2000 (Eigenständiges neues Objekt)
 </code></pre>
-</div>
-</div>
-
-            </div>
-        </article>
-        <article class="slide-card" id="folie-17">
-            <div class="slide-badge">Folie 17 / 29</div>
-            <div class="slide-content">
-                <h3>Typen im Funktionalen Design: Primitive &amp; Produkt-Typen (&quot;UND-Kombination&quot;)</h3>
-<div class="two-cols">
-<div class="col">
-
-<p>In der OOP stecken Daten und Methoden gemeinsam in Klassen.<br>Im <strong>Funktionalen Design</strong> trennen wir strikt: <strong>Daten sind reine, unveränderliche Strukturen!</strong></p>
-<h4>1. Primitive Typen (Grundbausteine):</h4>
-<ul>
-<li>Einfache Einzelwerte: <code>int</code> (Ganzzahl), <code>float</code> (Kommazahl), <code>str</code> (Text), <code>bool</code> (Wahrheitswert).</li>
-</ul>
-<h4>2. Produkt-Typen (Die &quot;UND-Kombination&quot;, A × B):</h4>
-<ul>
-<li>Warum heißt das <em>Produkt-Typ</em> (<code>A × B</code>)? Weil ein Datensatz <strong>Feld A UND Feld B UND Feld C</strong> gleichzeitig enthält (wie ein ausgefülltes Formular).</li>
-<li>In Python nutzen wir dafür ein <strong>Tupel</strong> oder noch besser ein <strong><code>NamedTuple</code></strong> (ein unveränderliches Tupel mit sprechenden Feldnamen):<div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.85em; margin: 6px 0; color: #1e293b;">
-  BestellPosition = ArtikelId UND Menge UND Einzelpreis<br>
-  (str × int × float)
-</div></li>
-</ul>
-</div>
-<div class="col">
-
-<div class="col-card">
-
-<h4>Produkt-Typen in modernem Python</h4>
-<pre><code class="language-python">from typing import NamedTuple
-
-# Variante 1: Einfaches Tupel (ohne Feldnamen):
-pos_tupel: tuple[str, int, float] = (&quot;PFL-101&quot;, 3, 14.50)
-
-# Variante 2: NamedTuple (typsicher &amp; selbsterklärend):
-class BestellPosition(NamedTuple):
-    artikel_id: str
-    menge: int
-    einzelpreis: float
-
-pos = BestellPosition(&quot;PFL-101&quot;, 3, 14.50)
-print(pos.artikel_id)               # &quot;PFL-101&quot;
-print(pos.menge * pos.einzelpreis)  # 43.50
-
-# Automatisch unveränderlich (Immutable):
-# pos.menge = 5  💥 AttributeError: can&#39;t set attribute!
-</code></pre>
-<ul>
-<li><strong>Vorteil:</strong> Feste Struktur, kein heimliches Überschreiben!</li>
-</ul>
-</div>
-
 </div>
 </div>
 
             </div>
         </article>
         <article class="slide-card" id="folie-18">
-            <div class="slide-badge">Folie 18 / 29</div>
+            <div class="slide-badge">Folie 18 / 31</div>
             <div class="slide-content">
-                <h3>Typen im Funktionalen Design: Union-Typen (&quot;ODER-Auswahl&quot;) &amp; Listen</h3>
+                <h3>Typen im Funktionalen Design 1: Primitive Typen &amp; Produkt-Typen (Kartesisches Produkt)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Neben der &quot;UND-Kombination&quot; (Produkt-Typ) brauchen wir noch zwei weitere Werkzeuge:</p>
-<h4>3. Union-Typen (Die &quot;ENTWEDER-ODER-Auswahl&quot;, A | B):</h4>
+<p>Im Funktionalen Design trennen wir Datenstrukturen und Berechnungsfunktionen. Daten werden aus <strong>algebraischen Datentypen</strong> konstruiert:</p>
+<h4>1. Primitive Typen (Basiselemente):</h4>
 <ul>
-<li>Ein Wert ist <strong>entweder</strong> vom Typ <code>A</code> <strong>oder</strong> vom Typ <code>B</code> (in Python mit dem Oder-Strich <code>|</code> geschrieben).</li>
-<li>Modelliert verschiedene Varianten ganz ohne komplizierte Vererbung!</li>
-<li><em>Beispiel Ada&#39;s Blumenladen:</em><div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.85em; margin: 6px 0; color: #1e293b;">
-  Zahlungsart = Bar | Karte | Rechnung<br>
-  Rabatt = KeinRabatt | Prozent(float) | Gutschein(float)
-</div></li>
+<li>Elementare Wertebereiche: <code>int</code> (z. B. Cent, Stückzahl), <code>str</code> (Text/ID), <code>bool</code> (Wahrheitswert).</li>
 </ul>
-<h4>4. Listen-Typen (<code>list[A]</code>):</h4>
+<h4>2. Produkt-Typen (Das kartesische Produkt A × B):</h4>
 <ul>
-<li>Beliebig viele Elemente <strong>desselben Typs</strong> <code>A</code>.</li>
-<li><strong>Merksatz für Anfänger:</strong><ul>
-<li><strong>Tupel (<code>NamedTuple</code>):</strong> Feste Felder <em>verschiedener</em> Typen (z. B. <code>str</code>, <code>int</code>, <code>float</code>).</li>
-<li><strong>Liste (<code>list</code>):</strong> Beliebig viele Einträge <em>desselben</em> Typs (z. B. 10 Bestellpositionen).</li>
-</ul>
-</li>
+<li>Ein Produkt-Typ ist die mathematische Menge aller geordneten Paare bzw. Tupel (a, b) aus den Wertebereichen A und B.</li>
+<li><strong>Wichtig zur Abgrenzung:</strong> Es handelt sich <strong>nicht</strong> um eine Schnittmenge (kein mengentheoretisches „UND“ A ∩ B)! Jedes Element ist ein eigenständiges Tupel aus einer Komponente a ∈ A und einer Komponente b ∈ B.</li>
+<li><strong>Warum „Produkt“?</strong> Die Mächtigkeit (Anzahl möglicher Zustände) ist das mathematische Produkt: |A × B| = |A| · |B|.</li>
+<li><strong>Umsetzung in Python:</strong> Heterogene Tupel fester Länge (<code>tuple[str, int, int]</code>) oder mit lesbaren Feldnamen als <strong><code>NamedTuple</code></strong> bzw. <code>@dataclass(frozen=True)</code>.</li>
 </ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Python-Syntax für Union (<code>|</code>) &amp; Listen</h4>
-<pre><code class="language-python">from dataclasses import dataclass
+<h4>Produkt-Typen mit <code>NamedTuple</code> in Python</h4>
+<pre><code class="language-python">from typing import NamedTuple
 
-@dataclass(frozen=True)
-class Bar: pass
+# Produkt-Typ A × B × C (kartesisches Produkt aus str, int, int)
+class BestellPosition(NamedTuple):
+    artikel_id: str
+    menge: int
+    einzelpreis_cent: int
 
-@dataclass(frozen=True)
-class Karte:
-    kartennummer_hash: str
+# Instanz ist ein geordnetes 3-Tupel mit Feldnamen:
+pos = BestellPosition(&quot;PFL-101&quot;, menge=3, einzelpreis_cent=1450)
 
-@dataclass(frozen=True)
-class Rechnung:
-    iban: str
+# Zugriff über Namen oder Index (wie bei Tupeln):
+print(pos.artikel_id)                    # &quot;PFL-101&quot;
+print(pos[0])                            # &quot;PFL-101&quot;
+print(pos.menge * pos.einzelpreis_cent)  # 4350 Cent
 
-# Union-Typ (ENTWEDER Bar ODER Karte ODER Rechnung):
-type Zahlungsart = Bar | Karte | Rechnung
-
-# Listen-Typ: Beliebig viele BestellPositionen
-type Warenkorb = list[BestellPosition]
-
-bestellung: Warenkorb = [
-    BestellPosition(&quot;PFL-101&quot;, 2, 12.0),
-    BestellPosition(&quot;TOPF-05&quot;, 2, 5.0)
-]
+# Unveränderlich (Immutable):
+# pos.menge = 5  --&gt; AttributeError: can&#39;t set attribute
 </code></pre>
-<ul>
-<li>Vollständig typisiert und ideal für <code>match/case</code>!</li>
-</ul>
 </div>
 
 </div>
@@ -1139,58 +1108,55 @@ bestellung: Warenkorb = [
             </div>
         </article>
         <article class="slide-card" id="folie-19">
-            <div class="slide-badge">Folie 19 / 29</div>
+            <div class="slide-badge">Folie 19 / 31</div>
             <div class="slide-content">
-                <h3>Funktionstypen &amp; Totale Funktionen (Vollständigkeit)</h3>
+                <h3>Typen im Funktionalen Design 2: Summen-/Union-Typen &amp; Sequenzen</h3>
 <div class="two-cols">
 <div class="col">
 
-<h4>1. Wie liest man einen Funktionstyp?</h4>
-<p>Im Funktionalen Design beschreibt der Pfeil <code>→</code>, was in eine Funktion <strong>hineingeht</strong> und was <strong>herauskommt</strong>:</p>
-<div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.9em; text-align: center; margin: 6px 0; color: #1e293b; font-weight: 600;">
-    Eingabetyp → Ausgabetyp
-</div>
-
+<h4>3. Summen- / Union-Typen (Disjunkte Vereinigung A | B):</h4>
 <ul>
-<li><code>BestellPosition → float</code>: Nimmt eine Position, liefert den Zeilenpreis.</li>
-<li>In Python schreiben wir dafür: <code>Callable[[BestellPosition], float]</code>.</li>
+<li>Ein Wert stammt entweder aus dem Wertebereich A <strong>oder</strong> aus B (Mächtigkeit ist die Summe: |A + B| = |A| + |B|).</li>
+<li>In Python ab 3.10 mit dem Pipe-Operator <code>|</code> notiert:<ul>
+<li><code>Zahlungsart = Bar | Karte | Rechnung</code></li>
+<li><code>RabattAktion = KeinRabatt | ProzentRabatt | GutscheinAbzug</code></li>
 </ul>
-<h4>2. Das Prinzip der Vollständigkeit (Totale Funktionen):</h4>
-<p>Eine Funktion heißt <strong>vollständig (total)</strong>, wenn sie für <strong>jede mögliche Eingabe eine reguläre Ausgabe</strong> liefert – statt mitten im Betrieb mit einer Exception abzustürzen!</p>
+</li>
+<li>Modelliert fachliche Varianten ohne Vererbungshierarchien.</li>
+</ul>
+<h4>4. Tupel im Vergleich: Produkt-Typ vs. Sequenz:</h4>
+<p>Python nutzt das Wort <code>tuple</code> für zwei unterschiedliche mathematische Konzepte:</p>
 <ul>
-<li>Statt bei Fehlern zu crashen, gibt die Funktion ein <strong>Ergebnistupel</strong> <code>(Wert, Erfolg)</code> oder einen Union-Typ <code>Ergebnis | Fehler</code> zurück:<div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.85em; margin: 6px 0; color: #1e293b;">
-  sichere_division: (float × float) → (float × bool)
-</div></li>
+<li><strong>Produkt-Typ (Heterogenes Tupel fester Länge):</strong><br><code>tuple[str, int, int]</code> bzw. <code>NamedTuple</code> bildet das kartesische Produkt A × B × C ab (feste Stelligkeit, verschiedene Typen je Position).</li>
+<li><strong>Homogene Sequenz variabler Länge:</strong><br><code>tuple[BestellPosition, ...]</code> bzw. <code>list[BestellPosition]</code> fasst 0 bis n Elemente desselben Typs zusammen (z. B. alle Positionen im Warenkorb).</li>
 </ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Vollständigkeit im Python-Code</h4>
-<pre><code class="language-python">from typing import Callable
+<h4>Union-Typen (<code>|</code>) in modernem Python</h4>
+<pre><code class="language-python">from dataclasses import dataclass
 
-# Typdefinition: Nimmt BestellPosition, liefert float
-type PreisRechner = Callable[[BestellPosition], float]
+@dataclass(frozen=True)
+class KeinRabatt:
+    pass
 
-berechne_zeile: PreisRechner = (
-    lambda pos: pos.menge * pos.einzelpreis
-)
+@dataclass(frozen=True)
+class ProzentRabatt:
+    prozent: int
 
-# Sichere, vollständige Funktion ohne Programmabsturz:
-def sichere_division(zaehler: float, 
-                     nenner: float) -&gt; tuple[float, bool]:
-    if nenner == 0.0:
-        return (0.0, False)  # Signal: Ungültig!
-    return (zaehler / nenner, True)  # Signal: Erfolg!
+@dataclass(frozen=True)
+class GutscheinAbzug:
+    abzug_cent: int
+    mindestumsatz_cent: int
 
-ergebnis, ok = sichere_division(100.0, 0.0)
-if not ok:
-    print(&quot;⚠️ Ungültige Berechnung sicher abgefangen!&quot;)
+# 1. Summen-/Union-Typ (Disjunkte Vereinigung A | B | C):
+type RabattAktion = KeinRabatt | ProzentRabatt | GutscheinAbzug
+
+# 2. Homogene Sequenz variabler Länge (beliebig viele BestellPositionen):
+type Warenkorb = tuple[BestellPosition, ...]
 </code></pre>
-<ul>
-<li>Der Aufrufer <em>sieht</em> schon am Rückgabetyp, dass etwas schiefgehen kann!</li>
-</ul>
 </div>
 
 </div>
@@ -1199,51 +1165,48 @@ if not ok:
             </div>
         </article>
         <article class="slide-card" id="folie-20">
-            <div class="slide-badge">Folie 20 / 29</div>
+            <div class="slide-badge">Folie 20 / 31</div>
             <div class="slide-content">
-                <h3>Higher-Order Functions: Funktionen als &quot;Funktions-Fabrik&quot;</h3>
+                <h3>Funktionstypen &amp; Totale Funktionen (Vollständigkeit ohne Absturz)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Da Funktionen in Python normale Objekte (<em>First-Class Citizens</em>) sind, können wir Funktionen bauen, die mit anderen Funktionen arbeiten!</p>
-<h4>Was ist eine Higher-Order Function (Funktion höherer Ordnung)?</h4>
-<p>Eine Funktion heißt <em>Higher-Order Function (HoF)</em>, wenn sie:</p>
-<ol>
-<li>Eine andere <strong>Funktion als Parameter</strong> annimmt (wie unser Decorator oder <code>map</code>), <strong>oder</strong></li>
-<li>Eine <strong>neue Funktion herstellt und zurückgibt</strong> (wie eine <strong>Funktions-Fabrik</strong>).</li>
-</ol>
-<h4>Was ist eine Closure (&quot;Funktion mit Rucksack&quot;)?</h4>
-<div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.9em; text-align: center; margin: 6px 0; color: #1e293b; font-weight: 600;">
-    prozent: float → (betrag: float → float)
-</div>
-Wenn unsere Fabrik eine neue Funktion baut, packt sie die Konfiguration (z. B. `prozent = 10.0`) wie in einen unsichtbaren **Rucksack (Closure)** direkt in die erzeugte Funktion hinein!
-
+<h4>1. Funktionstypen (<code>Callable</code>):</h4>
+<p>Der Typ einer Funktion beschreibt ihre Signatur (<strong>Eingabetyp → Ausgabetyp</strong>):</p>
+<ul>
+<li><code>BestellPosition → int</code> wird in Python als <code>Callable[[BestellPosition], int]</code> annotiert.</li>
+</ul>
+<h4>2. Totale Funktionen (Prinzip der Vollständigkeit):</h4>
+<ul>
+<li><strong>Partielle Funktion (Gefährlich):</strong> Stürzt für bestimmte Eingaben (z. B. <code>menge &lt;= 0</code>) mitten im Lauf mit einer Exception ab – obwohl die Typsignatur <code>-&gt; int</code> einen normalen Zahlenwert versprochen hat.</li>
+<li><strong>Totale Funktion (Vollständig):</strong> Liefert für <strong>jede mögliche Eingabe</strong> einen regulären, im Rückgabetyp sichtbaren Wert zurück (z. B. als Ergebnistupel <code>(wert, erfolgreich)</code> oder als Union-Typ <code>Erfolg | Fehler</code>).</li>
+<li><strong>Vorteil:</strong> Der Aufrufer (und <code>mypy</code>) erkennt schon an der Signatur, dass ein Fehlerfall behandelt werden muss.</li>
+</ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Beispiel: Die Rabatt-Fabrik für Ada&#39;s Blumenladen</h4>
+<h4>Totale Funktion im Vergleich</h4>
 <pre><code class="language-python">from typing import Callable
 
-# HoF (Funktions-Fabrik): Baut eine fertige Rabattfunktion!
-def erstelle_rabatt_rechner(prozent: float) -&gt; Callable[[float], float]:
-    &quot;&quot;&quot;Packt &#39;prozent&#39; in den Rucksack (Closure) der inneren Funktion&quot;&quot;&quot;
-    def rabattiere(betrag: float) -&gt; float:
-        return betrag * (1.0 - prozent / 100.0)
-    return rabattiere  # Gibt die Funktion OHNE () zurück!
+# Signatur für eine Zeilenpreis-Funktion:
+type ZeilenRechner = Callable[[BestellPosition], int]
 
-# 1. Wir produzieren zwei maßgeschneiderte Funktionen:
-rabatt_stammkunde = erstelle_rabatt_rechner(10.0)
-rabatt_vip = erstelle_rabatt_rechner(25.0)
+# Totale Funktion: Stürzt auch bei menge &lt;= 0 niemals ab!
+def berechne_stueckpreis_sicher(
+    gesamt_cent: int,
+    menge: int,
+) -&gt; tuple[int, bool]:
+    &quot;&quot;&quot;Gibt (stueckpreis_cent, ist_gueltig) zurück.&quot;&quot;&quot;
+    if menge &lt;= 0 or gesamt_cent &lt; 0:
+        return (0, False)  # Regulärer Rückgabewert statt Crash
+    return (gesamt_cent // menge, True)
 
-# 2. Später im Kassensystem wenden wir sie einfach an:
-print(rabatt_stammkunde(100.0))  # 90.0 € (weiß noch: 10%!)
-print(rabatt_vip(100.0))          # 75.0 € (weiß noch: 25%!)
+stueck_cent, ok = berechne_stueckpreis_sicher(4500, menge=0)
+if not ok:
+    print(&quot;Ungültige Stückzahl sauber behandelt.&quot;)
 </code></pre>
-<ul>
-<li><code>rabatt_stammkunde</code> erinnert sich dank <em>Closure</em> immer an seine <code>10.0</code> %!</li>
-</ul>
 </div>
 
 </div>
@@ -1252,51 +1215,46 @@ print(rabatt_vip(100.0))          # 75.0 € (weiß noch: 25%!)
             </div>
         </article>
         <article class="slide-card" id="folie-21">
-            <div class="slide-badge">Folie 21 / 29</div>
+            <div class="slide-badge">Folie 21 / 31</div>
             <div class="slide-content">
-                <h3>Currying &amp; Partielle Applikation (&quot;Parameter vor-ausfüllen&quot;)</h3>
+                <h3>Higher-Order Functions &amp; Closures („Funktions-Fabrik mit Rucksack“)</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Oft hat man eine allgemeine Funktion mit mehreren Parametern (z. B. <code>berechne_brutto(steuersatz, netto)</code>), möchte aber einen Parameter fest voreinstellen:</p>
-<h4>1. Partielle Applikation (&quot;Vor-Ausfüllen&quot; mit <code>partial</code>):</h4>
+<p>Da Funktionen in Python normale Objekte sind, können wir Funktionen schreiben, die mit anderen Funktionen arbeiten:</p>
+<h4>Wann heißt eine Funktion „Higher-Order Function“ (HoF)?</h4>
+<p>Wenn sie mindestens eine dieser beiden Eigenschaften erfüllt:</p>
+<ol>
+<li>Sie nimmt eine <strong>Funktion als Parameter</strong> entgegen (z. B. <code>map(fn, daten)</code>), <strong>oder</strong></li>
+<li>Sie <strong>erzeugt eine neue Funktion</strong> und gibt diese als Ergebnis zurück (<strong>Funktions-Fabrik</strong>).</li>
+</ol>
+<h4>Was ist eine Closure („Funktion mit Rucksack“)?</h4>
 <ul>
-<li>Wie bei einem Überweisungsformular, in das der Empfänger schon fest eingedruckt ist: Man legt das erste Argument fest (z. B. <code>steuersatz = 0.07</code>) und erhält eine neue, einfachere Funktion, die nur noch den <code>netto</code>-Betrag braucht.</li>
-</ul>
-<h4>2. Currying (nach dem Mathematiker Haskell Curry):</h4>
-<ul>
-<li>Eine Funktion mit 2 Parametern wird so geschrieben, dass sie die Parameter <strong>nacheinander einzeln</strong> entgegennimmt:<div style="background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-family: monospace; font-size: 0.88em; text-align: center; margin: 6px 0; color: #1e293b; font-weight: 600;">
-  (Steuersatz × Netto → Brutto) &nbsp; ⟺ &nbsp; Steuersatz → (Netto → Brutto)
-</div></li>
-<li>Statt <code>f(0.07, 20.0)</code> kann man <code>f(0.07)</code> aufrufen, um einen Steuerrechner zu erhalten!</li>
+<li>Wenn eine äußere Fabrik-Funktion (<code>erstelle_rabatt_rechner(prozent=10)</code>) eine innere Funktion (<code>rabattiere(betrag_cent)</code>) erzeugt und zurückgibt, merkt sich die innere Funktion die Variable <code>prozent = 10</code> dauerhaft in einer unsichtbaren Umgebung (<strong>Closure</strong>), auch nachdem die äußere Funktion längst beendet ist.</li>
 </ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Praxis: Steuersätze im Blumenladen voreinstellen</h4>
-<pre><code class="language-python">from functools import partial
+<h4>Beispiel: Rabatt-Fabrik mit Closure</h4>
+<pre><code class="language-python">from typing import Callable
 
-# Allgemeine Funktion mit 2 Parametern:
-def berechne_brutto(steuersatz: float, netto: float) -&gt; float:
-    return round(netto * (1.0 + steuersatz), 2)
+def erstelle_rabatt_rechner(prozent: int) -&gt; Callable[[int], int]:
+    &quot;&quot;&quot;HoF: Erzeugt eine Funktion mit &#39;prozent&#39; im Closure-Rucksack.&quot;&quot;&quot;
+    def rabattiere(betrag_cent: int) -&gt; int:
+        return (betrag_cent * (100 - prozent)) // 100
+        
+    return rabattiere  # Rückgabe des Funktionsobjekts OHNE ()
 
-# 1. Partielle Applikation (Steuersatz fest voreinstellen):
-mwst_pflanzen = partial(berechne_brutto, 0.07)  # 7% für Pflanzen
-mwst_deko = partial(berechne_brutto, 0.19)      # 19% für Übertöpfe
+# 1. Zwei spezialisierte Funktionen herstellen:
+stammkunden_rabatt = erstelle_rabatt_rechner(10)  # Rucksack: prozent=10
+vip_rabatt = erstelle_rabatt_rechner(25)          # Rucksack: prozent=25
 
-# Im Kassen-Code brauchen wir nur noch den Netto-Preis übergeben:
-print(mwst_pflanzen(20.0))  # 21.40 €
-print(mwst_deko(20.0))      # 23.80 €
-
-# 2. Zum Vergleich als Curried-Funktion:
-curried_brutto = lambda satz: lambda netto: round(netto * (1.0 + satz), 2)
-print(curried_brutto(0.07)(20.0))  # 21.40 €
+# 2. Später im Kassensystem aufrufen:
+print(stammkunden_rabatt(10_000))  # 9000 Cent (90,00 EUR)
+print(vip_rabatt(10_000))          # 7500 Cent (75,00 EUR)
 </code></pre>
-<ul>
-<li>Ideal, um Funktionen passgenau für Daten-Pipelines (<code>map</code>) vorzubereiten!</li>
-</ul>
 </div>
 
 </div>
@@ -1305,81 +1263,46 @@ print(curried_brutto(0.07)(20.0))  # 21.40 €
             </div>
         </article>
         <article class="slide-card" id="folie-22">
-            <div class="slide-badge">Folie 22 / 29</div>
+            <div class="slide-badge">Folie 22 / 31</div>
             <div class="slide-content">
-                <h3>Ada&#39;s Blumenladen: Datenfluss mit Daten- &amp; Funktionsboxen</h3>
-<div class="two-cols-wide-left">
+                <h3>Currying &amp; Partielle Applikation (<code>functools.partial</code>)</h3>
+<div class="two-cols">
 <div class="col">
 
-<div class="mermaid">
-flowchart TD
-    subgraph InputData["1. Kompositionierte Daten (Records)"]
-        B["Bestellung: (Kunde, Positionen-Liste)"]
-        K["Kunde: (Id, Typ)"]
-        Pos["Positionen: Liste(Position)"]
-        B --> K
-        B --> Pos
-    end
-
-    subgraph FunctionsAsData["2. Funktionen als Daten (First-Class)"]
-        FnPos["Funktionsdatum:<br/>berechne_zeile (Pos → float)"]
-        BoxStrat["Funktionsbox:<br/>bestimme_rabatt_strategie(Kunde)"]
-        K --> BoxStrat
-        BoxStrat --> FnRabatt["Funktionsdatum:<br/>RabattFn (float → float)"]
-    end
-
-    subgraph Processing["3. Transformations-Pipeline"]
-        MapBox["Funktionsbox: map()"]
-        Pos --> MapBox
-        FnPos -.->|übergeben an| MapBox
-        MapBox --> PosSummen["Kompositioniert:<br/>Liste(Zeilenbetrag: float)"]
-        
-        SumBox["Funktionsbox: reduce / sum()"]
-        PosSummen --> SumBox
-        SumBox --> Zwischensumme["Zwischensumme: float"]
-        
-        ApplyBox["Funktionsbox: anwenden()"]
-        Zwischensumme --> ApplyBox
-        FnRabatt -.->|übergeben an| ApplyBox
-        ApplyBox --> Endpreis["Endpreis: float"]
-    end
-</div>
+<p>Häufig existiert bereits eine allgemeine Funktion mit mehreren Parametern, z. B. <code>berechne_brutto_cent(mwst_prozent: int, netto_cent: int) -&gt; int</code>. Für eine Pipeline benötigen wir jedoch eine Funktion, die <strong>nur noch einen einzigen Parameter</strong> (<code>netto_cent</code>) erwartet.</p>
+<h4>1. Partielle Applikation mit <code>functools.partial</code>:</h4>
+<ul>
+<li>Fixiert („friert ein“) einen oder mehrere Parameter einer bestehenden Funktion auf einen festen Wert.</li>
+<li>Aus einer Funktion mit 2 Parametern entsteht sofort eine spezialisierte Funktion mit 1 Parameter.</li>
+</ul>
+<h4>2. Currying (nach Haskell Curry):</h4>
+<ul>
+<li>Zerlegt eine Funktion mit mehreren Parametern <code>(A, B) -&gt; C</code> in eine Kette einstelliger Funktionen <code>A -&gt; (B -&gt; C)</code>, die ihre Argumente nacheinander einzeln entgegennehmen.</li>
+</ul>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>Das Zusammenspiel im Code:</h4>
-<pre><code class="language-python">from typing import Callable, NamedTuple
+<h4>Steuersätze voreinstellen mit <code>partial</code></h4>
+<pre><code class="language-python">from functools import partial
 
-class BestellPosition(NamedTuple):
-    art_nr: str
-    menge: int
-    einzelpreis: float
+# Allgemeine Funktion mit 2 Parametern:
+def berechne_brutto_cent(mwst_prozent: int, netto_cent: int) -&gt; int:
+    return round(netto_cent * (100 + mwst_prozent) / 100)
 
-# 1. Kompositionierte Daten:
-pos1 = BestellPosition(&quot;PFL-01&quot;, 2, 15.0)
-pos2 = BestellPosition(&quot;TOPF-02&quot;, 1, 10.0)
-kunde = (&quot;K-42&quot;, &quot;Stammkunde&quot;)
+# 1. Partielle Applikation (Ersten Parameter festlegen):
+brutto_pflanzen = partial(berechne_brutto_cent, 7)   # 7 % MwSt.
+brutto_keramik = partial(berechne_brutto_cent, 19)   # 19 % MwSt.
 
-# 2. Funktionsdaten bereitstellen:
-berechne_zeile = lambda p: p.menge * p.einzelpreis
+# Aufruf benötigt nur noch den Nettobetrag in Cent:
+print(brutto_pflanzen(2000))  # 2140 Cent (21,40 EUR)
+print(brutto_keramik(2000))   # 2380 Cent (23,80 EUR)
 
-def waehle_rabatt(k) -&gt; Callable[[float], float]:
-    if k[1] == &quot;Stammkunde&quot;:
-        return lambda s: s * 0.9  # 10% Rabatt
-    return lambda s: s             # 0% Rabatt
-
-rabatt_fn = waehle_rabatt(kunde)
-
-# 3. Pipeline ausführen:
-zeilen_summen = list(map(berechne_zeile, [pos1, pos2]))
-zwischensumme = sum(zeilen_summen)   # 40.0 €
-endpreis = rabatt_fn(zwischensumme)   # 36.0 €
+# 2. Zum Vergleich als Curried-Funktion:
+curried_brutto = lambda mwst: lambda netto: round(netto * (100 + mwst) / 100)
+print(curried_brutto(7)(2000))  # 2140 Cent
 </code></pre>
-<ul>
-<li>Reiner Datenfluss: Keine Seiteneffekte, 100% deterministisch!</li>
-</ul>
 </div>
 
 </div>
@@ -1388,29 +1311,37 @@ endpreis = rabatt_fn(zwischensumme)   # 36.0 €
             </div>
         </article>
         <article class="slide-card" id="folie-23">
-            <div class="slide-badge">Folie 23 / 29</div>
+            <div class="slide-badge">Folie 23 / 31</div>
             <div class="slide-content">
-                <h3>Funktionaler Datenfluss: Programme als Funktionsboxen</h3>
+                <h3>Funktionaler Datenfluss: Programme als Funktionsboxen (Pipelines)</h3>
 <div class="two-cols-wide-left">
 <div class="col">
 
-<p>Statt Objekte kreuz und quer durch das System zu reichen und ihren Zustand zu manipulieren, betrachtet das <strong>Funktionale Design</strong> Programme als <strong>gerichtete Datenflüsse (Data Flow)</strong>:</p>
+<p>Statt eine Liste von Objekten in geschachtelten <code>for</code>-Schleifen Schritt für Schritt zu verändern, modelliert das <strong>Funktionale Design</strong> die Verarbeitung als <strong>gerichtete Datenfluss-Pipeline</strong>:</p>
 <ol>
-<li><strong>Input:</strong> Ein Strom unstrukturierter Rohdaten kommt an.</li>
-<li><strong>Funktionsboxen (Pipelines):</strong><br>Jede Box ist eine kleine, reine Funktion, die Daten filtert, umwandelt oder aggregiert.</li>
-<li><strong>Output:</strong> Das fertige Ergebnis verlässt die Pipeline.</li>
+<li><strong>Quelle (Input):</strong> Eine unveränderliche Sequenz von Rohdaten (z. B. Sensor-Messwerte oder Bestellpositionen) geht in die Pipeline hinein.</li>
+<li><strong>Reine Transformations-Stufen (Funktionsboxen):</strong><ul>
+<li><strong><code>filter(bedingung)</code>:</strong> Behält nur Elemente, welche die Bedingung erfüllen.</li>
+<li><strong><code>map(umwandlung)</code>:</strong> Wendet eine Pure Function auf jedes Element an und erzeugt transformierte Werte.</li>
+<li><strong><code>sum()</code> / <code>reduce()</code>:</strong> Verdichtet die Liste am Ende zu einem Gesamtergebnis (Aggregation).</li>
+</ul>
+</li>
+<li><strong>Vorteil:</strong> Jede Stufe ist frei von Seiteneffekten und einzeln testbar.</li>
 </ol>
-<p>Jede Box kann unabhängig getestet, ausgetauscht oder parallelisiert werden!</p>
 </div>
 <div class="col">
 
 <div class="mermaid">
 flowchart TD
-    In["Rohdaten: Sensor-Events"] --> F1["Box 1: filter(ist_aktiv)"]
-    F1 --> F2["Box 2: map(lese_feuchte)"]
-    F2 --> F3["Box 3: filter(unter_schwellwert)"]
-    F3 --> F4["Box 4: map(berechne_wasserbedarf)"]
-    F4 --> Out["Output: Bewässerungsplan"]
+    In[&quot;Rohdaten:&lt;br/&gt;Alle Gewächshaus-Töpfe&quot;] --&gt; F1[&quot;Stufe 1: filter()&lt;br/&gt;Nur Zimmerpflanzen&quot;]
+    F1 --&gt; F2[&quot;Stufe 2: filter()&lt;br/&gt;Bodenfeuchte &lt; 30 %&quot;]
+    F2 --&gt; F3[&quot;Stufe 3: map()&lt;br/&gt;Berechne Wasserbedarf in ml&quot;]
+    F3 --&gt; F4[&quot;Stufe 4: sum()&lt;br/&gt;Addiere Gesamtwasserbedarf&quot;]
+    F4 --&gt; Out[&quot;Ergebnis:&lt;br/&gt;Gesamte Gießmenge (ml)&quot;]
+    style F1 fill:#e8f8f5,stroke:#27ae60
+    style F2 fill:#e8f8f5,stroke:#27ae60
+    style F3 fill:#e3f2fd,stroke:#1565c0
+    style F4 fill:#fef9e7,stroke:#f39c12
 </div>
 </div>
 </div>
@@ -1418,22 +1349,22 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-24">
-            <div class="slide-badge">Folie 24 / 29</div>
+            <div class="slide-badge">Folie 24 / 31</div>
             <div class="slide-content">
-                <h3>Datenfluss-Pipelines in modernem Python</h3>
+                <h3>Datenfluss-Pipelines in Python: <code>map</code>/<code>filter</code> vs. Comprehensions</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>In Python bilden wir solche Funktionsketten elegant mit <strong>Generatoren</strong>, <strong>List Comprehensions</strong> oder den Standardfunktionen <code>map()</code> und <code>filter()</code> ab:</p>
-<h4>Aufgabe im Pflanzenladen:</h4>
-<p>Aus einer Liste aller Töpfe:</p>
-<ol>
-<li>Filtere nur Zimmerpflanzen heraus.</li>
-<li>Finde diejenigen mit Feuchtigkeit &lt; 30%.</li>
-<li>Berechne die benötigte Gießmenge in Millilitern.</li>
-<li>Berechne die Gesamtmenge an Wasser.</li>
-</ol>
-<p>Kein Schleifenspaghetti mit Zwischenvariablen!</p>
+<p>In Python lassen sich funktionale Pipelines auf zwei gleichwertige Arten formulieren:</p>
+<h4>1. Klassisch mit <code>filter()</code> und <code>map()</code>:</h4>
+<ul>
+<li>Ideal, wenn bereits fertige Funktionen (z. B. aus <code>functools.partial</code>) vorliegen, die man direkt ohne <code>lambda</code> übergeben kann.</li>
+</ul>
+<h4>2. Pythonisch mit Generator- &amp; List-Comprehensions:</h4>
+<ul>
+<li>Verbindet <code>map</code> und <code>filter</code> in einer direkt lesbaren Ausdrucksform:<br><code>[transformation(x) for x in daten if bedingung(x)]</code></li>
+<li>Mit runden Klammern <code>( ... for x in daten )</code> entsteht ein <strong>Generator</strong>, der die Elemente speicherschonend erst bei Bedarf (<em>Lazy Evaluation</em>) berechnet.</li>
+</ul>
 </div>
 <div class="col">
 
@@ -1441,30 +1372,32 @@ flowchart TD
 
 @dataclass(frozen=True)
 class TopfStatus:
-    id: str
+    topf_id: str
     kategorie: str
-    feuchtigkeit_prozent: int
+    feuchte_prozent: int
 
-daten = [
+messwerte = (
     TopfStatus(&quot;T1&quot;, &quot;Zimmer&quot;, 25),
-    TopfStatus(&quot;T2&quot;, &quot;Garten&quot;, 15),
+    TopfStatus(&quot;T2&quot;, &quot;Freiland&quot;, 15),
     TopfStatus(&quot;T3&quot;, &quot;Zimmer&quot;, 55),
     TopfStatus(&quot;T4&quot;, &quot;Zimmer&quot;, 20),
-]
-
-# Deklarative Datenfluss-Pipeline:
-trockene_zimmerpflanzen = (
-    t for t in daten 
-    if t.kategorie == &quot;Zimmer&quot; and t.feuchtigkeit_prozent &lt; 30
 )
 
+# Stufe 1 &amp; 2: Trockene Zimmerpflanzen filtern (Generator):
+trockene_toepfe = (
+    t for t in messwerte
+    if t.kategorie == &quot;Zimmer&quot; and t.feuchte_prozent &lt; 30
+)
+
+# Stufe 3: Wasserbedarf je Topf berechnen (map):
 wasserbedarf_ml = [
-    (100 - t.feuchtigkeit_prozent) * 5 
-    for t in trockene_zimmerpflanzen
+    (100 - t.feuchte_prozent) * 5
+    for t in trockene_toepfe
 ]
 
-print(f&quot;Bedarf: {wasserbedarf_ml} ml&quot;) # [375, 400] ml
-print(f&quot;Gesamt: {sum(wasserbedarf_ml)} ml&quot;) # 775 ml
+# Stufe 4: Aggregation zum Gesamtwert:
+print(wasserbedarf_ml)       # [375, 400]
+print(sum(wasserbedarf_ml))  # 775 ml Gesamtbedarf
 </code></pre>
 </div>
 </div>
@@ -1472,45 +1405,63 @@ print(f&quot;Gesamt: {sum(wasserbedarf_ml)} ml&quot;) # 775 ml
             </div>
         </article>
         <article class="slide-card" id="folie-25">
-            <div class="slide-badge">Folie 25 / 29</div>
+            <div class="slide-badge">Folie 25 / 31</div>
             <div class="slide-content">
-                <h3>Pattern Matching: Das Gegenbeispiel (Anti-Pattern)</h3>
+                <h3>Synthese: Daten- &amp; Funktionsboxen in Ada&#39;s Blumenladen</h3>
 <div class="two-cols">
 <div class="col">
 
-<h4>Warum altes <code>if/elif isinstance</code> fehleranfällig ist:</h4>
-<p>In älterem Python-Code oder prozeduralem Stil prüft man Typen oft über verschachtelte <code>if isinstance(...)</code>-Kaskaden:</p>
-<ol>
-<li><strong>Kein automatisches Entpacken:</strong> Attribute müssen manuell ausgelesen und lokalen Variablen zugewiesen werden.</li>
-<li><strong>Laufzeitfehler (<code>AttributeError</code>):</strong> Greift man versehentlich auf ein Attribut zu, das in einer Subklasse fehlt, stürzt das System zur Laufzeit ab!</li>
-<li><strong>Schwer lesbare Schachtelung:</strong> Zusätzliche Bedingungen (Guards) erfordern tiefe <code>if/else</code>-Verschachtelungen.</li>
-<li><strong>Fehlende Vollständigkeitsprüfung:</strong> Vergisst man einen neuen Event-Typ, fällt er stillschweigend durch!</li>
-</ol>
+<p>Hier greifen <strong>Produkt-Typen</strong>, <strong>First-Class Functions</strong>, <strong>Closures</strong> und <strong>Pipelines</strong> in einer kompletten Preisberechnung ineinander:</p>
+<div class="mermaid">
+flowchart TD
+    Pos[&quot;Positionen-Tupel&lt;br/&gt;(BestellPosition)&quot;] --&gt; MapBox[&quot;1. map(berechne_zeile)&quot;]
+    FnZeile[&quot;Funktion: berechne_zeile&lt;br/&gt;(BestellPosition → int)&quot;] -.-&gt; MapBox
+    MapBox --&gt; Summen[&quot;Zeilensummen (list[int])&quot;]
+    Summen --&gt; SumBox[&quot;2. sum()&quot;]
+    SumBox --&gt; Netto[&quot;Zwischensumme (int)&quot;]
+    Netto --&gt; RabattBox[&quot;3. rabatt_fn(netto)&quot;]
+    FnRabatt[&quot;Closure aus erstelle_rabatt_rechner&lt;br/&gt;(int → int)&quot;] -.-&gt; RabattBox
+    RabattBox --&gt; BruttoBox[&quot;4. brutto_pflanzen(rabattiert)&quot;]
+    BruttoBox --&gt; Endpreis[&quot;Endpreis in Cent (int)&quot;]
+    style MapBox fill:#e8f8f5,stroke:#27ae60
+    style SumBox fill:#e8f8f5,stroke:#27ae60
+    style RabattBox fill:#e3f2fd,stroke:#1565c0
+    style BruttoBox fill:#fef9e7,stroke:#f39c12
+</div>
 </div>
 <div class="col">
 
 <div class="col-card">
 
-<h4>❌ Anti-Pattern: Spaghetti aus isinstance &amp; if</h4>
-<pre><code class="language-python"># Unübersichtlich, fehleranfällig und redundant:
-def verarbeite_transaktion_alt(event):
-    if isinstance(event, NormalerVerkauf):
-        b = event.betrag
-        print(f&quot;Standardkauf über {b:.2f} € verbucht.&quot;)
-        
-    elif isinstance(event, ExpressLieferung):
-        # Manuelles Entpacken aller Attribute:
-        b = event.betrag
-        k = event.kurier_id
-        # Verschachtelte Bedingung:
-        if getattr(event, &quot;eilig&quot;, False):
-            print(f&quot;🚨 Prio-Express über {b:.2f} € an Kurier {k}!&quot;)
-        else:
-            print(f&quot;📦 Standard-Kurier {k} beauftragt.&quot;)
-            
-    else:
-        # Fällt stillschweigend durch, wenn vergessen!
-        print(&quot;❌ Unbekanntes Event!&quot;)
+<pre><code class="language-python">from functools import partial
+from typing import Callable, NamedTuple
+
+class BestellPosition(NamedTuple):
+    art_nr: str
+    menge: int
+    einzelpreis_cent: int
+
+def berechne_zeile(p: BestellPosition) -&gt; int:
+    return p.menge * p.einzelpreis_cent
+
+def waehle_rabatt_fn(kundentyp: str) -&gt; Callable[[int], int]:
+    rabatt = 10 if kundentyp == &quot;Stammkunde&quot; else 0
+    return lambda betrag: (betrag * (100 - rabatt)) // 100
+
+brutto_pflanzen = partial(
+    lambda mwst, netto: round(netto * (100 + mwst) / 100), 7
+)
+
+# Ausführung der Pipeline ohne veränderlichen Zustand:
+warenkorb = (
+    BestellPosition(&quot;PFL-01&quot;, 2, 1500),
+    BestellPosition(&quot;PFL-02&quot;, 1, 1000),
+)
+rabatt_fn = waehle_rabatt_fn(&quot;Stammkunde&quot;)
+
+zwischensumme = sum(map(berechne_zeile, warenkorb))  # 4000 Cent
+nach_rabatt = rabatt_fn(zwischensumme)               # 3600 Cent
+endpreis_cent = brutto_pflanzen(nach_rabatt)         # 3852 Cent
 </code></pre>
 </div>
 
@@ -1520,83 +1471,184 @@ def verarbeite_transaktion_alt(event):
             </div>
         </article>
         <article class="slide-card" id="folie-26">
-            <div class="slide-badge">Folie 26 / 29</div>
+            <div class="slide-badge">Folie 26 / 31</div>
             <div class="slide-content">
-                <h3>Modernes Structural Pattern Matching (<code>match/case</code>)</h3>
+                <h3>Pattern Matching: Warum <code>if/isinstance</code>-Kaskaden fehleranfällig sind</h3>
 <div class="two-cols">
 <div class="col">
 
-<p>Eingeführt in <strong>Python 3.10</strong>: Das mächtigste Werkzeug zur Datenzerlegung.</p>
-<h4>Warum viel besser als altes <code>switch/case</code>?</h4>
-<ul>
-<li>Prüft nicht nur Werte, sondern die <strong>Struktur</strong> und die <strong>Klassen</strong> von Objekten!</li>
-<li><strong>Automatisches Entpacken (Destructuring):</strong><br>Attribute werden direkt in lokale Variablen gebunden.</li>
-<li><strong>Guards (<code>if ...</code>):</strong><br>Zusätzliche Bedingungen direkt im Pattern prüfbar.</li>
-<li>Ersetzt hässliche und fehleranfällige <code>if isinstance(...)</code> Kaskaden!</li>
-</ul>
+<p>Wie verarbeiten wir nun einen <strong>Union-Typ</strong> (z. B. unterschiedliche Events aus unserem <code>EventBus</code>: <code>NormalerVerkauf | ExpressLieferung | Stornierung</code>)?</p>
+<h4>Die 4 Schwächen klassischer <code>if isinstance(...)</code>-Ketten:</h4>
+<ol>
+<li><strong>Manuelles Auspacken:</strong> Jedes Attribut muss einzeln über Punktnotation (<code>event.betrag_cent</code>) in Hilfsvariablen kopiert werden.</li>
+<li><strong>Tiefe Verschachtelung:</strong> Wenn zusätzlich zum Typ noch Wertebereiche geprüft werden (<code>if event.betrag_cent &gt;= 10_000</code>), entstehen schwer lesbare <code>if/else</code>-Pyramiden.</li>
+<li><strong>Gefahr von <code>AttributeError</code>:</strong> Greift man im falschen Zweig auf ein Attribut zu, das nur <code>ExpressLieferung</code> besitzt, stürzt das Programm zur Laufzeit ab.</li>
+<li><strong>Unübersichtlichkeit bei Tupeln/Sequenzen:</strong> Das Prüfen auf leere oder mehrteilige Listen erfordert umständliche <code>len()</code>-Abfragen.</li>
+</ol>
 </div>
 <div class="col">
 
-<pre><code class="language-python">from dataclasses import dataclass
+<div class="col-card">
 
-@dataclass
-class NormalerVerkauf:
-    betrag: float
-
-@dataclass
-class ExpressLieferung:
-    betrag: float
-    kurier_id: str
-    eilig: bool
-
-def verarbeite_transaktion(event):
-    match event:
-        case NormalerVerkauf(betrag=b):
-            print(f&quot;Standardkauf über {b:.2f} € verbucht.&quot;)
+<h4>Negativbeispiel: Geschachtelte <code>isinstance</code>-Kaskade</h4>
+<pre><code class="language-python">def verarbeite_event_alt(event: object) -&gt; str:
+    if isinstance(event, NormalerVerkauf):
+        b = event.betrag_cent
+        return f&quot;Standardkauf ({b} Cent) verbucht.&quot;
+        
+    elif isinstance(event, ExpressLieferung):
+        b = event.betrag_cent
+        k = event.kurier_id
+        if event.eilig:
+            if b &gt;= 10_000:
+                return f&quot;VIP-Prio-Express ({b} Cent) mit Kurier {k}!&quot;
+            else:
+                return f&quot;Prio-Express mit Kurier {k}.&quot;
+        else:
+            return f&quot;Standard-Express mit Kurier {k}.&quot;
             
-        case ExpressLieferung(betrag=b, kurier_id=k, eilig=True):
-            print(f&quot;🚨 Prio-Express über {b:.2f} € an Kurier {k}!&quot;)
-            
-        case ExpressLieferung(betrag=b, kurier_id=k, eilig=False):
-            print(f&quot;📦 Standard-Kurier {k} beauftragt.&quot;)
-            
-        case _:
-            print(&quot;❌ Unbekanntes Event!&quot;)
+    else:
+        return &quot;Unbekanntes Event&quot;
 </code></pre>
+</div>
+
 </div>
 </div>
 
             </div>
         </article>
         <article class="slide-card" id="folie-27">
-            <div class="slide-badge">Folie 27 / 29</div>
+            <div class="slide-badge">Folie 27 / 31</div>
             <div class="slide-content">
-                <h3>Zusammenfassung Modul 4</h3>
+                <h3>Modernes Structural Pattern Matching (<code>match/case</code>) mit Guards</h3>
 <div class="two-cols">
 <div class="col">
 
+<p>Seit <strong>Python 3.10</strong> bietet <code>match/case</code> echtes <strong>Structural Pattern Matching</strong> – das Gegenstück zu unseren Produkt- und Union-Typen:</p>
+<h4>Die 3 Stärken von <code>match/case</code>:</h4>
 <ol>
-<li><strong>Querschneidende Belange</strong> (Logging, Caching, Retry) gehören nicht in die Fachklassen (Code Tangling &amp; Scattering vermeiden).</li>
-<li><strong>AOP &amp; UML-Modellierung:</strong> Aspekte werden als <code>&lt;&lt;aspect&gt;&gt;</code> modelliert und in Python elegant via Decorators umgesetzt.</li>
-<li><strong>Observer Pattern &amp; EventBus</strong> entkoppeln Subsysteme vollständig: Sender kennen ihre Empfänger nicht.</li>
-<li><strong>Mutability ist gefährlich:</strong> Veränderlicher Zustand führt zu heimlichen Seiteneffekten und Aliasing-Bugs.</li>
+<li><strong>Struktur- &amp; Typprüfung:</strong> Prüft die Klasse und die enthaltenen Feldwerte in einem einzigen Muster (<code>case ExpressLieferung(..., eilig=True):</code>).</li>
+<li><strong>Automatisches Entpacken (<em>Destructuring</em>):</strong><br>Extrahiert Felder direkt in lokale Variablen (<code>betrag_cent=b, kurier_id=k</code>).</li>
+<li><strong>Guards (<code>if</code>-Wächter direkt im <code>case</code>):</strong><br>Zusätzliche Wertbedingungen (<code>if b &gt;= 10_000</code>) stehen flach in derselben <code>case</code>-Zeile statt in geschachtelten Unter-Blöcken.</li>
 </ol>
 </div>
 <div class="col">
 
-<ol start="5">
-<li><strong>Typen im Funktionalen Design:</strong> Primitive Typen, Produkt-Typen (Tupel), Union-Typen und Listen bilden das Datenfundament.</li>
-<li><strong>Higher-Order Functions &amp; Currying:</strong> Funktionen sind Daten (First-Class Citizens) und können spezialisiert werden.</li>
-<li><strong>Datenfluss-Pipelines:</strong> Modellierung von Systemen als gerichtete Sequenz seiteneffektfreier Funktionsboxen.</li>
-<li><strong>Structural Pattern Matching (<code>match/case</code>)</strong> zerlegt strukturierte Events deklarativ statt mit <code>isinstance</code>-Spaghetti.</li>
-</ol>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class NormalerVerkauf:
+    betrag_cent: int
+
+@dataclass(frozen=True)
+class ExpressLieferung:
+    betrag_cent: int
+    kurier_id: str
+    eilig: bool
+
+type BestellEvent = NormalerVerkauf | ExpressLieferung
+
+def verarbeite_event(event: BestellEvent) -&gt; str:
+    match event:
+        case NormalerVerkauf(betrag_cent=b):
+            return f&quot;Standardkauf ({b} Cent) verbucht.&quot;
+
+        # Destructuring + Wert-Match (eilig=True) + Guard (if b &gt;= 10_000):
+        case ExpressLieferung(betrag_cent=b, kurier_id=k, eilig=True) if b &gt;= 10_000:
+            return f&quot;VIP-Prio-Express ({b} Cent) mit Kurier {k}!&quot;
+
+        case ExpressLieferung(kurier_id=k, eilig=True):
+            return f&quot;Prio-Express mit Kurier {k}.&quot;
+
+        case ExpressLieferung(kurier_id=k, eilig=False):
+            return f&quot;Standard-Express mit Kurier {k}.&quot;
+
+        case _:
+            return &quot;Unbekanntes Event&quot;
+</code></pre>
 </div>
 </div>
 
             </div>
         </article>
         <article class="slide-card" id="folie-28">
-            <div class="slide-badge">Folie 28 / 29</div>
+            <div class="slide-badge">Folie 28 / 31</div>
+            <div class="slide-content">
+                <h3>Architektur-Synthese: OOP und Funktionales Design kombinieren</h3>
+<div class="two-cols">
+<div class="col">
+
+<p>Müssen wir uns zwischen Objektorientierung (Modul 1–3) und Funktionalem Design (Modul 4) entscheiden? <strong>Nein – moderne Python-Architekturen kombinieren beide Paradigmen gezielt!</strong></p>
+<h4>Das Architekturmuster: <em>„Functional Core, Imperative Shell“</em></h4>
+<ol>
+<li><strong>Functional Core (Funktionaler Kern im Inneren):</strong><ul>
+<li><strong>Werkzeuge:</strong> <code>@dataclass(frozen=True)</code>, <code>NamedTuple</code>, Union-Typen (<code>|</code>), Pure Functions, Pipelines und <code>match/case</code>.</li>
+<li><strong>Einsatzgebiet:</strong> Alle fachlichen Berechnungen (Preise, Rabatte, Steuern, Bewässerungsformeln) und Entscheidungsregeln.</li>
+<li><strong>Vorteil:</strong> 100 % frei von Seiteneffekten, keine Datenbank-Mocks nötig, deterministisch testbar.</li>
+</ul>
+</li>
+<li><strong>Imperative / OO Shell (Objektorientierte Schale außen):</strong><ul>
+<li><strong>Werkzeuge:</strong> Services (<code>BestellService</code>), Ports (<code>Protocol</code>), Adapter (<code>SqliteAdapter</code>), <code>EventBus</code> und Decorators (<code>@retry_with_backoff</code>).</li>
+<li><strong>Einsatzgebiet:</strong> Modulgrenzen verwalten, Daten aus Datenbanken laden, den <em>Functional Core</em> aufrufen und Ergebnisse wieder speichern.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div class="col">
+
+<div class="mermaid">
+flowchart TD
+    subgraph Shell[&quot;Äußere Schale: OOP, Ports, Adapter &amp; Aspekte&quot;]
+        Adapt[&quot;SqliteAdapter / API-Client&lt;br/&gt;(@retry_with_backoff, @measure_time)&quot;]
+        Service[&quot;Application Service &amp; EventBus&lt;br/&gt;(Koordiniert Zustand &amp; I/O)&quot;]
+        
+        subgraph Core[&quot;Innerer Kern: Functional Core (100 % Pure)&quot;]
+            Types[&quot;Unveränderliche Typen&lt;br/&gt;(frozen=True, NamedTuple, Union |)&quot;]
+            Pure[&quot;Pure Functions, Pipelines&lt;br/&gt;&amp; Pattern Matching (match/case)&quot;]
+            Types --&gt; Pure
+        end
+        
+        Adapt &lt;--&gt; Service
+        Service --&gt;|&quot;übergibt Werte&quot;| Core
+        Core --&gt;|&quot;liefert neues Ergebnis&quot;| Service
+    end
+    style Core fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
+    style Shell fill:#f8fafc,stroke:#64748b,stroke-dasharray: 5 5
+</div>
+</div>
+</div>
+
+            </div>
+        </article>
+        <article class="slide-card" id="folie-29">
+            <div class="slide-badge">Folie 29 / 31</div>
+            <div class="slide-content">
+                <h3>Zusammenfassung Modul 4</h3>
+<div class="two-cols">
+<div class="col">
+
+<ol>
+<li><strong>Querschneidende Belange &amp; AOP:</strong><br>Technischer Hilfscode (Logging, Zeitmessung, Retry) führt in Fachklassen zu <em>Code Tangling</em> und <em>Code Scattering</em>. Im UML-Klassendiagramm modellieren wir ihn als <code>&lt;&lt;aspect&gt;&gt;</code>, in Python setzen wir ihn als <strong>Decorator (<code>@</code>)</strong> um.</li>
+<li><strong>Decorator-Stacking:</strong><br>Beim Stapeln mehrerer Decorators werden diese <strong>von unten nach oben (von innen nach außen)</strong> um die Zielmethode gewickelt.</li>
+<li><strong>Observer Pattern (<code>EventBus</code>):</strong><br>Entkoppelt die Module aus Modul 3 über unveränderliche Events – der Sender (<code>verkauf</code>) muss seine Empfänger (<code>lager</code>, <code>logistik</code>) nicht kennen.</li>
+<li><strong>Pure Functions &amp; Immutability:</strong><br>Reine Funktionen haben keine Seiteneffekte; <code>@dataclass(frozen=True)</code> und <code>replace()</code> verhindern Aliasing-Bugs zuverlässig.</li>
+</ol>
+</div>
+<div class="col">
+
+<ol start="5">
+<li><strong>Algebraische Datentypen &amp; Totale Funktionen:</strong><br>Produkt-Typen (<code>NamedTuple</code>, kartesisches Produkt) und Union-Typen (<code>|</code>, disjunkte Vereinigung) modellieren Daten präzise. Totale Funktionen liefern auch im Fehlerfall definierte Rückgabewerte statt unerwarteter Abstürze.</li>
+<li><strong>Higher-Order Functions &amp; Pipelines:</strong><br>Closures („Funktion mit Rucksack“) und <code>functools.partial</code> erzeugen spezialisierte Funktionen für deklarative Datenfluss-Pipelines (<code>map</code>, <code>filter</code>, Comprehensions).</li>
+<li><strong>Structural Pattern Matching (<code>match/case</code>):</strong><br>Zerlegt Union-Typen und Events mit automatischem <em>Destructuring</em> und flachen <em>Guards (<code>if</code>)</em> statt fehleranfälliger <code>isinstance</code>-Kaskaden.</li>
+<li><strong>Functional Core, Imperative Shell:</strong><br>Funktionale Berechnungslogik im Kern ergänzt sich ideal mit objektorientierten Modulgrenzen und Adaptern in der äußeren Schale.</li>
+</ol>
+</div>
+</div>
+
+            </div>
+        </article>
+        <article class="slide-card" id="folie-30">
+            <div class="slide-badge">Folie 30 / 31</div>
             <div class="slide-content">
                 <h3>Denkpause &amp; Reflexionsfragen</h3>
 <div class="two-cols">
@@ -1605,24 +1657,25 @@ def verarbeite_transaktion(event):
 <div class="col-card">
 
 <h4>Frage 1: Pure Function oder Seiteneffekt?</h4>
-<p>Ist folgende Python-Funktion &quot;pure&quot;?  </p>
-<pre><code class="language-python">historie = []
-def addiere(a: int, b: int) -&gt; int:
-    historie.append((a, b))
+<p>Ist folgende Python-Funktion eine <em>Pure Function</em>?  </p>
+<pre><code class="language-python">protokoll: list[tuple[int, int]] = []
+
+def addiere_cent(a: int, b: int) -&gt; int:
+    protokoll.append((a, b))
     return a + b
 </code></pre>
-<p>Warum oder warum nicht?</p>
+<p>Begründen Sie Ihre Antwort anhand der Definition aus der Vorlesung.</p>
 </div>
 
 <div class="col-card" style="margin-top: 15px;">
 
-<h4>Frage 2: Decorator-Reihenfolge</h4>
-<p>Was passiert, wenn man zwei Decorators stapelt?  </p>
-<pre><code class="language-python">@measure_time
-@retry_with_backoff(max_retries=3)
-def sync_data(): ...
+<h4>Frage 2: Decorator-Stacking</h4>
+<p>Was ist der genaue Unterschied zwischen diesen beiden Stapel-Reihenfolgen?</p>
+<pre><code class="language-python"># Variante A:                 # Variante B:
+@measure_time                 @retry_with_backoff(max_retries=3)
+@retry_with_backoff(3)        @measure_time
+def sync_data(): ...          def sync_data(): ...
 </code></pre>
-<p>Misst <code>measure_time</code> die Gesamtdauer inkl. aller Retries oder nur den letzten Versuch?</p>
 </div>
 
 </div>
@@ -1632,8 +1685,12 @@ def sync_data(): ...
 
 <h4>Antworten zur Selbstkontrolle:</h4>
 <ol>
-<li><strong>Nein, sie ist NICHT pure!</strong><br>Sie modifiziert die globale Variable <code>historie</code> ⇒ Das ist ein verdeckter Seiteneffekt!</li>
-<li><strong>Die Gesamtdauer inklusive aller Retries!</strong><br>Decorators werden von <strong>unten nach oben</strong> (von innen nach außen) ausgewertet. <code>@retry_with_backoff</code> verpackt die Funktion; <code>@measure_time</code> verpackt die gesamte Retry-Schleife!</li>
+<li><strong>Nein, <code>addiere_cent</code> ist KEINE Pure Function!</strong><br>Obwohl sie für gleiche Eingaben immer <code>a + b</code> zurückgibt, verändert sie mit <code>protokoll.append(...)</code> eine Liste außerhalb ihres lokalen Gültigkeitsbereichs. Das ist ein <strong>verdeckter Seiteneffekt</strong>.</li>
+<li><strong>Unterschied beim Decorator-Stacking:</strong>  <ul>
+<li><strong>Variante A (<code>@measure_time</code> außen):</strong> Misst <strong>ein einziges Mal die Gesamtdauer</strong> des Aufrufs inklusive aller Wiederholungsversuche und <code>sleep</code>-Wartezeiten.</li>
+<li><strong>Variante B (<code>@retry_with_backoff</code> außen):</strong> Misst <strong>jeden einzelnen Versuch separat</strong>; schlägt die Funktion zweimal fehl und gelingt beim dritten Mal, werden drei einzelne Laufzeitmessungen protokolliert.</li>
+</ul>
+</li>
 </ol>
 </div>
 
@@ -1642,40 +1699,40 @@ def sync_data(): ...
 
             </div>
         </article>
-        <article class="slide-card" id="folie-29">
-            <div class="slide-badge">Folie 29 / 29</div>
+        <article class="slide-card" id="folie-31">
+            <div class="slide-badge">Folie 31 / 31</div>
             <div class="slide-content">
-                <h3>Ausblick auf Modul 5: Systemdesign, Cloud Native &amp; AI-Inference</h3>
+                <h3>Ausblick auf Modul 5: Systemdesign, Cloud Native &amp; KI-Integration</h3>
 <div class="two-cols">
 <div class="col">
 
 <h3>Was wir in Modul 4 erreicht haben:</h3>
 <ul>
-<li>Resilienz-Dekoratoren, Event-Bus, funktionale Datenpipelines und Pattern Matching. Unsere Komponenten sind intern sauber strukturiert.</li>
+<li>Unsere Module sind durch Decorators (<code>@retry_with_backoff</code>), den <code>EventBus</code> und einen seiteneffektfreien <em>Functional Core</em> intern sauber und robust aufgebaut.</li>
 </ul>
-<h3>Die nächste Herausforderung:</h3>
+<h3>Die nächste Frage auf Systemebene:</h3>
 <ul>
-<li>Unser Code läuft auf dem Laptop. Aber was passiert am Valentinstag, wenn 50.000 Kunden gleichzeitig bestellen? Wie skalieren wir horizontal in der Cloud?</li>
-<li><strong>Was uns in Modul 5 erwartet:</strong><ul>
-<li>„System First, Components Second“.</li>
-<li>Der 5-Stufen-Evolutionspfad von Single Instance zu Serverless.</li>
-<li>C4-Architekturmodell, Redis In-Memory-Caching und AWS CDK in Python.</li>
+<li>Bisher läuft unser gesamter Python-Code als einzelner Prozess auf einem Server. Was passiert aber am Valentinstag, wenn <strong>50.000 Kundinnen und Kunden gleichzeitig</strong> im Webshop bestellen und ein Server allein die Last nicht mehr schafft?</li>
+<li><strong>Was wir in Modul 5 lernen:</strong><ul>
+<li><strong>Top-Down Systemdesign („System First“):</strong> Verfügbarkeitsgarantien (SLAs) und der 5-Stufen-Evolutionspfad.</li>
+<li><strong>C4-Architekturdiagramme &amp; Sequenzdiagramme:</strong> Das Zusammenspiel von Load Balancern, Stateless App-Servern, Redis-Caches (<code>Cache-Aside</code>) und Message Queues.</li>
+<li><strong>Idempotente REST-APIs, KI-Agenten mit Guardrails &amp; Infrastructure as Code (AWS CDK).</strong></li>
 </ul>
 </li>
 </ul>
 <blockquote>
-<p><strong>Frage zum Weiterdenken:</strong> Warum ist Zustandslosigkeit (Statelessness) die wichtigste Eigenschaft für Systeme in der Cloud?</p>
+<p><strong>Verbindung zu Modul 4:</strong> Weil unsere funktionalen Berechnungen <strong>zustandslos (stateless)</strong> und frei von Seiteneffekten sind, lassen sie sich in Modul 5 problemlos auf 10 parallele Cloud-Server verteilen!</p>
 </blockquote>
 </div>
 <div class="col">
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M4 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M5 fill:#2980b9,stroke:#1f618d,stroke-width:3px,color:#fff

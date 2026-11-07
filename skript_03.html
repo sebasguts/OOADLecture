@@ -439,11 +439,11 @@
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M2 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M3 fill:#2ecc71,stroke:#27ae60,stroke-width:3px,color:#fff
@@ -484,21 +484,21 @@ flowchart TD
 
 <div class="mermaid">
 graph TD
-    subgraph Spaghetti["Die unmodulare God-Datei (app.py)"]
-        UI["Web-Oberfläche"]
-        AUTH["Passwort-Check"]
-        DB["Datenbank-SQL"]
-        MAIL["E-Mail-Versand"]
-        BIZ["Rabatt-Berechnung"]
-        LAGER["Lagerbestand"]
+    subgraph Spaghetti[&quot;Die unmodulare God-Datei (app.py)&quot;]
+        UI[&quot;Web-Oberfläche&quot;]
+        AUTH[&quot;Passwort-Check&quot;]
+        DB[&quot;Datenbank-SQL&quot;]
+        MAIL[&quot;E-Mail-Versand&quot;]
+        BIZ[&quot;Rabatt-Berechnung&quot;]
+        LAGER[&quot;Lagerbestand&quot;]
         
-        UI <--> AUTH
-        UI <--> DB
-        UI <--> BIZ
-        BIZ <--> DB
-        BIZ <--> MAIL
-        LAGER <--> DB
-        BIZ <--> LAGER
+        UI &lt;--&gt; AUTH
+        UI &lt;--&gt; DB
+        UI &lt;--&gt; BIZ
+        BIZ &lt;--&gt; DB
+        BIZ &lt;--&gt; MAIL
+        LAGER &lt;--&gt; DB
+        BIZ &lt;--&gt; LAGER
     end
     style Spaghetti fill:#ffebee,stroke:#c62828,stroke-width:2px
 </div>
@@ -568,23 +568,23 @@ graph TD
 
 <div class="mermaid">
 graph TD
-    subgraph Modular["Modulare Architektur"]
-        subgraph ModA["Modul: Verkauf"]
-            A1["Bestellung"]
-            A2["Warenkorb"]
+    subgraph Modular[&quot;Modulare Architektur&quot;]
+        subgraph ModA[&quot;Modul: Verkauf&quot;]
+            A1[&quot;Bestellung&quot;]
+            A2[&quot;Warenkorb&quot;]
         end
-        subgraph ModB["Modul: Lager"]
-            B1["Inventar"]
-            B2["Bestand"]
+        subgraph ModB[&quot;Modul: Lager&quot;]
+            B1[&quot;Inventar&quot;]
+            B2[&quot;Bestand&quot;]
         end
-        subgraph ModC["Modul: Common"]
-            C1["Artikel / Pflanze"]
-            C2["Geldbetrag"]
+        subgraph ModC[&quot;Modul: Common&quot;]
+            C1[&quot;Artikel / Pflanze&quot;]
+            C2[&quot;Geldbetrag&quot;]
         end
         
-        ModA -->|nutzt definierte Schnittstelle| ModB
-        ModA --> ModC
-        ModB --> ModC
+        ModA --&gt;|nutzt definierte Schnittstelle| ModB
+        ModA --&gt; ModC
+        ModB --&gt; ModC
     end
     style Modular fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
 </div>
@@ -672,11 +672,11 @@ def place_order():
 
 <div class="mermaid">
 flowchart TD
-    subgraph Bad["Niedrige Kohäsion (Sammeldatei)"]
-        U1["utils.py:<br/>- berechne_mwst()<br/>- sende_email()<br/>- pruefe_bodenfeuchte()"]
+    subgraph Bad[&quot;Niedrige Kohäsion (Sammeldatei)&quot;]
+        U1[&quot;utils.py:&lt;br/&gt;- berechne_mwst()&lt;br/&gt;- sende_email()&lt;br/&gt;- pruefe_bodenfeuchte()&quot;]
     end
-    subgraph Good["Hohe Kohäsion (Klarer Fokus)"]
-        G1["lager.py:<br/>- gib_bestand()<br/>- lagere_ein()<br/>- nehme_aus_lager()"]
+    subgraph Good[&quot;Hohe Kohäsion (Klarer Fokus)&quot;]
+        G1[&quot;lager.py:&lt;br/&gt;- gib_bestand()&lt;br/&gt;- lagere_ein()&lt;br/&gt;- nehme_aus_lager()&quot;]
     end
     style Bad fill:#ffebee,stroke:#c62828
     style Good fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
@@ -711,14 +711,14 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    subgraph Goal["Ziel: Hohe Kohäsion & Lose Kopplung"]
-        subgraph M1["Modul: Verkauf"]
-            V1["Warenkorb & Rabatt"]
+    subgraph Goal[&quot;Ziel: Hohe Kohäsion &amp; Lose Kopplung&quot;]
+        subgraph M1[&quot;Modul: Verkauf&quot;]
+            V1[&quot;Warenkorb &amp; Rabatt&quot;]
         end
-        subgraph M2["Modul: Lager"]
-            L1["Inventar & Bestand"]
+        subgraph M2[&quot;Modul: Lager&quot;]
+            L1[&quot;Inventar &amp; Bestand&quot;]
         end
-        M1 <-->|"Lose Kopplung<br/>(Schmale Schnittstelle)"| M2
+        M1 &lt;--&gt;|&quot;Lose Kopplung&lt;br/&gt;(Schmale Schnittstelle)&quot;| M2
     end
     style Goal fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
 </div>
@@ -757,24 +757,24 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    subgraph UI["Modul: UI / API"]
-        Screen["Webshop & Kassen-Oberfläche"]
+    subgraph UI[&quot;Modul: UI / API&quot;]
+        Screen[&quot;Webshop &amp; Kassen-Oberfläche&quot;]
     end
-    subgraph Verkauf["Modul: Verkauf"]
-        V_Pflanze["KatalogArtikel & Bestellung"]
+    subgraph Verkauf[&quot;Modul: Verkauf&quot;]
+        V_Pflanze[&quot;KatalogArtikel &amp; Bestellung&quot;]
     end
-    subgraph Lager["Modul: Lager"]
-        L_Pflanze["Inventar & Lagerbestand"]
+    subgraph Lager[&quot;Modul: Lager&quot;]
+        L_Pflanze[&quot;Inventar &amp; Lagerbestand&quot;]
     end
-    subgraph Common["Modul: Common (Basis)"]
-        Art["Artikel, Geldbetrag, Rolle"]
+    subgraph Common[&quot;Modul: Common (Basis)&quot;]
+        Art[&quot;Artikel, Geldbetrag, Rolle&quot;]
     end
 
-    UI --> Verkauf
-    UI --> Lager
-    Verkauf -->|fragt ab| Lager
-    Verkauf --> Common
-    Lager --> Common
+    UI --&gt; Verkauf
+    UI --&gt; Lager
+    Verkauf --&gt;|fragt ab| Lager
+    Verkauf --&gt; Common
+    Lager --&gt; Common
 
     style Common fill:#fef9e7,stroke:#f39c12,stroke-width:2px
     style Verkauf fill:#e8f8f5,stroke:#27ae60
@@ -816,7 +816,7 @@ flowchart TD
 <div class="mermaid">
 classDiagram
     class Artikel {
-        <<Common>>
+        &lt;&lt;Common&gt;&gt;
         +artikel_nr : str
         +name : str
     }
@@ -828,7 +828,7 @@ classDiagram
         +lagere_artikel_ein(a : Artikel, n : int)
         +nehme_artikel_aus_lager(a : Artikel, n : int)
     }
-    LagerModul --> Artikel : verwaltet
+    LagerModul --&gt; Artikel : verwaltet
 </div>
 <div style="font-size: 0.78em; color: #1e293b; margin-top: 6px; background: #f8fafc; border-left: 3px solid #27ae60; padding: 6px 10px;">
 <strong>Schnittstellen-Design:</strong> Sprechende Methodennamen (statt <code>upd_inv()</code>) und definierte Fachobjekte (<code>Artikel</code> statt loser Einzelwerte) als Parameter verwenden.
@@ -1003,8 +1003,8 @@ from partially initialized module &#39;bestellung&#39;
 
 <div class="mermaid">
 flowchart TD
-    B["bestellung.py<br/>1. importiert Kunde"] -->|"pausiert bestellung.py"| K["kunde.py<br/>2. importiert Bestellung"]
-    K -->|"sucht Bestellung in<br/>unfertigem Modul -> ImportError"| B
+    B[&quot;bestellung.py&lt;br/&gt;1. importiert Kunde&quot;] --&gt;|&quot;pausiert bestellung.py&quot;| K[&quot;kunde.py&lt;br/&gt;2. importiert Bestellung&quot;]
+    K --&gt;|&quot;sucht Bestellung in&lt;br/&gt;unfertigem Modul -&gt; ImportError&quot;| B
     style B fill:#ffebee,stroke:#c62828
     style K fill:#ffebee,stroke:#c62828
 </div>
@@ -1060,7 +1060,8 @@ class Bestellung:
         <article class="slide-card" id="folie-18">
             <div class="slide-badge">Folie 18 / 26</div>
             <div class="slide-content">
-                <h2>Architekturentscheidung: Wo speichern wir unsere Daten?</h2>
+                <h2>Modularitäts-Fallstudie: Entkopplung von Fachlogik und Datenspeicherung</h2>
+<p>Ein zentraler Prüfstein für modulare Softwarearchitektur ist die Frage: <strong>Wie unabhängig ist unsere Fachlogik von technischer Infrastruktur?</strong></p>
 <table>
 <thead>
 <tr>
@@ -1071,7 +1072,7 @@ class Bestellung:
 </thead>
 <tbody><tr>
 <td align="left"><strong>1. In-Memory (<code>dict</code> im RAM)</strong></td>
-<td align="left">Sehr schnell (<code>&lt; 1 ms</code>), kein Setup nötig, gut geeignet für Unit-Tests.</td>
+<td align="left">Extrem schnell (&lt; 1 ms), kein Setup nötig, ideal für isolierte Unit-Tests.</td>
 <td align="left">Bei Programmende gehen alle Daten verloren.</td>
 </tr>
 <tr>
@@ -1081,18 +1082,18 @@ class Bestellung:
 </tr>
 <tr>
 <td align="left"><strong>3. SQL-Datenbank (SQLite / Postgres)</strong></td>
-<td align="left">Transaktionssicher bei gleichzeitigem Zugriff, skaliert für große Datenmengen.</td>
-<td align="left">Höherer Einrichtungsaufwand; macht Unit-Tests langsamer.</td>
+<td align="left">Transaktionssicher (ACID) bei parallelem Zugriff, skaliert für große Datenmengen.</td>
+<td align="left">Setup-Aufwand; verlangsamt Unit-Tests durch I/O- und Tabellen-Overhead.</td>
 </tr>
 <tr>
 <td align="left"><strong>4. Cloud-Storage</strong></td>
-<td align="left">Automatische Backups, von mehreren Servern erreichbar.</td>
-<td align="left">Erfordert Netzwerkverbindung; laufende Kosten.</td>
+<td align="left">Automatische Backups, verteilt von mehreren Servern erreichbar.</td>
+<td align="left">Erfordert Netzwerkverbindung; Latenz &amp; laufende Betriebskosten.</td>
 </tr>
 </tbody></table>
 <div class="col-card" style="margin-top: 12px; font-size: 0.84em;">
 
-<p><strong>Konsequenz für die Architektur:</strong> Für schnelle automatisierte Unit-Tests benötigen wir <strong>In-Memory</strong>, für den Produktivbetrieb dagegen eine <strong>SQL-Datenbank</strong>. Die Fachlogik sollte daher so entworfen werden, dass sich die Speichertechnik austauschen lässt, ohne den Fachcode zu ändern.</p>
+<p><strong>Die modulare Herausforderung:</strong> Im Entwicklungs- und Testalltag wollen wir <strong>In-Memory</strong> (Null Wartezeit, keine externe DB). Im Produktivbetrieb brauchen wir eine <strong>SQL-Datenbank</strong>. Ein sauberes modulares Design zeichnet sich dadurch aus, dass sich die Speichertechnologie <strong>ohne Änderung einer einzigen Zeile Fachlogik</strong> austauschen lässt.</p>
 </div>
 
             </div>
@@ -1100,39 +1101,38 @@ class Bestellung:
         <article class="slide-card" id="folie-19">
             <div class="slide-badge">Folie 19 / 26</div>
             <div class="slide-content">
-                <h2>Klassische Schichtenarchitektur &amp; die „Datenbank-Dominanz“</h2>
+                <h2>Die Falle der „Datenbank-Dominanz“: Wenn Datenmodelle die Modularität zerstören</h2>
 <div class="two-cols">
 <div class="col">
 
-<h3>Die 3 klassischen Schichten:</h3>
+<h3>Was bedeutet „Datenbank-Dominanz“?</h3>
+<p>In klassischen Entwürfen steht die Datenbank im Mittelpunkt des Denkens: Man beginnt mit SQL-Tabellen und Foreign Keys, woraufhin die Fachlogik direkt auf DB-Verbindungen und ORM-Modelle aufbaut.</p>
+<h3>Warum das die Modularität zerstört:</h3>
 <ol>
-<li><strong>Präsentation (Oben – UI / API):</strong> Nimmt Benutzereingaben entgegen.</li>
-<li><strong>Geschäftslogik (Mitte – Fachmodule):</strong> <code>BestellService</code>, <code>LagerService</code>.</li>
-<li><strong>Datenzugriff (Unten – Datenbank):</strong> Speichert Daten per SQL.</li>
+<li><strong>Engste technische Kopplung:</strong> Die Geschäftslogik (<code>BestellService</code>) importiert SQL-Bibliotheken oder ORMs direkt.</li>
+<li><strong>Keine isolierten Modul-Tests:</strong> Fachlogik kann nicht ohne laufende Test-Datenbank getestet werden. Tests werden langsam und instabil.</li>
+<li><strong>Leaky Abstraction:</strong> Technische Details (SQL-Datentypen, Tabellen-IDs, Nullable-Spalten) sickern tief in fachliche Domänenobjekte ein.</li>
 </ol>
-<h3>Das Problem dieser Struktur:</h3>
-<p>Die Abhängigkeiten (<code>import</code>) verlaufen <strong>von oben nach unten</strong>:</p>
-<ul>
-<li>Die <strong><code>Geschäftslogik</code> importiert direkt die <code>Datenbank</code></strong>.</li>
-<li><strong>Folge:</strong> Die Fachlogik ist eng an die SQL-Datenbank gekoppelt und lässt sich nicht isoliert im Arbeitsspeicher testen.</li>
-</ul>
+<blockquote>
+<p><strong>Modulares Ziel:</strong> Das Fachmodul muss das <strong>autonome Zentrum</strong> sein. Persistenz ist nur ein austauschbares technisches Detail am Rand!</p>
+</blockquote>
 </div>
 <div class="col">
 
 <div class="mermaid">
 flowchart TD
-    subgraph Layer3["1. Präsentation (Oben)"]
-        UI["Webshop UI / Kasse"]
+    subgraph Layer3[&quot;1. Präsentation (UI / API)&quot;]
+        UI[&quot;Webshop UI / Kasse&quot;]
     end
-    subgraph Layer2["2. Geschäftslogik (Mitte)"]
-        Service["BestellService & LagerService"]
+    subgraph Layer2[&quot;2. Geschäftslogik (Fachmodule)&quot;]
+        Service[&quot;BestellService &amp; LagerService&quot;]
     end
-    subgraph Layer1["3. Datenzugriff (Unten)"]
-        SQL["SQLite / PostgreSQL"]
+    subgraph Layer1[&quot;3. Datenzugriff (Infrastruktur)&quot;]
+        SQL[&quot;SQLite / PostgreSQL&quot;]
     end
     
-    UI -->|"ruft auf"| Service
-    Service -->|"hängt direkt ab von"| SQL
+    UI --&gt;|&quot;ruft auf&quot;| Service
+    Service --&gt;|&quot;hängt direkt ab von (Kopplung!)&quot;| SQL
     
     style Layer3 fill:#e3f2fd,stroke:#1565c0
     style Layer2 fill:#e8f5e9,stroke:#2e7d32
@@ -1150,13 +1150,19 @@ flowchart TD
 <div class="two-cols">
 <div class="col">
 
-<p>Wir kehren die Abhängigkeitsrichtung mithilfe des <strong>Dependency Inversion Principle (SOLID)</strong> um:</p>
+<h3>Was bedeutet „Hexagonale Architektur“?</h3>
+<p>Alistair Cockburn wählte die Metapher des <strong>Hexagons (Sechsecks)</strong>, um mit der vertikalen Schichten-Hierarchie (oben vs. unten) zu brechen:</p>
+<ul>
+<li><strong>Kein Oben und Unten:</strong> Es gibt nur ein <strong>Innen (reine Domäne)</strong> und ein <strong>Außen (technische Umwelt)</strong>.</li>
+<li><strong>Das Hexagon als Metapher:</strong> Ein Sechseck hat mehrere Kanten – jede Kante steht für einen <strong>Port</strong> (Ein-/Ausgang), an den verschiedene <strong>Adapter</strong> (Stecker) gesteckt werden können.</li>
+</ul>
+<h3>Das Prinzip der Modularisierung:</h3>
 <ol>
-<li><strong>Innen: Fachlogik (Domäne)</strong><br>Kennt nur Fachklassen (<code>Bestellung</code>, <code>Artikel</code>, <code>Geldbetrag</code>) und keinen Datenbank-Code.</li>
-<li><strong>Der Port = Die Schnittstelle (<code>typing.Protocol</code>)</strong><br>Die Fachlogik definiert als Interface, welche Methoden ein Speicher bereitstellen muss (<code>speichere(b)</code> und <code>lade(id)</code>).</li>
-<li><strong>Der Adapter = Die technische Umsetzung (Außen)</strong>  <ul>
-<li><strong>Adapter A (<code>InMemoryAdapter</code>):</strong> Speichert im RAM-<code>dict</code> (für Tests).</li>
-<li><strong>Adapter B (<code>SqliteAdapter</code>):</strong> Speichert in SQLite (für den Betrieb).</li>
+<li><strong>Innen (Kern / Domäne):</strong><br>Kennt ausschließlich Fachregeln (<code>Bestellung</code>, <code>Geldbetrag</code>). Weiß weder von SQL noch von HTTP oder JSON.</li>
+<li><strong>Der Port (Schnittstelle, z. B. <code>Protocol</code>):</strong><br>Die Domäne definiert ihren eigenen Wunsch-Vertrag: <em>„Ich brauche jemanden, der <code>speichere(b)</code> und <code>lade(id)</code> anbietet.“</em></li>
+<li><strong>Die Adapter (Außen am Hexagon):</strong>  <ul>
+<li><strong><code>InMemoryAdapter</code>:</strong> Stecker für schnelle RAM-Unit-Tests.</li>
+<li><strong><code>SqliteAdapter</code>:</strong> Stecker für dauerhafte Speicherung per SQL.</li>
 </ul>
 </li>
 </ol>
@@ -1165,23 +1171,23 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    subgraph Innen["INNEN: Fachlogik"]
-        Service["BestellService"] --> Port["Port (Schnittstelle)<br/><<Protocol>> BestellSpeicherPort"]
+    subgraph Innen[&quot;INNEN: Kern / Domäne (Hexagon)&quot;]
+        Service[&quot;BestellService&quot;] --&gt; Port[&quot;Port (Schnittstelle)&lt;br/&gt;&amp;lt;&amp;lt;Protocol&amp;gt;&amp;gt; BestellSpeicherPort&quot;]
     end
 
-    subgraph Aussen["AUSSEN: Technik-Adapter"]
-        AdaptMem["Adapter 1: InMemory"]
-        AdaptSQL["Adapter 2: SqliteDB"]
+    subgraph Aussen[&quot;AUSSEN: Technische Adapter&quot;]
+        AdaptMem[&quot;Adapter 1: InMemory&quot;]
+        AdaptSQL[&quot;Adapter 2: SqliteDB&quot;]
     end
 
-    AdaptMem -.->|implementiert| Port
-    AdaptSQL -.->|implementiert| Port
+    AdaptMem -.-&gt;|erfüllt Vertrag| Port
+    AdaptSQL -.-&gt;|erfüllt Vertrag| Port
 
     style Innen fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
     style Aussen fill:#f8fafc,stroke:#64748b,stroke-dasharray: 5 5
 </div>
 <blockquote>
-<p><strong>Prinzip:</strong> Die Datenbank-Adapter hängen von der Schnittstelle der Fachlogik ab – nicht umgekehrt.</p>
+<p><strong>Architektur-Gewinn:</strong> Abhängigkeitsumkehr (Dependency Inversion). Die Adapter hängen von der Schnittstelle der Domäne ab – nicht umgekehrt!</p>
 </blockquote>
 </div>
 </div>
@@ -1456,11 +1462,11 @@ def test_kauf_auf_rechnung() -&gt; None:
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M3 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M4 fill:#9b59b6,stroke:#8e44ad,stroke-width:3px,color:#fff

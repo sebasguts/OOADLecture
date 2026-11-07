@@ -451,11 +451,11 @@
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M1 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M2 fill:#2ecc71,stroke:#27ae60,stroke-width:3px,color:#fff
@@ -644,14 +644,14 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    B2B["🏢 B2B-Kunde"]
-    Kunde["👤 Endkunde"]
-    Verkaeufer["💼 Verkäufer"]
-    GF["👩‍💼 Geschäftsführung"]
-    System["🤖 Kurierdienst"]
+    B2B[&quot;🏢 B2B-Kunde&quot;]
+    Kunde[&quot;👤 Endkunde&quot;]
+    Verkaeufer[&quot;💼 Verkäufer&quot;]
+    GF[&quot;👩‍💼 Geschäftsführung&quot;]
+    System[&quot;🤖 Kurierdienst&quot;]
 
-    B2B -->|erbt von| Kunde
-    GF -->|erbt von| Verkaeufer
+    B2B --&gt;|erbt von| Kunde
+    GF --&gt;|erbt von| Verkaeufer
 </div>
 <div style="font-size: 0.74em; color: #64748b; margin-top: 6px;">
 <em>UML-Semantik:</em> Generalisierung zeigt vom Speziellen zum Allgemeinen (B2B ▷ Kunde). Akteure stehen immer außerhalb der Systemgrenze.
@@ -726,18 +726,18 @@ flowchart TD
 
 <div class="mermaid">
 flowchart LR
-    subgraph Systemgrenze["Ada&#39;s Botanical Platform"]
-        UC1(["Pflanze verkaufen"])
-        UC2(["Expresslieferung beauftragen"])
-        UC3(["Lager auffüllen"])
-        UC4(["Pflegeplan erstellen"])
+    subgraph Systemgrenze[&quot;Ada&#39;s Botanical Platform&quot;]
+        UC1([&quot;Pflanze verkaufen&quot;])
+        UC2([&quot;Expresslieferung beauftragen&quot;])
+        UC3([&quot;Lager auffüllen&quot;])
+        UC4([&quot;Pflegeplan erstellen&quot;])
     end
-    Kunde["👤 Kunde"] --- UC1
+    Kunde[&quot;👤 Kunde&quot;] --- UC1
     Kunde --- UC2
     Kunde --- UC4
-    Verkaeufer["💼 Verkäufer"] --- UC1
-    GF["👩‍💼 Geschäftsführung"] --- UC3
-    Kurier["🤖 Kurierdienst"] --- UC2
+    Verkaeufer[&quot;💼 Verkäufer&quot;] --- UC1
+    GF[&quot;👩‍💼 Geschäftsführung&quot;] --- UC3
+    Kurier[&quot;🤖 Kurierdienst&quot;] --- UC2
 </div>
 </div>
 </div>
@@ -773,12 +773,12 @@ flowchart LR
 
 <div class="mermaid">
 flowchart TD
-    UC_Order(["Pflanzen online bestellen"])
-    UC_BuyStore(["Pflanzen im Laden kaufen"])
-    UC_Pay(["Zahlung abwickeln"])
+    UC_Order([&quot;Pflanzen online bestellen&quot;])
+    UC_BuyStore([&quot;Pflanzen im Laden kaufen&quot;])
+    UC_Pay([&quot;Zahlung abwickeln&quot;])
 
-    UC_Order -.->|include| UC_Pay
-    UC_BuyStore -.->|include| UC_Pay
+    UC_Order -.-&gt;|include| UC_Pay
+    UC_BuyStore -.-&gt;|include| UC_Pay
 </div>
 </div>
 </div>
@@ -818,12 +818,12 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    UC_Order(["Bestellung aufgeben<br><small><i>extension points:</i> Lieferoptionen</small>"])
-    UC_Gift(["Grußkarte beilegen"])
-    UC_Express(["Expresszuschlag buchen"])
+    UC_Order([&quot;Bestellung aufgeben&lt;br&gt;&lt;small&gt;&lt;i&gt;extension points:&lt;/i&gt; Lieferoptionen&lt;/small&gt;&quot;])
+    UC_Gift([&quot;Grußkarte beilegen&quot;])
+    UC_Express([&quot;Expresszuschlag buchen&quot;])
 
-    UC_Gift -.->|"extend<br>[condition: {Grußkarte erwünscht}]"| UC_Order
-    UC_Express -.->|"extend<br>[condition: {Express gewählt}]"| UC_Order
+    UC_Gift -.-&gt;|&quot;extend&lt;br&gt;[condition: {Grußkarte erwünscht}]&quot;| UC_Order
+    UC_Express -.-&gt;|&quot;extend&lt;br&gt;[condition: {Express gewählt}]&quot;| UC_Order
 </div>
 </div>
 </div>
@@ -880,18 +880,18 @@ flowchart TD
 
 <div class="mermaid">
 flowchart LR
-    Kunde["👤 Endkunde"]
-    B2B["🏢 B2B-Kunde"]
-    Verkaeufer["💼 Verkäufer"]
-    Kurier["🤖 Kurierdienst"]
-    PaySys["💳 Zahlungsdienst"]
+    Kunde[&quot;👤 Endkunde&quot;]
+    B2B[&quot;🏢 B2B-Kunde&quot;]
+    Verkaeufer[&quot;💼 Verkäufer&quot;]
+    Kurier[&quot;🤖 Kurierdienst&quot;]
+    PaySys[&quot;💳 Zahlungsdienst&quot;]
 
-    subgraph System["Ada&#39;s Botanical Platform"]
-        UC_Order(["Pflanzen online bestellen"])
-        UC_BuyStore(["Pflanzen im Laden kaufen"])
-        UC_Pay(["Zahlungsart autorisieren"])
-        UC_Gift(["Grußkarte beilegen"])
-        UC_Express(["Expresslieferung buchen"])
+    subgraph System[&quot;Ada&#39;s Botanical Platform&quot;]
+        UC_Order([&quot;Pflanzen online bestellen&quot;])
+        UC_BuyStore([&quot;Pflanzen im Laden kaufen&quot;])
+        UC_Pay([&quot;Zahlungsart autorisieren&quot;])
+        UC_Gift([&quot;Grußkarte beilegen&quot;])
+        UC_Express([&quot;Expresslieferung buchen&quot;])
     end
 
     Kunde --- UC_Order
@@ -899,12 +899,12 @@ flowchart LR
     Verkaeufer --- UC_BuyStore
 
     %% Inclusions (zwingend)
-    UC_Order -.->|include| UC_Pay
-    UC_BuyStore -.->|include| UC_Pay
+    UC_Order -.-&gt;|include| UC_Pay
+    UC_BuyStore -.-&gt;|include| UC_Pay
 
     %% Extensions (optional)
-    UC_Gift -.->|extend| UC_Order
-    UC_Express -.->|extend| UC_Order
+    UC_Gift -.-&gt;|extend| UC_Order
+    UC_Express -.-&gt;|extend| UC_Order
 
     %% Sekundärakteure (ungerichtete Assoziationen)
     UC_Express --- Kurier
@@ -1315,23 +1315,23 @@ flowchart LR
 
 <div class="mermaid">
 flowchart TD
-    Start([Start]) --> CheckStock[Bestand & Kurier pruefen]
-    CheckStock --> D1{ }
-    D1 -->|"[OK & im Radius]"| Reserve[Ware reservieren]
-    D1 -->|"[nicht lieferbar]"| Abort[Standardversand anbieten]
-    Abort --> EndeFail([Ende: Abbruch])
+    Start([Start]) --&gt; CheckStock[Bestand &amp; Kurier pruefen]
+    CheckStock --&gt; D1{ }
+    D1 --&gt;|&quot;[OK &amp; im Radius]&quot;| Reserve[Ware reservieren]
+    D1 --&gt;|&quot;[nicht lieferbar]&quot;| Abort[Standardversand anbieten]
+    Abort --&gt; EndeFail([Ende: Abbruch])
 
-    Reserve --> AuthPay[Zahlung autorisieren]
-    AuthPay --> D2{ }
-    D2 -->|"[Fehlgeschlagen]"| EndeFail
+    Reserve --&gt; AuthPay[Zahlung autorisieren]
+    AuthPay --&gt; D2{ }
+    D2 --&gt;|&quot;[Fehlgeschlagen]&quot;| EndeFail
 
-    D2 -->|"[Autorisiert]"| Fork["=== FORK (Parallel) ==="]
-    Fork --> Pack[Ware verpacken]
-    Fork --> Dispatch[Kurier disponieren]
-    Pack --> Join["=== JOIN ==="]
-    Dispatch --> Join
+    D2 --&gt;|&quot;[Autorisiert]&quot;| Fork[&quot;=== FORK (Parallel) ===&quot;]
+    Fork --&gt; Pack[Ware verpacken]
+    Fork --&gt; Dispatch[Kurier disponieren]
+    Pack --&gt; Join[&quot;=== JOIN ===&quot;]
+    Dispatch --&gt; Join
 
-    Join --> EndeSuccess([Ende: Zahlung & Tracking])
+    Join --&gt; EndeSuccess([Ende: Zahlung &amp; Tracking])
 </div>
 </div>
 </div>
@@ -1736,15 +1736,15 @@ classDiagram
         +berechne_summe() Geldbetrag
     }
     class Geldbetrag {
-        <<Value Object>>
+        &lt;&lt;Value Object&gt;&gt;
         +cent : int
     }
     class BonDrucker {
-        <<Service>>
+        &lt;&lt;Service&gt;&gt;
         +drucke(bon : Kassenbon)
     }
-    Kasse ..> Geldbetrag : berechnet
-    BonDrucker ..> Kasse : druckt
+    Kasse ..&gt; Geldbetrag : berechnet
+    BonDrucker ..&gt; Kasse : druckt
 </div>
 </div>
 
@@ -1769,7 +1769,7 @@ classDiagram
         +hat_deckung(b : Geldbetrag) bool
         +belaste_limit(b : Geldbetrag)
     }
-    Kunde <|-- B2BKunde : ist ein
+    Kunde &lt;|-- B2BKunde : ist ein
 </div>
 </div>
 
@@ -1813,12 +1813,12 @@ if kunde.hat_ausreichend_deckung(betrag):
 </ul>
 <div class="mermaid">
 flowchart TD
-    Service["BestellService (Regisseur)"]
-    Kunde["B2BKunde (Experte Limit)"]
-    Lager["Lagerbestand (Experte Vorrat)"]
+    Service[&quot;BestellService (Regisseur)&quot;]
+    Kunde[&quot;B2BKunde (Experte Limit)&quot;]
+    Lager[&quot;Lagerbestand (Experte Vorrat)&quot;]
     
-    Service -->|"1. hat_deckung()"| Kunde
-    Service -->|"2. reserviere()"| Lager
+    Service --&gt;|&quot;1. hat_deckung()&quot;| Kunde
+    Service --&gt;|&quot;2. reserviere()&quot;| Lager
 </div>
 </div>
 
@@ -1860,14 +1860,14 @@ classDiagram
         -katalog_preis : Geldbetrag
     }
     class Geldbetrag {
-        <<Value Object>>
+        &lt;&lt;Value Object&gt;&gt;
         +cent : int
     }
 
-    Kunde <|-- B2BKunde : ist ein
-    Kunde "1" -- "0..*" Bestellung : gibt auf
-    Bestellung "1" *-- "1..*" BestellPosition : besteht aus
-    BestellPosition --> Pflanze : bezieht sich auf
+    Kunde &lt;|-- B2BKunde : ist ein
+    Kunde &quot;1&quot; -- &quot;0..*&quot; Bestellung : gibt auf
+    Bestellung &quot;1&quot; *-- &quot;1..*&quot; BestellPosition : besteht aus
+    BestellPosition --&gt; Pflanze : bezieht sich auf
 </div>
 </div>
 <div class="col">
@@ -2070,11 +2070,11 @@ classDiagram
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M2 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M3 fill:#2ecc71,stroke:#27ae60,stroke-width:3px,color:#fff

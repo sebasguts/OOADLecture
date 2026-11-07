@@ -457,11 +457,11 @@
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M5 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M6 fill:#c0392b,stroke:#962d22,stroke-width:3px,color:#fff
@@ -612,11 +612,11 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    Kunde["Kunde / Angreifer (Browser)"]
-    Kunde -->|Trust Boundary 1| ALB["Load Balancer (ALB)"]
-    ALB -->|Trust Boundary 2| Service["BestellService & Agent"]
-    Service --> DB[(PostgreSQL DB)]
-    Service -->|Trust Boundary 3| AI["Externe Vision API (Cloud)"]
+    Kunde[&quot;Kunde / Angreifer (Browser)&quot;]
+    Kunde --&gt;|Trust Boundary 1| ALB[&quot;Load Balancer (ALB)&quot;]
+    ALB --&gt;|Trust Boundary 2| Service[&quot;BestellService &amp; Agent&quot;]
+    Service --&gt; DB[(PostgreSQL DB)]
+    Service --&gt;|Trust Boundary 3| AI[&quot;Externe Vision API (Cloud)&quot;]
 </div>
 </div>
 </div>
@@ -1395,12 +1395,12 @@ def get_finances():
 
 <div class="mermaid">
 flowchart TD
-    Input["User Input / Bild"] --> Guard["1. Input Guardrail"]
-    Guard --> LLM["2. LLM / Vision Engine"]
-    LLM --> Schema["3. Pydantic Schema Validator"]
-    Schema --> Limit{4. Betrag > 500 €?}
-    Limit -->|Nein| Tool["5. Autonome Ausführung"]
-    Limit -->|Ja| Human["6. Freigabe durch Ada anfordern"]
+    Input[&quot;User Input / Bild&quot;] --&gt; Guard[&quot;1. Input Guardrail&quot;]
+    Guard --&gt; LLM[&quot;2. LLM / Vision Engine&quot;]
+    LLM --&gt; Schema[&quot;3. Pydantic Schema Validator&quot;]
+    Schema --&gt; Limit{4. Betrag &gt; 500 €?}
+    Limit --&gt;|Nein| Tool[&quot;5. Autonome Ausführung&quot;]
+    Limit --&gt;|Ja| Human[&quot;6. Freigabe durch Ada anfordern&quot;]
 </div>
 </div>
 </div>
@@ -1501,11 +1501,11 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M1 fill:#27ae60,stroke:#1e8449,color:#fff
     style M2 fill:#27ae60,stroke:#1e8449,color:#fff

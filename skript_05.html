@@ -471,11 +471,11 @@
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M4 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M5 fill:#2980b9,stroke:#1f618d,stroke-width:3px,color:#fff
@@ -546,18 +546,18 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    subgraph S1["1. Systemebene (Makro - Modul 5)"]
-        Sys["Gesamtsystem & Systemgrenzen\n(Akteure, Cloud-Services, APIs, Queues)"]
+    subgraph S1[&quot;1. Systemebene (Makro - Modul 5)&quot;]
+        Sys[&quot;Gesamtsystem &amp; Systemgrenzen\n(Akteure, Cloud-Services, APIs, Queues)&quot;]
     end
-    subgraph S2["2. Module & Services (Meso - Modul 3)"]
-        Mod["Bounded Contexts & Packages\n(Hexagonale Architektur, Ports & Adapters)"]
+    subgraph S2[&quot;2. Module &amp; Services (Meso - Modul 3)&quot;]
+        Mod[&quot;Bounded Contexts &amp; Packages\n(Hexagonale Architektur, Ports &amp; Adapters)&quot;]
     end
-    subgraph S3["3. Komponenten & Klassen (Mikro - Modul 1 & 4)"]
-        Code["Klassen, Entwurfsmuster & Aspekte\n(SOLID, Strategy, Observer, Dekoratoren)"]
+    subgraph S3[&quot;3. Komponenten &amp; Klassen (Mikro - Modul 1 &amp; 4)&quot;]
+        Code[&quot;Klassen, Entwurfsmuster &amp; Aspekte\n(SOLID, Strategy, Observer, Dekoratoren)&quot;]
     end
     
-    Sys -->|gibt Leitplanken vor| Mod
-    Mod -->|strukturiert| Code
+    Sys --&gt;|gibt Leitplanken vor| Mod
+    Mod --&gt;|strukturiert| Code
     
     style S1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
     style S2 fill:#e8f8f5,stroke:#27ae60,stroke-width:2px
@@ -633,27 +633,27 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    subgraph Monolith["1. Monolithische Architektur"]
-        M_All["Web-App: Katalog + Checkout + Lager + AI in EINEM Prozess"]
-        M_DB[("Gemeinsame Datenbank")]
-        M_All --> M_DB
+    subgraph Monolith[&quot;1. Monolithische Architektur&quot;]
+        M_All[&quot;Web-App: Katalog + Checkout + Lager + AI in EINEM Prozess&quot;]
+        M_DB[(&quot;Gemeinsame Datenbank&quot;)]
+        M_All --&gt; M_DB
     end
 
-    subgraph Microservices["2. Microservice-Architektur"]
-        GW["API Gateway / Load Balancer"]
-        S1["Katalog-Service"]
-        S2["Checkout-Service"]
-        S3["Lager & Agent Service"]
-        DB1[("Katalog-DB")]
-        DB2[("Auftrags-DB")]
-        DB3[("Lager-DB")]
+    subgraph Microservices[&quot;2. Microservice-Architektur&quot;]
+        GW[&quot;API Gateway / Load Balancer&quot;]
+        S1[&quot;Katalog-Service&quot;]
+        S2[&quot;Checkout-Service&quot;]
+        S3[&quot;Lager &amp; Agent Service&quot;]
+        DB1[(&quot;Katalog-DB&quot;)]
+        DB2[(&quot;Auftrags-DB&quot;)]
+        DB3[(&quot;Lager-DB&quot;)]
         
-        GW --> S1
-        GW --> S2
-        GW --> S3
-        S1 --> DB1
-        S2 --> DB2
-        S3 --> DB3
+        GW --&gt; S1
+        GW --&gt; S2
+        GW --&gt; S3
+        S1 --&gt; DB1
+        S2 --&gt; DB2
+        S3 --&gt; DB3
     end
 </div>
 </div>
@@ -690,16 +690,16 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TD
-    S1["Stufe 1: Single Instance Monolith\n(1 Server: App + DB + Dateien lokal)"]
-    S2["Stufe 2: State Extraction (Stateless App)\n(App-Server getrennt von Managed DB & S3)"]
-    S3["Stufe 3: Horizontale Skalierung\n(Load Balancer + Auto-Scaling + Redis Cache)"]
-    S4["Stufe 4: Container-Orchestrierung\n(Docker + ECS / Kubernetes + Microservices)"]
-    S5["Stufe 5: Cloud-Native & Serverless\n(API Gateway + Fargate/Lambda + EventBridge)"]
+    S1[&quot;Stufe 1: Single Instance Monolith\n(1 Server: App + DB + Dateien lokal)&quot;]
+    S2[&quot;Stufe 2: State Extraction (Stateless App)\n(App-Server getrennt von Managed DB &amp; S3)&quot;]
+    S3[&quot;Stufe 3: Horizontale Skalierung\n(Load Balancer + Auto-Scaling + Redis Cache)&quot;]
+    S4[&quot;Stufe 4: Container-Orchestrierung\n(Docker + ECS / Kubernetes + Microservices)&quot;]
+    S5[&quot;Stufe 5: Cloud-Native &amp; Serverless\n(API Gateway + Fargate/Lambda + EventBridge)&quot;]
 
-    S1 -->|Daten auslagern| S2
-    S2 -->|Horizontal skalieren| S3
-    S3 -->|Containerisieren| S4
-    S4 -->|Serververwaltung eliminieren| S5
+    S1 --&gt;|Daten auslagern| S2
+    S2 --&gt;|Horizontal skalieren| S3
+    S3 --&gt;|Containerisieren| S4
+    S4 --&gt;|Serververwaltung eliminieren| S5
 
     style S1 fill:#ffebee,stroke:#c62828
     style S2 fill:#fff3e0,stroke:#e65100
@@ -995,13 +995,13 @@ Stufe 4: Code
 
 <div class="mermaid">
 flowchart TD
-    Kunde["👤 Endkunde"] --> System["🏢 Ada&#39;s Botanical Platform"]
-    Personal["💼 Ladenpersonal"] --> System
-    Mgmt["👩‍💼 Geschäftsführung"] --> System
+    Kunde[&quot;👤 Endkunde&quot;] --&gt; System[&quot;🏢 Ada&#39;s Botanical Platform&quot;]
+    Personal[&quot;💼 Ladenpersonal&quot;] --&gt; System
+    Mgmt[&quot;👩‍💼 Geschäftsführung&quot;] --&gt; System
     
-    System --> Payment["💳 Stripe (Zahlungs-API)"]
-    System --> Courier["🚚 Kurierdienst-API"]
-    System --> Weather["🌦️ Wetterdienst-API"]
+    System --&gt; Payment[&quot;💳 Stripe (Zahlungs-API)&quot;]
+    System --&gt; Courier[&quot;🚚 Kurierdienst-API&quot;]
+    System --&gt; Weather[&quot;🌦️ Wetterdienst-API&quot;]
 </div>
 </div>
 </div>
@@ -1029,14 +1029,14 @@ flowchart TD
 
 <div class="mermaid">
 flowchart TB
-    Client["Kunde (Browser & App)"] --> Gateway["API Gateway / ALB"]
-    Gateway --> Store["Storefront Service (FastAPI)"]
-    Gateway --> Agent["Lager & Agent Service"]
-    Store --> Redis[(Redis In-Memory Cache)]
-    Store --> DB[(PostgreSQL Haupt-DB)]
-    Store --> Queue>Message Queue: Aufträge]
-    Queue --> Agent
-    Agent --> DB
+    Client[&quot;Kunde (Browser &amp; App)&quot;] --&gt; Gateway[&quot;API Gateway / ALB&quot;]
+    Gateway --&gt; Store[&quot;Storefront Service (FastAPI)&quot;]
+    Gateway --&gt; Agent[&quot;Lager &amp; Agent Service&quot;]
+    Store --&gt; Redis[(Redis In-Memory Cache)]
+    Store --&gt; DB[(PostgreSQL Haupt-DB)]
+    Store --&gt; Queue&gt;Message Queue: Aufträge]
+    Queue --&gt; Agent
+    Agent --&gt; DB
 </div>
 </div>
 </div>
@@ -1068,12 +1068,12 @@ sequenceDiagram
     participant Server
     participant DB as Datenbank
 
-    Kunde ->> Browser: Klickt "Katalog"
-    Browser ->> Server: GET /api/v1/plants
-    Server ->> DB: SELECT * FROM plants
-    DB -->> Server: 50 Datensätze
-    Server -->> Browser: 200 OK (JSON)
-    Browser -->> Kunde: Zeigt Pflanzenkatalog an
+    Kunde -&gt;&gt; Browser: Klickt &quot;Katalog&quot;
+    Browser -&gt;&gt; Server: GET /api/v1/plants
+    Server -&gt;&gt; DB: SELECT * FROM plants
+    DB --&gt;&gt; Server: 50 Datensätze
+    Server --&gt;&gt; Browser: 200 OK (JSON)
+    Browser --&gt;&gt; Kunde: Zeigt Pflanzenkatalog an
 </div>
 </div>
 </div>
@@ -1105,15 +1105,15 @@ sequenceDiagram
     participant App
     participant Bank
     
-    App ->> Bank: Prüfe Deckung(Betrag)
-    alt Betrag <= Kontostand
-        Bank -->> App: Buchung bestätigt (200 OK)
+    App -&gt;&gt; Bank: Prüfe Deckung(Betrag)
+    alt Betrag &lt;= Kontostand
+        Bank --&gt;&gt; App: Buchung bestätigt (200 OK)
     else Überzogen
-        Bank -->> App: Abgelehnt (402 Payment Required)
+        Bank --&gt;&gt; App: Abgelehnt (402 Payment Required)
     end
     
     opt Kunde will SMS-Beleg
-        App ->> Bank: Sende Bestätigungs-SMS
+        App -&gt;&gt; Bank: Sende Bestätigungs-SMS
     end
 </div>
 </div>
@@ -1138,20 +1138,20 @@ sequenceDiagram
     participant Stripe as Stripe API
     participant Queue as Message Queue
 
-    Kunde ->> Store: POST /orders (Warenkorb)
-    Store ->> DB: Reserviere Bestand(Artikel, Menge)
-    DB -->> Store: Bestand reserviert
+    Kunde -&gt;&gt; Store: POST /orders (Warenkorb)
+    Store -&gt;&gt; DB: Reserviere Bestand(Artikel, Menge)
+    DB --&gt;&gt; Store: Bestand reserviert
     
-    Store ->> Stripe: Buche Zahlung ab(Kreditkarte, Betrag)
+    Store -&gt;&gt; Stripe: Buche Zahlung ab(Kreditkarte, Betrag)
     alt Zahlung erfolgreich
-        Stripe -->> Store: 200 OK (Zahlung bestätigt)
-        Store ->> DB: Setze Status = "Bezahlt"
-        Store ->> Queue: Publish(AuftragFuerKurier)
-        Store -->> Kunde: 201 Created (Bestellung #102)
+        Stripe --&gt;&gt; Store: 200 OK (Zahlung bestätigt)
+        Store -&gt;&gt; DB: Setze Status = &quot;Bezahlt&quot;
+        Store -&gt;&gt; Queue: Publish(AuftragFuerKurier)
+        Store --&gt;&gt; Kunde: 201 Created (Bestellung #102)
     else Zahlung abgelehnt
-        Stripe -->> Store: 402 Payment Failed
-        Store ->> DB: Gib Bestand wieder frei!
-        Store -->> Kunde: 400 Bad Request ("Karte abgelehnt")
+        Stripe --&gt;&gt; Store: 402 Payment Failed
+        Store -&gt;&gt; DB: Gib Bestand wieder frei!
+        Store --&gt;&gt; Kunde: 400 Bad Request (&quot;Karte abgelehnt&quot;)
     end
 </div>
 </div>
@@ -1577,15 +1577,15 @@ def diagnose_plant(req: DiagnoseRequest):
 
 <div class="mermaid">
 flowchart TD
-    Goal["Ziel: Lager auffüllen"] --> T1["1. Thought: Was fehlt?"]
-    T1 --> A1["2. Action: get_low_stock()"]
-    A1 --> O1["3. Observation: 2 Ficus übrig"]
-    O1 --> T2["4. Thought: Vergleiche Preise"]
-    T2 --> A2["5. Action: query_prices()"]
-    A2 --> O2["6. Observation: Bester Preis 12.50 €"]
-    O2 --> Decision{Summe <= 500 €?}
-    Decision -->|Ja| Order["7. Action: place_order()"]
-    Decision -->|Nein| Human["Alarm: Freigabe durch Ada!"]
+    Goal[&quot;Ziel: Lager auffüllen&quot;] --&gt; T1[&quot;1. Thought: Was fehlt?&quot;]
+    T1 --&gt; A1[&quot;2. Action: get_low_stock()&quot;]
+    A1 --&gt; O1[&quot;3. Observation: 2 Ficus übrig&quot;]
+    O1 --&gt; T2[&quot;4. Thought: Vergleiche Preise&quot;]
+    T2 --&gt; A2[&quot;5. Action: query_prices()&quot;]
+    A2 --&gt; O2[&quot;6. Observation: Bester Preis 12.50 €&quot;]
+    O2 --&gt; Decision{Summe &lt;= 500 €?}
+    Decision --&gt;|Ja| Order[&quot;7. Action: place_order()&quot;]
+    Decision --&gt;|Nein| Human[&quot;Alarm: Freigabe durch Ada!&quot;]
 </div>
 </div>
 </div>
@@ -1648,37 +1648,37 @@ def execute_agent_order(req: OrderRequest) -&gt; str:
 
 <div class="mermaid">
 flowchart TB
-    subgraph Edge["Edge & DNS"]
-        R53["🌐 AWS Route 53 (DNS)"]
+    subgraph Edge[&quot;Edge &amp; DNS&quot;]
+        R53[&quot;🌐 AWS Route 53 (DNS)&quot;]
     end
 
-    subgraph Ingress["Ingress & Routing"]
-        ALB["⚖️ Application Load Balancer (ALB)"]
+    subgraph Ingress[&quot;Ingress &amp; Routing&quot;]
+        ALB[&quot;⚖️ Application Load Balancer (ALB)&quot;]
     end
 
-    subgraph Compute["Serverless Compute (ECS Fargate)"]
-        ECS1["📦 Storefront Service Container"]
-        ECS2["📦 Einkaufs-Agent Container"]
+    subgraph Compute[&quot;Serverless Compute (ECS Fargate)&quot;]
+        ECS1[&quot;📦 Storefront Service Container&quot;]
+        ECS2[&quot;📦 Einkaufs-Agent Container&quot;]
     end
 
-    subgraph Data["Persistenz & Caching"]
-        Cache[("⚡ AWS ElastiCache (Redis)")]
-        DB[("🗄️ AWS Aurora RDS (PostgreSQL)")]
-        S3[("🪣 AWS S3 (Pflanzenfotos)")]
+    subgraph Data[&quot;Persistenz &amp; Caching&quot;]
+        Cache[(&quot;⚡ AWS ElastiCache (Redis)&quot;)]
+        DB[(&quot;🗄️ AWS Aurora RDS (PostgreSQL)&quot;)]
+        S3[(&quot;🪣 AWS S3 (Pflanzenfotos)&quot;)]
     end
 
-    subgraph Security["Sicherheit & Secrets"]
-        Sec["🔐 AWS Secrets Manager"]
+    subgraph Security[&quot;Sicherheit &amp; Secrets&quot;]
+        Sec[&quot;🔐 AWS Secrets Manager&quot;]
     end
 
-    R53 --> ALB
-    ALB --> ECS1
-    ALB --> ECS2
-    ECS1 --> Cache
-    ECS1 --> DB
-    ECS1 --> S3
-    ECS2 --> DB
-    ECS2 --> Sec
+    R53 --&gt; ALB
+    ALB --&gt; ECS1
+    ALB --&gt; ECS2
+    ECS1 --&gt; Cache
+    ECS1 --&gt; DB
+    ECS1 --&gt; S3
+    ECS2 --&gt; DB
+    ECS2 --&gt; Sec
 </div>
 </div>
 <div class="col">
@@ -1854,11 +1854,11 @@ class AdasBotanicalStack(Stack):
 
 <div class="mermaid">
 flowchart TD
-    M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
-    M2 --> M3["Modul 3: Modularisierung & Architektur"]
-    M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
-    M5 --> M6["Modul 6: Threat Modeling"]
+    M1[&quot;Modul 1: OO &amp; SOLID&quot;] --&gt; M2[&quot;Modul 2: OOA &amp; Analyse&quot;]
+    M2 --&gt; M3[&quot;Modul 3: Modularisierung &amp; Architektur&quot;]
+    M3 --&gt; M4[&quot;Modul 4: Aspekte, Muster &amp; FP&quot;]
+    M4 --&gt; M5[&quot;Modul 5: Systemdesign &amp; Cloud-Native&quot;]
+    M5 --&gt; M6[&quot;Modul 6: Threat Modeling&quot;]
     
     style M5 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
     style M6 fill:#c0392b,stroke:#962d22,stroke-width:3px,color:#fff
