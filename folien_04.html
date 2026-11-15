@@ -240,7 +240,7 @@
 
 #### Teil 4: Pattern Matching & Architektur-Synthese
 12. **Structural Pattern Matching:** `match/case` mit Destructuring & Guards (`if`)
-13. **Architektur-Synthese:** Wann nutze ich OOP, wann Funktionales Design?
+13. **Architektur-Synthese & Praxisbeispiel:** OOP & Funktionales Design kombiniert
 
 </div>
 </div>
@@ -271,7 +271,7 @@ flowchart TD
     M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
     M2 --> M3["Modul 3: Modularisierung & Architektur"]
     M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
+    M4 --> M5["Modul 5: Systemdesign"]
     M5 --> M6["Modul 6: Threat Modeling"]
     
     style M3 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
@@ -996,18 +996,84 @@ type Warenkorb = tuple[BestellPosition, ...]
 
 ---
 
-### Funktionstypen & Totale Funktionen (Vollständigkeit ohne Absturz)
+### Funktionstypen in Python (`Callable`) & Funktionen als Parameter
 
 <div class="two-cols">
 <div class="col">
 
-#### 1. Funktionstypen (`Callable`):
-Der Typ einer Funktion beschreibt ihre Signatur (**Eingabetyp → Ausgabetyp**):
-* `BestellPosition → int` wird in Python als `Callable[[BestellPosition], int]` annotiert.
+Im Funktionalen Design behandeln wir Funktionen als Daten – deshalb benötigt jede Funktion (und jeder Funktionsparameter) einen expliziten Typ:
 
-#### 2. Totale Funktionen (Prinzip der Vollständigkeit):
-* **Partielle Funktion (Gefährlich):** Stürzt für bestimmte Eingaben (z. B. `menge <= 0`) mitten im Lauf mit einer Exception ab – obwohl die Typsignatur `-> int` einen normalen Zahlenwert versprochen hat.
-* **Totale Funktion (Vollständig):** Liefert für **jede mögliche Eingabe** einen regulären, im Rückgabetyp sichtbaren Wert zurück (z. B. als Ergebnistupel `(wert, erfolgreich)` oder als Union-Typ `Erfolg | Fehler`).
+#### Python-Syntax (`from typing import Callable`):
+* **Allgemeine Form:** `Callable[[ArgTyp1, ArgTyp2, ...], RueckgabeTyp]`
+* **Einstellige Funktion (`BestellPosition → int`):**  
+  `Callable[[BestellPosition], int]`
+* **Mehrstellige Funktion (`int × int → int`):**  
+  `Callable[[int, int], int]`
+* **Ohne Argumente / ohne Rückgabewert (I/O-Shell):**  
+  `Callable[[], str]` bzw. `Callable[[BestellEvent], None]`
+* **Typ-Alias (Python 3.12+):**  
+  `type ZeilenRechner = Callable[[BestellPosition], int]`  
+  Gibt wiederkehrenden Funktionssignaturen einen sprechenden Namen.
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Zwei Beispiele: Funktion mit Funktion als Parameter
+
+```python
+from typing import Callable
+
+# 1. Benannte Funktionstypen definieren:
+type ZeilenRechner = Callable[[BestellPosition], int]
+type PositionsPruefer = Callable[[BestellPosition], bool]
+
+# Beispiel 1: 'summiere_warenkorb' erhält einen ZeilenRechner als Parameter
+def summiere_warenkorb(
+    positionen: tuple[BestellPosition, ...],
+    berechne_zeile: ZeilenRechner,
+) -> int:
+    return sum(berechne_zeile(p) for p in positionen)
+
+# Beispiel 2: 'zaehle_passende' erhält eine Filter-Funktion als Parameter
+def zaehle_passende(
+    positionen: tuple[BestellPosition, ...],
+    pruefe: PositionsPruefer,
+) -> int:
+    return sum(1 for p in positionen if pruefe(p))
+
+# Konkrete Funktionen erfüllen die Signaturen:
+def standard_zeile(p: BestellPosition) -> int:
+    return p.menge * p.einzelpreis_cent
+
+def ist_premium(p: BestellPosition) -> bool:
+    return p.einzelpreis_cent >= 2000
+
+korb = (BestellPosition("PFL-1", 2, 2500), BestellPosition("PFL-2", 1, 900))
+print(summiere_warenkorb(korb, standard_zeile))  # 5900 Cent
+print(zaehle_passende(korb, ist_premium))        # 1 Position
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Totale Funktionen (Vollständigkeit ohne Absturz)
+
+<div class="two-cols">
+<div class="col">
+
+#### Partielle Funktion (Gefährlich) vs. Totale Funktion (Vollständig)
+* **Partielle Funktion:**  
+  Stürzt für bestimmte gültig typisierte Eingaben (z. B. `menge <= 0`) mitten im Lauf mit einer Exception (`ZeroDivisionError` / `ValueError`) ab – obwohl die Signatur `-> int` einen normalen Zahlenwert versprochen hat.
+* **Totale Funktion:**  
+  Liefert für **jede mögliche Eingabe** einen regulären, direkt im Rückgabetyp sichtbaren Wert zurück:
+  * als Ergebnistupel `(wert, erfolgreich)` (`tuple[int, bool]`), **oder**
+  * als Union-Typ (`Erfolg | Fehler`).
 * **Vorteil:** Der Aufrufer (und `mypy`) erkennt schon an der Signatur, dass ein Fehlerfall behandelt werden muss.
 
 </div>
@@ -1015,14 +1081,10 @@ Der Typ einer Funktion beschreibt ihre Signatur (**Eingabetyp → Ausgabetyp**):
 
 <div class="col-card">
 
-#### Totale Funktion im Vergleich
+#### Totale Funktion in Python (Regulärer Rückgabewert statt Crash)
 
 ```python
-from typing import Callable
-
-# Signatur für eine Zeilenpreis-Funktion:
-type ZeilenRechner = Callable[[BestellPosition], int]
-
+# Signatur: (int × int) -> (int × bool)
 # Totale Funktion: Stürzt auch bei menge <= 0 niemals ab!
 def berechne_stueckpreis_sicher(
     gesamt_cent: int,
@@ -1448,6 +1510,350 @@ flowchart TD
 
 ---
 
+### Durchgehendes Praxisbeispiel (1/6): „Adas Event-Deko-Service“ – Architektur
+
+<div class="two-cols-wide-left">
+<div class="col">
+
+**Szenario:** *Adas Blumenladen* bietet individuelle **Event- & Hochzeitsdekorationen** (Tischgestecke, Bögen) mit optionalem Stadt-Kurier oder Aufbau-Team am Wochenende an.
+
+#### Wie greifen alle Konzepte von Modul 4 zusammen?
+1. **Aspekte (`<<aspect>>` / Decorators):** Der externe `KalenderAdapter` zur Terminreservierung wird über gestapelte Decorators (`@measure_time` außen, `@retry_with_backoff` innen) abgesichert.
+2. **Functional Core (Pure & Total):** Typ-sichere Preis-, Rabatt- und Transportkalkulation (`NamedTuple`, `frozen=True`, Union `|`, `partial`, Closure, Pipeline und `match/case`) – 100 % frei von Seiteneffekten.
+3. **Observer Pattern (`EventBus`):** Nach erfolgreicher Freigabe publiziert der `EventDekoService` ein flaches, unveränderliches `DekoAuftragFreigegeben`-Event (ohne Referenzen auf Teilobjekte) an `WerkstattListener` & `RechnungsListener`.
+
+</div>
+<div class="col">
+
+```mermaid
+classDiagram
+    class EventDekoService {
+        -kalender : KalenderPort
+        -bus : EventBus
+        +bearbeite_auftrag(auftrag : DekoAuftrag) KalkulationsErgebnis
+    }
+    class KalenderAdapter {
+        +reserviere_termin(auftrag_id : str) str
+    }
+    class TimingAspekt {
+        <<aspect>>
+        +around(joinpoint) Any
+    }
+    class RetryAspekt {
+        <<aspect>>
+        +max_versuche : int = 3
+        +around(joinpoint) Any
+    }
+    class EventBus {
+        +publish(event : Any) list
+    }
+    class DekoAuftragFreigegeben {
+        <<immutable Event>>
+        +auftrag_id : str
+        +gesamt_cent : int
+        +kurier_prioritaet : str
+    }
+
+    EventDekoService --> KalenderAdapter : "nutzt Adapter"
+    EventDekoService ..> EventBus : "publiziert Event"
+    EventBus ..> DekoAuftragFreigegeben : "verteilt"
+    KalenderAdapter ..> TimingAspekt : "außen [around]"
+    KalenderAdapter ..> RetryAspekt : "innen [around]"
+```
+
+</div>
+</div>
+
+---
+
+### Durchgehendes Praxisbeispiel (2/6): Typ-System & Datenfluss (Functional Core)
+
+<div class="two-cols">
+<div class="col">
+
+#### Typen im Functional Core (links erklärt = rechts im Diagramm)
+* **Produkt-Typen:** `DekoElement` (`NamedTuple`: `str × int × int`), `DekoAuftrag` (`frozen=True`)
+* **Union-Typen (`|`):** `LieferModus` (`Abholung | StadtKurier | EventAufbauTeam`), `KalkulationsErgebnis` (`KalkulationErfolg | KalkulationFehler`)
+* **Funktionen:**
+  * `element_wert`: `DekoElement -> int`
+  * `erstelle_rabatt`: `int -> Callable[[int], int]` (Closure)
+  * `wochenend_faktor`: `int -> int` (`partial`)
+  * `berechne_lieferung`: `LieferModus -> tuple[int, str]` (`match/case`)
+  * `kalkuliere_deko_auftrag`: `DekoAuftrag -> KalkulationsErgebnis`
+
+#### Was zeigt das Datenflussdiagramm rechts?
+`kalkuliere_deko_auftrag` prüft zuerst auf ungültige Eingaben (`KalkulationFehler`) und leitet gültige `DekoAuftrag`-Werte in `map(element_wert)` + `sum()`, `erstelle_rabatt` sowie `berechne_lieferung` (inkl. `wochenend_faktor`), bevor `KalkulationErfolg` an `EventDekoService` zurückfließt.
+
+</div>
+<div class="col">
+
+```mermaid
+flowchart TD
+    In["Eingabe: DekoAuftrag<br/>(elemente, lieferung, rabatt_prozent)"] --> Guard{"kalkuliere_deko_auftrag:<br/>elemente leer / rabatt ungültig / km < 0?"}
+    Guard -->|"ungültig"| Err["KalkulationFehler<br/>(∈ KalkulationsErgebnis)"]
+    Guard -->|"gültig"| MapEl["1. map(element_wert)<br/>DekoElement → int"]
+    MapEl --> SumEl["2. sum() → basis (int)"]
+    SumEl --> Rabatt["3. erstelle_rabatt(rabatt_prozent)(basis)<br/>Closure: int → int"]
+    Guard -->|"lieferung: LieferModus"| MatchLog["4. berechne_lieferung(lieferung)<br/>match/case + wochenend_faktor → tuple[int, str]"]
+    Rabatt --> Total["5. KalkulationErfolg<br/>(∈ KalkulationsErgebnis)"]
+    MatchLog --> Total
+    Total --> Out["Ausgabe: KalkulationsErgebnis<br/>→ EventDekoService (Shell)"]
+    Err --> Out
+
+    style MapEl fill:#e8f8f5,stroke:#27ae60
+    style SumEl fill:#e8f8f5,stroke:#27ae60
+    style Rabatt fill:#e3f2fd,stroke:#1565c0
+    style MatchLog fill:#fef9e7,stroke:#f39c12
+```
+
+</div>
+</div>
+
+---
+
+### Durchgehendes Praxisbeispiel (3/6): Functional Core – Algebraische Typen
+
+<div class="two-cols">
+<div class="col">
+
+Im ersten Code-Teil setzen wir das **unveränderliche Datenmodell** des *Functional Core* um:
+
+1. **`DekoElement` (`NamedTuple`):**  
+   Repräsentiert eine einzelne Position (`artikel`, `menge`, `einzelpreis_cent`) als geordnetes Produkt-Tupel.
+2. **Varianten von `LieferModus` (`|` Union):**  
+   Drei eigenständige unveränderliche Klassen (`Abholung`, `StadtKurier`, `EventAufbauTeam`) bilden alle Versandarten mit jeweils eigenen Feldern ab – ganz ohne Vererbung.
+3. **`DekoAuftrag` (`frozen=True`):**  
+   Eingabe-Container mit homogener Element-Sequenz (`tuple[DekoElement, ...]`), gewähltem `LieferModus` und Rabatt-Prozentsatz.
+4. **`KalkulationsErgebnis` (Union für Totalität):**  
+   Stellt sicher, dass sowohl Erfolg (`KalkulationErfolg`) als auch Fehler (`KalkulationFehler`) regulär im Rückgabetyp sichtbar sind.
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+```python
+from dataclasses import dataclass
+from functools import partial
+from typing import Callable, NamedTuple
+
+class DekoElement(NamedTuple):
+    artikel: str
+    menge: int
+    einzelpreis_cent: int
+
+@dataclass(frozen=True)
+class Abholung:
+    pass
+
+@dataclass(frozen=True)
+class StadtKurier:
+    km: int
+
+@dataclass(frozen=True)
+class EventAufbauTeam:
+    km: int
+    wochenende: bool
+
+type LieferModus = Abholung | StadtKurier | EventAufbauTeam
+
+@dataclass(frozen=True)
+class DekoAuftrag:
+    auftrag_id: str
+    elemente: tuple[DekoElement, ...]
+    lieferung: LieferModus
+    rabatt_prozent: int
+
+@dataclass(frozen=True)
+class KalkulationErfolg:
+    auftrag_id: str
+    gesamt_cent: int
+    prioritaet: str
+
+@dataclass(frozen=True)
+class KalkulationFehler:
+    auftrag_id: str
+    grund: str
+
+type KalkulationsErgebnis = KalkulationErfolg | KalkulationFehler
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Durchgehendes Praxisbeispiel (4/6): Functional Core – Logik & Totale Funktion
+
+<div class="two-cols">
+<div class="col">
+
+Auf Basis der unveränderlichen Typen implementieren wir die **reinen Verarbeitungsbausteine** aus dem Datenflussdiagramm:
+
+1. **`element_wert(e)` & `wochenend_faktor` (`partial`):**  
+   Berechnet den Positionswert (`DekoElement -> int`) bzw. fixiert `wende_faktor_an(1.2, ...)` (+20 % Wochenend-Aufschlag).
+2. **`erstelle_rabatt(prozent)` (HoF mit Closure):**  
+   Liefert eine Funktion `Callable[[int], int]`, die `prozent` im Closure-Rucksack behält und auf Cent-Beträge anwendet.
+3. **`berechne_lieferung(modus)` (`match/case` + Guard):**  
+   Zerlegt `LieferModus` per *Destructuring*, unterscheidet Nahbereich (`if k <= 5`) über einen *Guard* und liefert `(versand_cent, prioritaet)`.
+4. **`kalkuliere_deko_auftrag(a)` (Totale Funktion):**  
+   Prüft Invarianten (`elemente`, `rabatt_prozent`, `km >= 0`), verknüpft `map(element_wert, ...)`/`sum` mit Closure + Logistik und gibt ein `KalkulationsErgebnis` zurück.
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+```python
+def element_wert(e: DekoElement) -> int:
+    return e.menge * e.einzelpreis_cent
+
+def wende_faktor_an(faktor: float, cent: int) -> int:
+    return round(cent * faktor)
+
+wochenend_faktor = partial(wende_faktor_an, 1.2)
+
+def erstelle_rabatt(prozent: int) -> Callable[[int], int]:
+    return lambda cent: (cent * (100 - prozent)) // 100
+
+def berechne_lieferung(modus: LieferModus) -> tuple[int, str]:
+    match modus:
+        case Abholung():
+            return (0, "STANDARD")
+        case StadtKurier(km=k) if k <= 5:
+            return (900, "KURIER_NAH")
+        case StadtKurier(km=k):
+            return (900 + (k - 5) * 200, "KURIER_FERN")
+        case EventAufbauTeam(km=k, wochenende=True):
+            return (wochenend_faktor(5000 + k * 250), "VIP_WOCHENENDE")
+        case EventAufbauTeam(km=k, wochenende=False):
+            return (5000 + k * 250, "AUFBAU_TEAM")
+
+def kalkuliere_deko_auftrag(a: DekoAuftrag) -> KalkulationsErgebnis:
+    km_ungueltig = not isinstance(a.lieferung, Abholung) and a.lieferung.km < 0
+    if not a.elemente or not (0 <= a.rabatt_prozent <= 50) or km_ungueltig:
+        return KalkulationFehler(a.auftrag_id, "Ungültige Eingabedaten")
+    basis = sum(map(element_wert, a.elemente))
+    rabattiert = erstelle_rabatt(a.rabatt_prozent)(basis)
+    versand, prio = berechne_lieferung(a.lieferung)
+    return KalkulationErfolg(a.auftrag_id, rabattiert + versand, prio)
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Durchgehendes Praxisbeispiel (5/6): Imperative Shell – Event & Resilienz-Adapter
+
+<div class="two-cols">
+<div class="col">
+
+Nun bauen wir die Bausteine der **äußeren Shell (OOP, Aspekte & Events)**:
+
+1. **Flaches Event `DekoAuftragFreigegeben`:**  
+   Mit `@dataclass(frozen=True)` unveränderlich gemacht und bewusst **ohne Referenzen auf Teilobjekte** (nur Primitive `auftrag_id`, `gesamt_cent`, `prioritaet`). Kein Empfänger kann dadurch gemeinsame Daten verändern (*Aliasing-Schutz*).
+2. **Externer Infrastruktur-Adapter `KalenderAdapter`:**  
+   Kapselt die potenziell instabile Schnittstelle zum Termin-Kalender (simuliert im 1. Aufruf einen `ConnectionError`).
+3. **Gestapelte Querschnitts-Aspekte (`@`):**  
+   * `@measure_time` (außen) misst die Gesamtdauer inklusive Retries.
+   * `@retry_with_backoff(max_retries=2)` (innen) wiederholt fehlgeschlagene Kalender-Aufrufe automatisch.
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+```python
+@dataclass(frozen=True)
+class DekoAuftragFreigegeben:
+    # Nur flache Primitive – keine Teilobjekt-Referenzen!
+    auftrag_id: str
+    gesamt_cent: int
+    prioritaet: str
+
+class KalenderAdapter:
+    def __init__(self) -> None:
+        self._versuche = 0
+
+    @measure_time                      # 1. Außen: misst Gesamtzeit
+    @retry_with_backoff(max_retries=2) # 2. Innen: Retry bei Netzwerkfehler
+    def reserviere_termin(self, auftrag_id: str) -> str:
+        self._versuche += 1
+        if self._versuche == 1:
+            raise ConnectionError("Kalender-API kurzzeitig nicht erreichbar")
+        return f"RES-{auftrag_id}"
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Durchgehendes Praxisbeispiel (6/6): Service-Orchestrierung & Gesamtablauf
+
+<div class="two-cols">
+<div class="col">
+
+Abschließend verbindet der **`EventDekoService`** den Functional Core mit der objektorientierten Schale:
+
+1. **Dependency Injection (`__init__`):**  
+   Erhält `KalenderAdapter` und `EventBus` von außen, bleibt also modular und testbar.
+2. **Orchestrierung in `bearbeite(auftrag)`:**  
+   * Ruft zuerst den reinen Core (`kalkuliere_deko_auftrag`) auf.
+   * Wertet das Ergebnis mit **`match/case`** aus: Bei `KalkulationFehler` bricht der Ablauf sauber ab – es findet **weder** eine Terminbuchung **noch** ein Event-Versand statt.
+   * Nur bei `KalkulationErfolg` wird der Termin über den Adapter reserviert und `DekoAuftragFreigegeben` auf dem `EventBus` veröffentlicht.
+3. **End-to-End-Ausführung:**  
+   Zeigt den vollständigen Durchlauf (`12000 → -10 % = 10800`, Aufbau `(5000+2500)·1.2 = 9000` → **`19800 Cent`**).
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+```python
+class EventDekoService:
+    def __init__(self, adapter: KalenderAdapter, bus: EventBus) -> None:
+        self._adapter = adapter
+        self._bus = bus
+
+    def bearbeite(self, auftrag: DekoAuftrag) -> KalkulationsErgebnis:
+        ergebnis = kalkuliere_deko_auftrag(auftrag)  # Functional Core!
+        match ergebnis:
+            case KalkulationFehler() as err:
+                return err  # Keine Seiteneffekte im Fehlerfall
+            case KalkulationErfolg(auftrag_id=aid, gesamt_cent=gc, prioritaet=pr):
+                self._adapter.reserviere_termin(aid)
+                self._bus.publish(DekoAuftragFreigegeben(aid, gc, pr))
+                return ergebnis
+
+# End-to-End-Ausführung in Adas Blumenladen:
+bus = EventBus()
+bus.subscribe(DekoAuftragFreigegeben, lambda e: print("Werkstatt:", e.auftrag_id, e.prioritaet))
+service = EventDekoService(KalenderAdapter(), bus)
+auftrag = DekoAuftrag(
+    "ED-42",
+    (DekoElement("BOGEN", 1, 12000),),
+    EventAufbauTeam(10, True),
+    rabatt_prozent=10,
+)
+res = service.bearbeite(auftrag)
+# Ergebnis: KalkulationErfolg('ED-42', 19800, 'VIP_WOCHENENDE')
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
 ### Zusammenfassung Modul 4
 
 <div class="two-cols">
@@ -1531,7 +1937,7 @@ def sync_data(): ...          def sync_data(): ...
 
 ---
 
-### Ausblick auf Modul 5: Systemdesign, Cloud Native & KI-Integration
+### Ausblick auf Modul 5: Systemdesign
 
 <div class="two-cols">
 <div class="col">
@@ -1544,7 +1950,7 @@ def sync_data(): ...          def sync_data(): ...
 * **Was wir in Modul 5 lernen:**
   * **Top-Down Systemdesign („System First“):** Verfügbarkeitsgarantien (SLAs) und der 5-Stufen-Evolutionspfad.
   * **C4-Architekturdiagramme & Sequenzdiagramme:** Das Zusammenspiel von Load Balancern, Stateless App-Servern, Redis-Caches (`Cache-Aside`) und Message Queues.
-  * **Idempotente REST-APIs, KI-Agenten mit Guardrails & Infrastructure as Code (AWS CDK).**
+  * **Idempotente REST-APIs, AI-Inference & Agent-Services als Bausteine, Infrastructure as Code (AWS CDK).**
 
 > **Verbindung zu Modul 4:** Weil unsere funktionalen Berechnungen **zustandslos (stateless)** und frei von Seiteneffekten sind, lassen sie sich in Modul 5 problemlos auf 10 parallele Cloud-Server verteilen!
 
@@ -1556,7 +1962,7 @@ flowchart TD
     M1["Modul 1: OO & SOLID"] --> M2["Modul 2: OOA & Analyse"]
     M2 --> M3["Modul 3: Modularisierung & Architektur"]
     M3 --> M4["Modul 4: Aspekte, Muster & FP"]
-    M4 --> M5["Modul 5: Systemdesign & Cloud-Native"]
+    M4 --> M5["Modul 5: Systemdesign"]
     M5 --> M6["Modul 6: Threat Modeling"]
     
     style M4 fill:#bdc3c7,stroke:#7f8c8d,color:#2c3e50
