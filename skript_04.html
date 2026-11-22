@@ -175,6 +175,18 @@
             align-items: start;
             margin-top: 14px;
         }
+        .two-cols-diagram-large {
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            gap: 24px;
+            align-items: start;
+            margin-top: 14px;
+        }
+        .two-cols-diagram-large .mermaid svg {
+            max-height: 680px;
+            width: 100%;
+            max-width: 100%;
+        }
         .col { min-width: 0; }
         .col-card {
             background: #f8fafc;
@@ -262,7 +274,7 @@
         @media (max-width: 1100px) {
             body { padding: 15px 12px; }
             .slide-card { padding: 22px 18px; }
-            .two-cols, .two-cols-wide-left, .two-cols-wide-right {
+            .two-cols, .two-cols-wide-left, .two-cols-wide-right, .two-cols-diagram-large {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
@@ -1608,39 +1620,37 @@ classDiagram
         <article class="slide-card" id="folie-31">
             <div class="slide-badge">Folie 31 / 38</div>
             <div class="slide-content">
-<h3>Durchgehendes Praxisbeispiel (2/6): Typ-System &amp; Datenfluss (Functional Core)</h3>
-<div class="two-cols">
+<h3>Durchgehendes Praxisbeispiel (2/6): Datenfluss im Functional Core</h3>
+<div class="two-cols-diagram-large">
 <div class="col">
-<h4>Typen im Functional Core (links erklärt = rechts im Diagramm)</h4>
-<ul>
-<li><strong>Produkt-Typen:</strong> <code>DekoElement</code> (<code>NamedTuple</code>: <code>str × int × int</code>), <code>DekoAuftrag</code> (<code>frozen=True</code>)</li>
-<li><strong>Union-Typen (<code>|</code>):</strong> <code>LieferModus</code> (<code>Abholung | StadtKurier | EventAufbauTeam</code>), <code>KalkulationsErgebnis</code> (<code>KalkulationErfolg | KalkulationFehler</code>)</li>
-<li><strong>Funktionen:</strong>
-<ul>
-<li><code>element_wert</code>: <code>DekoElement -&gt; int</code></li>
-<li><code>erstelle_rabatt</code>: <code>int -&gt; Callable[[int], int]</code> (Closure)</li>
-<li><code>wochenend_faktor</code>: <code>int -&gt; int</code> (<code>partial</code>)</li>
-<li><code>berechne_lieferung</code>: <code>LieferModus -&gt; tuple[int, str]</code> (<code>match/case</code>)</li>
-<li><code>kalkuliere_deko_auftrag</code>: <code>DekoAuftrag -&gt; KalkulationsErgebnis</code></li>
-</ul></li>
-</ul>
+<h4>Warum jetzt ein Datenflussdiagramm?</h4>
+<p>Nach dem Klassendiagramm der äußeren Shell (Folie 30) zoomen wir in den <strong>Functional Core</strong>. Weil hier keine veränderlichen Objekte, sondern <strong>reine Transformationen unveränderlicher Daten</strong> wirken, dokumentieren wir den Ablauf als <strong>Datenflussdiagramm</strong> (die Typen folgen im Detail auf der nächsten Folie).</p>
 <h4>Was zeigt das Datenflussdiagramm rechts?</h4>
-<p><code>kalkuliere_deko_auftrag</code> prüft zuerst auf ungültige Eingaben (<code>KalkulationFehler</code>) und leitet gültige <code>DekoAuftrag</code>-Werte in <code>map(element_wert)</code> + <code>sum()</code>, <code>erstelle_rabatt</code> sowie <code>berechne_lieferung</code> (inkl. <code>wochenend_faktor</code>), bevor <code>KalkulationErfolg</code> an <code>EventDekoService</code> zurückfließt.</p>
+<p>Das <strong>gesamte Diagramm</strong> beschreibt den Ablauf der totalen Funktion <strong><code>kalkuliere_deko_auftrag(auftrag)</code></strong> (von der Eingabe <code>DekoAuftrag</code> bis zur Ausgabe <code>KalkulationsErgebnis</code>):</p>
+<ul>
+<li>Zuerst prüft ein <strong>Guard</strong> auf ungültige Eingaben (<code>KalkulationFehler</code>).</li>
+<li>Gültige Aufträge fließen anschließend durch <code>map(element_wert)</code> + <code>sum()</code>, <code>erstelle_rabatt</code> sowie <code>berechne_lieferung</code> (inkl. <code>wochenend_faktor</code>).</li>
+<li>Am Ende gibt <code>kalkuliere_deko_auftrag</code> das <code>KalkulationErfolg</code>- bzw. <code>KalkulationFehler</code>-Ergebnis an <code>EventDekoService</code> zurück.</li>
+</ul>
 </div>
 <div class="col">
 <div class="mermaid">
 flowchart TD
-    In[&quot;Eingabe: DekoAuftrag&lt;br/&gt;(elemente, lieferung, rabatt_prozent)&quot;] --&gt; Guard{&quot;kalkuliere_deko_auftrag:&lt;br/&gt;elemente leer / rabatt ungültig / km &lt; 0?&quot;}
-    Guard --&gt;|&quot;ungültig&quot;| Err[&quot;KalkulationFehler&lt;br/&gt;(∈ KalkulationsErgebnis)&quot;]
-    Guard --&gt;|&quot;gültig&quot;| MapEl[&quot;1. map(element_wert)&lt;br/&gt;DekoElement → int&quot;]
-    MapEl --&gt; SumEl[&quot;2. sum() → basis (int)&quot;]
-    SumEl --&gt; Rabatt[&quot;3. erstelle_rabatt(rabatt_prozent)(basis)&lt;br/&gt;Closure: int → int&quot;]
-    Guard --&gt;|&quot;lieferung: LieferModus&quot;| MatchLog[&quot;4. berechne_lieferung(lieferung)&lt;br/&gt;match/case + wochenend_faktor → tuple[int, str]&quot;]
-    Rabatt --&gt; Total[&quot;5. KalkulationErfolg&lt;br/&gt;(∈ KalkulationsErgebnis)&quot;]
-    MatchLog --&gt; Total
+    In[&quot;Eingabe: DekoAuftrag&lt;br/&gt;(elemente, lieferung, rabatt_prozent)&quot;] --&gt; Guard
+    subgraph Calc[&quot;kalkuliere_deko_auftrag(auftrag: DekoAuftrag) → KalkulationsErgebnis&quot;]
+        Guard{&quot;Guard: Eingaben gültig?&lt;br/&gt;(elemente leer / rabatt ungültig / km &lt; 0?)&quot;}
+        Guard --&gt;|&quot;ungültig&quot;| Err[&quot;KalkulationFehler&lt;br/&gt;(∈ KalkulationsErgebnis)&quot;]
+        Guard --&gt;|&quot;gültig&quot;| MapEl[&quot;1. map(element_wert)&lt;br/&gt;DekoElement → int&quot;]
+        MapEl --&gt; SumEl[&quot;2. sum() → basis (int)&quot;]
+        SumEl --&gt; Rabatt[&quot;3. erstelle_rabatt(rabatt_prozent)(basis)&lt;br/&gt;Closure: int → int&quot;]
+        Guard --&gt;|&quot;lieferung: LieferModus&quot;| MatchLog[&quot;4. berechne_lieferung(lieferung)&lt;br/&gt;match/case + wochenend_faktor → tuple[int, str]&quot;]
+        Rabatt --&gt; Total[&quot;5. KalkulationErfolg&lt;br/&gt;(∈ KalkulationsErgebnis)&quot;]
+        MatchLog --&gt; Total
+    end
     Total --&gt; Out[&quot;Ausgabe: KalkulationsErgebnis&lt;br/&gt;→ EventDekoService (Shell)&quot;]
     Err --&gt; Out
 
+    style Calc fill:#f8fafc,stroke:#8e44ad,stroke-width:2px
     style MapEl fill:#e8f8f5,stroke:#27ae60
     style SumEl fill:#e8f8f5,stroke:#27ae60
     style Rabatt fill:#e3f2fd,stroke:#1565c0
@@ -1656,12 +1666,16 @@ flowchart TD
 <h3>Durchgehendes Praxisbeispiel (3/6): Functional Core – Algebraische Typen</h3>
 <div class="two-cols">
 <div class="col">
-<p>Im ersten Code-Teil setzen wir das <strong>unveränderliche Datenmodell</strong> des <em>Functional Core</em> um:</p>
+<p>Nun führen wir die <strong>Typen aus dem Datenflussdiagramm</strong> als unveränderliches Datenmodell des <em>Functional Core</em> auf:</p>
+<h4>Produkt-Typen (AND / <code>×</code>)</h4>
 <ol>
-<li><strong><code>DekoElement</code> (<code>NamedTuple</code>):</strong> Repräsentiert eine einzelne Position (<code>artikel</code>, <code>menge</code>, <code>einzelpreis_cent</code>) als geordnetes Produkt-Tupel.</li>
-<li><strong>Varianten von <code>LieferModus</code> (<code>|</code> Union):</strong> Drei eigenständige unveränderliche Klassen (<code>Abholung</code>, <code>StadtKurier</code>, <code>EventAufbauTeam</code>) bilden alle Versandarten mit jeweils eigenen Feldern ab – ganz ohne Vererbung.</li>
-<li><strong><code>DekoAuftrag</code> (<code>frozen=True</code>):</strong> Eingabe-Container mit homogener Element-Sequenz (<code>tuple[DekoElement, ...]</code>), gewähltem <code>LieferModus</code> und Rabatt-Prozentsatz.</li>
-<li><strong><code>KalkulationsErgebnis</code> (Union für Totalität):</strong> Stellt sicher, dass sowohl Erfolg (<code>KalkulationErfolg</code>) als auch Fehler (<code>KalkulationFehler</code>) regulär im Rückgabetyp sichtbar sind.</li>
+<li><strong><code>DekoElement</code> (<code>NamedTuple</code>: <code>str × int × int</code>):</strong> Repräsentiert eine einzelne Position (<code>artikel</code>, <code>menge</code>, <code>einzelpreis_cent</code>) als geordnetes Produkt-Tupel.</li>
+<li><strong><code>DekoAuftrag</code> (<code>@dataclass(frozen=True)</code>):</strong> Eingabe-Container mit <code>auftrag_id</code>, homogener Element-Sequenz (<code>tuple[DekoElement, ...]</code>), <code>LieferModus</code> und <code>rabatt_prozent</code>.</li>
+</ol>
+<h4>Union-Typen (OR / <code>|</code>)</h4>
+<ol start="3">
+<li><strong><code>LieferModus</code> (<code>Abholung | StadtKurier | EventAufbauTeam</code>):</strong> Drei eigenständige unveränderliche Varianten mit eigenen Feldern – ganz ohne Vererbung.</li>
+<li><strong><code>KalkulationsErgebnis</code> (<code>KalkulationErfolg | KalkulationFehler</code>):</strong> Stellt für Totale Funktionen sicher, dass Erfolg und Fehler regulär im Rückgabetyp sichtbar sind.</li>
 </ol>
 </div>
 <div class="col">

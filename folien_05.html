@@ -436,6 +436,8 @@ flowchart LR
 
 ### Was passiert beim Klick auf „Katalog“?
 
+**Warum jetzt Sequenzdiagramme?** Die Bausteine auf der vorigen Folie zeigen nur die *Struktur* – im Systemdesign müssen wir aber nachvollziehen, **wer in welcher zeitlichen Reihenfolge über das Netz mit wem spricht** (und wo Latenzen oder Fehler entstehen). Dafür sind Sequenzdiagramme unser wichtigstes Ablauf-Werkzeug.
+
 <div class="two-cols">
 <div class="col">
 
@@ -563,7 +565,7 @@ Für den **Überblick** über ein verteiltes System eignen sich Zoomstufen besse
 * **Ebene 3: Component (Straßenansicht)** – Aus welchen Services und Repositories besteht ein Container?
 * **Ebene 4: Code (Gebäudeplan)** – Klassen und Methoden *(hier bleibt UML)*.
 
-> 🔗 **Kennen Sie schon:** Ebene 3 entspricht den Modulen und Ports aus **Modul 3**, Ebene 4 den Klassen aus **Modul 1**.
+> 🔗 **Kennen Sie schon:** Ebene 1 knüpft an die **Akteursübersicht** und die **Use-Cases in Tabellenform** aus **Modul 2** an, Ebene 3 entspricht den Modulen und Ports aus **Modul 3**, Ebene 4 den Klassen aus **Modul 1**.
 
 </div>
 <div class="col">
@@ -573,7 +575,7 @@ Für den **Überblick** über ein verteiltes System eignen sich Zoomstufen besse
 #### Die 4 Zoomstufen bei Ada
 
 ```
-Ebene 1: System Context
+Ebene 1: System Context (Modul 2: Akteure & Use-Cases)
   └─ Adas Plattform, Rollen & externe Systeme
       │
 Ebene 2: Container (Fokus in Modul 5)
@@ -720,7 +722,7 @@ flowchart TB
 * **PostgreSQL:** Dauerhafte Hauptdatenbank.
 * **Message Queue & Worker:** Entkoppeln langsame Aufgaben.
 
-*Dieses Zielbild bauen wir in Teil 2 Schritt für Schritt auf.*
+*Dieses Zielbild bauen wir jetzt Schritt für Schritt auf.*
 
 </div>
 
@@ -903,6 +905,47 @@ CREATE INDEX idx_orders_customer ON orders(customer_email);
 
 ---
 
+### Stufe 2: Datenbankentwurf – Positiv- & Negativbeispiele
+
+<div class="two-cols">
+<div class="col">
+
+<div class="col-card">
+
+#### ❌ Negativbeispiele (Anti-Patterns)
+1. **Fehlender Index bei häufiger Suche:**  
+   `orders` ohne Index auf `customer_email` → jede Kundenabfrage löst einen *Full Table Scan* über alle Zeilen aus.
+2. **Preise als `FLOAT`, Bestand ohne Prüfung:**  
+   `price FLOAT` führt zu Rundungsfehlern (`29.990000000000002`); fehlendes `CHECK` erlaubt negativen Bestand (`-3`).
+3. **Listen als Text in eine Spalte quetschen:**  
+   `items TEXT` mit `"Monstera:2,Ficus:1"` – kaum filterbar, nicht indizierbar, fehleranfällig beim Parsen.
+4. **Falscher DB-Typ für Zahlungen:**  
+   Bestellungen nur in einem einfachen Key-Value-Store ohne ACID-Transaktionen → Teil-Abbuchung bei Absturz.
+
+</div>
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### ✅ Positivbeispiele (Gute Praxis)
+1. **Index gezielt aus Abfragen ableiten:**  
+   `CREATE INDEX idx_orders_customer ON orders(customer_email)` beschleunigt die häufige Kundenhistorie drastisch.
+2. **Exakte Typen & Datenbank-Invarianten:**  
+   `price_cents INT NOT NULL` und `CHECK (stock_qty >= 0)` sichern Geschäftsregeln direkt in der DB ab.
+3. **Strukturierte Verknüpfungstabelle:**  
+   Eigene Tabelle `order_items (order_id, plant_id, qty)` mit Fremdschlüsseln – direkt abfragbar und konsistent.
+4. **Passender DB-Typ pro Aufgabe:**  
+   Relationale SQL-DB *(PostgreSQL, ACID)* für Bestellungen & Geld; Key-Value *(Redis)* später gezielt als Katalog-Cache.
+
+</div>
+
+</div>
+</div>
+
+---
+
 ### Stufe 3: Horizontal skalieren mit Load Balancer
 
 <div class="two-cols">
@@ -939,6 +982,8 @@ flowchart TD
 ---
 
 ### Stufe 3: Pets vs. Cattle
+
+**Warum diese Denkweise jetzt wichtig wird:** Sobald hinter dem Load Balancer nicht mehr ein einzelner Server steht, sondern **Auto-Scaling** bei Lastspitzen automatisch Server startet und stoppt, lassen sich Maschinen nicht mehr einzeln von Hand pflegen. Im Cloud-Betrieb unterscheidet man daher zwei Betriebsmodelle:
 
 <div class="two-cols">
 <div class="col">
