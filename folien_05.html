@@ -218,28 +218,26 @@
 <div class="col">
 
 * **Teil 0 – Einstieg:** Valentinstag bei Ada, Qualitätsziele in Zahlen, Entwurfshierarchie
-* **Teil 1 – Werkzeugkasten:**
-  * 6-Schritte-Vorgehen, Bausteine & Klick auf „Katalog“
-  * Sequenzdiagramme, C4-Modell & API an der Außengrenze
-* **Teil 2 – Adas Shop wächst:**
+* **Teil 1 – Werkzeugkasten & Außengrenze:**
+  * 6-Schritte-Vorgehen, Bausteine & Sequenzdiagramme
+  * C4 Ebene 1 & **REST-API** *(6-Punkte-Schema, Idempotency-Key, Pydantic)*
+  * C4 Ebene 2: Zielbild im Überblick
+* **Teil 2 – Adas Shop wächst (inkl. Sequenzdiagramm & Kundensicht je Stufe):**
   * **Stufe 1:** Ein Server *(SPOF & Scale Up)*
   * **Stufe 2:** Daten auslagern, Zustandslosigkeit & DB-Entwurf
-  * **Stufe 3:** Load Balancer, *Pets vs. Cattle* & Redis-Cache
-  * **Stufe 4:** Container, Monolith vs. Services & Queue
-  * **Stufe 5:** Serverless, Checkout-Fallstudie & Trade-offs
+  * **Stufe 3:** Load Balancer, *Pets vs. Cattle*, Container & Redis-Cache
+  * **Stufe 4:** Microservices & Entkopplung mit Message Queue
+  * **Stufe 5:** Managed Cloud, Serverless & Vergleich Stufe 1 vs. 5
 
 </div>
 <div class="col">
 
-* **Teil 3 – Schnittstellen festlegen:**
-  * API-Spezifikation im 6-Punkte-Schema
-  * Doppelklick-Schutz mit `Idempotency-Key` & Pydantic
-* **Teil 4 – AI als Systembaustein:**
+* **Teil 3 – AI als Systembaustein:**
   * Besonderheiten von AI-Inference & drei Aufrufarten
   * Asynchroner Diagnose-Job, Retry, Fallback & Cache
   * Agent-Service als Baustein & Ablauf im Sequenzdiagramm
-* **Teil 5 – Abschluss:**
-  * Gesamtbild auf AWS & Infrastructure as Code (CDK)
+* **Teil 4 – Cloud-Umsetzung & Abschluss:**
+  * Gesamtbild auf AWS & vollständiges Infrastructure as Code *(AWS CDK)*
   * Zusammenfassung, Transferfragen & Ausblick Modul 6
 
 </div>
@@ -427,7 +425,7 @@ flowchart LR
 | **Cache** (z. B. Redis) | Hält häufig gelesene Daten im Arbeitsspeicher | Gewürze direkt am Herd |
 | **Load Balancer** | Verteilt Anfragen auf mehrere Server | Empfangstresen, der Gäste auf Tische verteilt |
 | **Message Queue** | Nimmt Aufträge an und reicht sie später weiter | Bestellzettel-Spieß in der Küche / Briefkasten |
-| **Objektspeicher** (z. B. AWS S3) | Speichert große Dateien wie Pflanzenfotos | Lagerhalle für Pakete |
+| **Objektspeicher** *(Object Storage)* | Speichert große Dateien wie Pflanzenfotos | Lagerhalle für Pakete |
 | **Container** (z. B. Docker) | Verpackt Code samt passender Laufzeitumgebung | Genormter Schiffscontainer |
 
 > Alle diese Bausteine lernen Sie in **Teil 2** genau dann im Detail kennen, wenn Ada sie für ihren Shop braucht.
@@ -667,9 +665,140 @@ flowchart LR
 
 #### Warum hier auf Ebene C1?
 * Von außen zählt nur der **Vertrag** *(Eingabe/Aufruf → Wirkung)*, noch **nicht**, welcher Container im Inneren antwortet.
-* **Nächster Schritt (Ebene C2):** Zoom ins Innere – welche Bausteine diese API umsetzen.
+* **Nächster Schritt:** Wir legen diesen API-Vertrag konkret fest *(6-Punkte-Schema, Doppelklick-Schutz, Validierung)* und zoomen danach auf **Ebene C2** ins Innere.
 
 </div>
+
+</div>
+</div>
+
+---
+
+### API-Spezifikation: Das 6-Punkte-Schema
+
+<div class="two-cols">
+<div class="col">
+
+In dieser Vorlesung beschreiben wir jeden Endpunkt verbindlich mit **6 Punkten** *(in der Praxis hält man das maschinenlesbar im Standard **OpenAPI** fest, den FastAPI automatisch erzeugt)*:
+
+1. **Methode & Pfad** *(+ kurzer Bezug zum Use Case)*
+2. **Auth & Header** *(z. B. `Authorization`, `Idempotency-Key` → nächste Folie)*
+3. **Request-Body** *(Felder, Typen, Regeln)*
+4. **Erfolgsantwort** *(Statuscode + Body)*
+5. **Fehlerantworten** *(Code je Fehlersituation)*
+6. **Idempotenz-Verhalten** *(Verhalten bei Wiederholung)*
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Beispiel: Bestellung aufgeben
+
+```http
+1. POST /api/v1/orders   (Use Case: Bestellung aufgeben)
+2. Authorization: Bearer <jwt_token>
+   Content-Type: application/json
+   Idempotency-Key: <UUIDv4>  (Pflicht)
+3. Body: {"plant_id": "PFL-101", "menge": 2, "total_cents": 5998}
+4. 201 Created: {"order_id": "ORD-102", "total_cents": 5998}
+   (200 OK bei Wiederholung mit gleichem Key)
+5. Fehler:
+   - 400 Bad Request (Idempotency-Key fehlt / kaputtes JSON)
+   - 401 Unauthorized (Token ungültig)
+   - 422 Unprocessable Content (Menge <= 0 / Key mit anderem Body)
+   - 409 Conflict (gleiche Anfrage läuft noch)
+6. Idempotenz: Key -> (Payload-Hash, Antwort) zentral im Cache speichern
+```
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Doppelklick-Schutz: Der Idempotency-Key
+
+<div class="two-cols">
+<div class="col">
+
+**Problem:** `POST` ist **nicht idempotent**. Bei einem Funkloch legt der Server die Bestellung an, die Antwort geht verloren, die App sendet erneut → **zwei Bestellungen, zwei Abbuchungen!**
+
+#### Lösung mit `Idempotency-Key`:
+1. Die App erzeugt pro Bestellversuch eine eindeutige **UUID** *(zufällige ID)* und sendet sie im Header `Idempotency-Key`.
+2. Der Server speichert `Key → (Hash des Body, Antwort)` zentral *(z. B. in Redis)*.
+3. Gleicher Key + gleicher Inhalt → **gespeicherte Antwort zurückgeben**, keine 2. Abbuchung.
+4. Gleicher Key + **anderer** Inhalt → `422 Unprocessable Content`.
+5. Gleicher Key, erste Anfrage **läuft noch** → `409 Conflict`.
+
+*(vgl. IETF-Entwurf „The Idempotency-Key HTTP Header Field“; Zahlungsdienste wie Stripe arbeiten so.)*
+
+</div>
+<div class="col">
+
+```mermaid
+sequenceDiagram
+    actor App
+    participant API as Storefront API
+    participant Store as Idempotency-Store (Cache)
+    participant Pay as Zahlungsdienst
+
+    App ->> API: POST /orders (Idempotency-Key: 7f3a)
+    API ->> Store: Key 7f3a bekannt?
+    Store -->> API: nein
+    API ->> Pay: Zahlung 5998 Cent
+    Pay -->> API: ok
+    API ->> Store: speichere 7f3a -> (Hash, 201 #102)
+    API --x App: 201 Created (geht im Funkloch verloren)
+
+    App ->> API: POST /orders (Idempotency-Key: 7f3a)
+    API ->> Store: Key 7f3a bekannt?
+    Store -->> API: ja, gleicher Hash -> 201 #102
+    API -->> App: 201 Created #102 (keine 2. Abbuchung)
+```
+
+</div>
+</div>
+
+---
+
+### Schema-Validierung mit Pydantic
+
+<div class="two-cols">
+<div class="col">
+
+In FastAPI beschreiben wir Request- und Response-Formate als **Pydantic-Klassen** statt als Freitext:
+
+* **Typprüfung & Grenzen:** `gt=0`, `le=100`, Mindestlängen direkt deklariert.
+* **Automatische `422`-Fehler:** Ungültige Eingaben werden abgewiesen, bevor sie die Fachlogik erreichen.
+* **Automatische OpenAPI-Doku (Swagger UI):** Doku und Code bleiben automatisch synchron.
+
+</div>
+<div class="col">
+
+```python
+from pydantic import BaseModel, Field
+
+class BestellPosition(BaseModel):
+    plant_id: str = Field(min_length=3, max_length=32)
+    menge: int = Field(gt=0, le=100)
+
+class BestellRequest(BaseModel):
+    kunden_email: str
+    positionen: list[BestellPosition] = Field(min_length=1)
+
+class BestellResponse(BaseModel):
+    order_id: str
+    total_cents: int
+    status: str
+
+# app und bestell_service: vereinfacht, an anderer Stelle definiert
+@app.post("/api/v1/orders", status_code=201, response_model=BestellResponse)
+def bestellung_aufgeben(req: BestellRequest) -> BestellResponse:
+    # req ist hier bereits validiert und typisiert
+    return bestell_service.aufgeben(req)
+```
 
 </div>
 </div>
@@ -713,16 +842,13 @@ flowchart TB
 
 <div class="col-card">
 
-#### So lesen wir Ebene 2:
-* In C4 stehen an jedem Kasten die **Technologie** und an jedem Pfeil das **Protokoll**.
-* Die gestrichelte Box markiert die **Systemgrenze**.
-* **Load Balancer:** Verteilt Anfragen auf die Server.
-* **Storefront API:** Nimmt Shop-Anfragen an.
-* **Redis:** Schneller Speicher für Katalog und Keys.
-* **PostgreSQL:** Dauerhafte Hauptdatenbank.
-* **Message Queue & Worker:** Entkoppeln langsame Aufgaben.
+#### Das Zielbild im groben Überblick:
+* **Lesehilfe:** Kasten = Rolle & Technologie, Pfeil = Protokoll, gestrichelt = Systemgrenze.
+* **Eingang & Web-Logik:** `Load Balancer` verteilt Anfragen; `Storefront API` setzt die REST-Schnittstelle um.
+* **Daten & Tempo:** `PostgreSQL` speichert dauerhaft; `Redis` hält häufig Gelesenes schnell bereit.
+* **Hintergrund & Außenwelt:** `Message Queue` & `Worker` übernehmen langsame Aufgaben *(Kurier, KI-Diagnose)*; Zahlungsdienst & Vision-API liegen außerhalb.
 
-*Dieses Zielbild bauen wir jetzt Schritt für Schritt auf.*
+> *Dieses Zielbild bauen wir in **Teil 2** Schritt für Schritt von 1 Server an auf.*
 
 </div>
 
@@ -740,13 +866,13 @@ flowchart TB
 flowchart TD
     S1["Stufe 1: Ein einziger Server\nStart: einfach & günstig"]
     S2["Stufe 2: Daten auslagern\nLöst: Datenverlust bei Server-Neustart"]
-    S3["Stufe 3: Horizontal skalieren + Cache\nLöst: Ein Server reicht nicht / fällt aus"]
-    S4["Stufe 4: Container & Entkopplung\nLöst: Team-Wachstum & langsame Fremddienste"]
-    S5["Stufe 5: Serverless & ereignisgesteuert\nLöst: Serververwaltung & Leerlaufkosten"]
+    S3["Stufe 3: Scale Out, Container & Cache\nLöst: Ein Server reicht nicht / fällt aus"]
+    S4["Stufe 4: Microservices & Message Queue\nLöst: Team-Wachstum & enge Kopplung"]
+    S5["Stufe 5: Managed Cloud & Serverless\nLöst: Serververwaltung & Leerlaufkosten"]
 
     S1 -->|"Daten trennen"| S2
-    S2 -->|"mehrere Server + Cache"| S3
-    S3 -->|"verpacken + Queue"| S4
+    S2 -->|"LB + Container + Cache"| S3
+    S3 -->|"Services + Queue"| S4
     S4 -->|"Betrieb abgeben"| S5
 
     style S1 fill:#ffebee,stroke:#c62828
@@ -780,27 +906,34 @@ flowchart TD
 
 **Problem bei Ada:** Der Shop startet als kleines Projekt. Code, Datenbank und Pflanzenfotos liegen auf **einem** gemieteten Server.
 
-```mermaid
-flowchart LR
-    K["👤 Kunden"] -->|"HTTPS"| S["1 Server\n(Python-App + SQLite + Fotos)"]
-```
+* **Single Point of Failure (SPOF):** Fällt der eine Server aus, ist der ganze Shop offline.
+* **Vertikale Skalierung (Scale Up):** Größeren Server mieten *(mehr CPU, RAM, SSD)* – keine Codeänderung nötig, aber Hardware-Limit und bleibt ein SPOF.
+* **Wann reicht Stufe 1?** Für Prototypen, interne Werkzeuge oder kleine Projekte.
 
-* **Single Point of Failure (SPOF):** Ein Teil, dessen Ausfall das ganze System lahmlegt *(fällt die Platte aus, ist der Shop offline)*.
-* **Erster Reflex – Vertikale Skalierung (Scale Up):** Größeren Server mieten *(mehr CPU, RAM, SSD)*.
-  * **Vorteil:** Keine Codeänderung nötig.
-  * **Grenzen:** Hardware-Limit, hohe Kosten, bleibt ein SPOF.
+> **Was bedeutet das für die Kundin?** Solange wenig los ist, funktioniert der Shop einfach. Fällt der eine Server aus oder wartet er auf den Kurier, bricht die Bestellung ab – bei einem Festplattendefekt sind sogar Daten weg.
 
 </div>
 <div class="col">
 
-<div class="col-card">
+#### Bestellung in Stufe 1
 
-#### Wann reicht Stufe 1?
-* Für Prototypen, interne Werkzeuge oder kleine Uni-Projekte mit wenigen Nutzern.
+*Use Case: Eine Kundin sucht im Katalog einen Blumenstrauß aus, bestellt ihn online und lässt ihn per Express-Kurier liefern.*
 
-* **Überleitung:** Daten und Webserver hängen zu eng zusammen → **Stufe 2: Daten auslagern**.
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant S as 1 Server (App + SQLite)
+    participant K as Kurier-API
 
-</div>
+    Kundin ->> S: GET /plants & POST /orders
+    S ->> S: Katalog & Bestellung in lokaler SQLite
+    S ->> K: Kurier buchen (blockiert!)
+    K -->> S: ok
+    S -->> Kundin: 201 Created
+```
+
+* **Kommunikation:** Alles läuft in **einem** Prozess; nur der Kurier ist extern.
+* **Überleitung:** Daten und Webserver hängen zu eng zusammen → **Stufe 2**.
 
 </div>
 </div>
@@ -812,48 +945,44 @@ flowchart LR
 <div class="two-cols">
 <div class="col">
 
-**Lösung:** Wir ziehen den Zustand aus dem Webserver heraus:
-* **Managed Datenbank** *(z. B. Amazon RDS)*: Der Cloud-Anbieter übernimmt Betrieb, Backups und Updates.
-* **Objektspeicher** *(z. B. AWS S3)* für hochgeladene Pflanzenfotos.
-* **Zustandsloser (stateless) Webserver:** Speichert selbst nichts dauerhaft.
+**Lösung:** Wir trennen die Komponenten und ziehen den Zustand aus dem Webserver auf eigene Server/Dienste heraus *(noch selbst betrieben, ohne Managed Cloud)*:
+* **Eigener Datenbank-Server** *(PostgreSQL)* für Bestellungen & Katalog.
+* **Eigener Datei-/Objektspeicher** *(z. B. Storage-Server / MinIO)* für hochgeladene Pflanzenfotos.
+* **Zustandsloser (stateless) Webserver:** Speichert selbst keine Sessions im RAM und keine Dateien lokal (`/tmp`).
 
-#### ❌ Was nicht in den Webserver gehört:
-* **Lokale Sessions im RAM:** Landet der nächste Klick auf einem anderen Server, fliegt die Kundin raus.
-* **Lokale Dateien (`/tmp`):** Stirbt der Server, sind die Fotos weg.
-* **Lange Hintergrund-Threads:** Gehören in eigene Worker *(→ Stufe 4)*.
+> **Was bedeutet das für die Kundin?** Ein Neustart des Webservers löscht keine Bestellungen oder Fotos mehr. Bei Lastspitzen überlastet aber weiter der **eine** Webserver, und die Kundin wartet noch synchron auf den Kurier.
 
 </div>
 <div class="col">
 
-<div class="col-card">
+#### Bestellung in Stufe 2
 
-#### Externe Zustandsspeicherung
+*Use Case: Dieselbe Strauß-Bestellung – zusätzlich lädt die Kundin ein Wunsch-Foto hoch; Daten und Fotos sollen Neustarts des Webservers überleben.*
 
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant API as 1 Webserver (stateless)
+    participant DB as DB-Server (PostgreSQL)
+    participant Storage as Dateispeicher (Storage)
+    participant K as Kurier-API
+
+    Kundin ->> API: POST /orders (+ Foto)
+    API ->> Storage: Foto speichern
+    API ->> DB: Bestellung speichern (SQL)
+    API ->> K: Kurier buchen (blockiert!)
+    K -->> API: ok
+    API -->> Kundin: 201 Created
 ```
-         [ Browser / Kundin ]
-                  │
-                  ▼
-     [ Webserver (zustandslos) ]
-                  │
-      ┌───────────┼───────────┐
-      ▼           ▼           ▼
-   [Redis]      [S3]     [PostgreSQL]
- (Sessions,    (Fotos)  (Bestellungen)
-  → Stufe 3)
-```
 
-> 🔗 **Kennen Sie schon aus Modul 4:** Reine Funktionen ohne Seiteneffekte sind zustandslos – genau deshalb lassen sie sich später parallel auf viele Server verteilen.
-
-*(Diese Prinzipien beschreibt u. a. die Twelve-Factor App, 12factor.net.)*
-
-</div>
+* **Neu:** Klare Trennung in Webserver, DB-Server & Storage – der Webserver bleibt **zustandslos** *(vgl. reine Funktionen, Modul 4; Twelve-Factor App)*.
 
 </div>
 </div>
 
 ---
 
-### Stufe 2: Datenbankentwurf – erst die Fragen, dann die Tabellen
+### Stufe 2: Datenbankentwurf – Schlüssel & Indizes verstehen
 
 <div class="two-cols">
 <div class="col">
@@ -861,42 +990,26 @@ flowchart LR
 #### Grundregel im Systemdesign:
 > *„Überlege dir zuerst, welche Abfragen das System schnell beantworten muss, bevor du Tabellen anlegst.“*
 
-#### Schritt 1: Wichtige Abfragen bei Ada
-1. Zeige Details einer Pflanze anhand ihrer ID (`PFL-101`).
-2. Zeige Status und Summe einer Bestellung (`#102`).
-3. Zeige alle Bestellungen von Kundin `ada@example.com`.
-
-#### Schritt 2: Schlüssel & Index ableiten
-* `plants.id` und `orders.id` als `PRIMARY KEY` *(schneller Direktzugriff)*.
-* Ein **Index** auf `orders.customer_email` beschleunigt Abfrage 3.
-* **SQL (ACID)** für Bestellungen/Geld (*Alles-oder-Nichts*); **Key-Value** *(Redis)* für einfache Schlüssel-Abfragen.
+#### Was sind Schlüssel und Indizes?
+* **Primärschlüssel (`PRIMARY KEY`):** Eindeutige Kennung jeder Zeile *(z. B. `PFL-101`)*. Die DB legt automatisch einen Suchbaum an → Direktzugriff statt Durchsuchen aller Zeilen.
+* **Fremdschlüssel (`FOREIGN KEY`):** Verweist auf den Primärschlüssel einer anderen Tabelle und verhindert verwaiste Daten *(keine Bestellposition ohne gültige Pflanze)*.
+* **Index (`CREATE INDEX`):** Wie das **Stichwortverzeichnis hinten im Buch** *(meist B-Tree)*: beschleunigt `WHERE`- und `JOIN`-Abfragen drastisch, kostet aber etwas Speicher und minimal Zeit beim Schreiben.
 
 </div>
 <div class="col">
 
 <div class="col-card">
 
-#### Abgeleitete Tabellen *(SQL nur zum Lesen)*
+#### Schrittweise Ableitung aus den Abfragen
 
-```sql
-CREATE TABLE plants (
-    id VARCHAR(32) PRIMARY KEY,       -- Abfrage 1
-    name VARCHAR(100) NOT NULL,
-    price_cents INT NOT NULL,
-    stock_qty INT NOT NULL CHECK (stock_qty >= 0)
-);
-
-CREATE TABLE orders (
-    id VARCHAR(32) PRIMARY KEY,       -- Abfrage 2
-    customer_email VARCHAR(120) NOT NULL,
-    total_cents INT NOT NULL,
-    status VARCHAR(20) DEFAULT 'PENDING',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Index für Abfrage 3:
-CREATE INDEX idx_orders_customer ON orders(customer_email);
-```
+1. **Abfrage 1:** *„Zeige Pflanze `PFL-101`“* (`WHERE id = ...`)  
+   → `plants.id` wird **`PRIMARY KEY`**.
+2. **Abfrage 2:** *„Zeige Bestellung `#102`“* (`WHERE id = ...`)  
+   → `orders.id` wird **`PRIMARY KEY`**.
+3. **Abfrage 3:** *„Alle Bestellungen von `ada@example.com`“*  
+   → Nicht der Primärschlüssel, aber häufige `WHERE`-Spalte → **`CREATE INDEX`** auf `orders(customer_email)`.
+4. **Abfrage 4:** *„Welche Pflanzen sind in `#102`?“*  
+   → Eigene Tabelle `order_items` mit **`FOREIGN KEY`** auf `orders` & `plants` + Index auf `order_id`.
 
 </div>
 
@@ -905,22 +1018,80 @@ CREATE INDEX idx_orders_customer ON orders(customer_email);
 
 ---
 
-### Stufe 2: Datenbankentwurf – Positiv- & Negativbeispiele
+### Stufe 2: Datenbankentwurf – Das abgeleitete Schema
+
+<div class="two-cols-wide-left">
+<div class="col">
+
+```sql
+CREATE TABLE plants (
+    id VARCHAR(32) PRIMARY KEY,               -- Abfrage 1 (automatischer Index)
+    name VARCHAR(100) NOT NULL,
+    price_cents INT NOT NULL CHECK (price_cents > 0),
+    stock_qty INT NOT NULL CHECK (stock_qty >= 0)
+);
+
+CREATE TABLE orders (
+    id VARCHAR(32) PRIMARY KEY,               -- Abfrage 2 (automatischer Index)
+    customer_email VARCHAR(120) NOT NULL,
+    total_cents INT NOT NULL,
+    status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_items (
+    order_id VARCHAR(32) REFERENCES orders(id),  -- Fremdschlüssel
+    plant_id VARCHAR(32) REFERENCES plants(id),  -- Fremdschlüssel
+    qty INT NOT NULL CHECK (qty > 0),
+    PRIMARY KEY (order_id, plant_id)             -- zusammengesetzter PK
+);
+
+-- Zusätzlicher Index für Abfrage 3 (Kundenhistorie ohne Full Table Scan):
+CREATE INDEX idx_orders_customer ON orders(customer_email);
+```
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Welcher DB-Typ wofür?
+* **SQL / Relational** *(PostgreSQL)*: Für Bestellungen, Bestand und Geld – garantiert **ACID**-Transaktionen:
+  * **A**tomicity *(Alles-oder-Nichts)*
+  * **C**onsistency *(Regeln & Constraints bleiben gültig)*
+  * **I**solation *(parallele Zugriffe stören sich nicht)*
+  * **D**urability *(gespeichert bleibt gespeichert)*
+* **Key-Value** *(Redis)*: Später in Stufe 3 gezielt für einfache, extrem schnelle Leseabfragen per Schlüssel.
+
+*Merksatz: Jeden Index nur anlegen, wenn es eine konkrete häufige Abfrage dafür gibt – nicht blind auf jede Spalte.*
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Stufe 2: Datenbankentwurf – Typische Fehler (Negativbeispiele)
 
 <div class="two-cols">
 <div class="col">
 
 <div class="col-card">
 
-#### ❌ Negativbeispiele (Anti-Patterns)
-1. **Fehlender Index bei häufiger Suche:**  
-   `orders` ohne Index auf `customer_email` → jede Kundenabfrage löst einen *Full Table Scan* über alle Zeilen aus.
-2. **Preise als `FLOAT`, Bestand ohne Prüfung:**  
-   `price FLOAT` führt zu Rundungsfehlern (`29.990000000000002`); fehlendes `CHECK` erlaubt negativen Bestand (`-3`).
-3. **Listen als Text in eine Spalte quetschen:**  
-   `items TEXT` mit `"Monstera:2,Ficus:1"` – kaum filterbar, nicht indizierbar, fehleranfällig beim Parsen.
-4. **Falscher DB-Typ für Zahlungen:**  
-   Bestellungen nur in einem einfachen Key-Value-Store ohne ACID-Transaktionen → Teil-Abbuchung bei Absturz.
+#### ❌ 1. Fehlender Index auf Suchspalten
+```sql
+-- Kein Index auf customer_email!
+SELECT * FROM orders WHERE customer_email = 'ada@example.com';
+```
+* **Folge:** **Full Table Scan** – PostgreSQL muss bei 1 Mio. Bestellungen jede einzelne Zeile lesen.
+
+#### ❌ 2. `FLOAT` für Geld & fehlendes `CHECK`
+```sql
+price FLOAT,         -- 29.99 -> 29.990000000000002
+stock_qty INT        -- erlaubt Bestand = -3!
+```
+* **Folge:** Cent-Rundungsfehler in der Buchhaltung und Überverkauf im Lager.
 
 </div>
 
@@ -929,15 +1100,64 @@ CREATE INDEX idx_orders_customer ON orders(customer_email);
 
 <div class="col-card">
 
-#### ✅ Positivbeispiele (Gute Praxis)
-1. **Index gezielt aus Abfragen ableiten:**  
-   `CREATE INDEX idx_orders_customer ON orders(customer_email)` beschleunigt die häufige Kundenhistorie drastisch.
-2. **Exakte Typen & Datenbank-Invarianten:**  
-   `price_cents INT NOT NULL` und `CHECK (stock_qty >= 0)` sichern Geschäftsregeln direkt in der DB ab.
-3. **Strukturierte Verknüpfungstabelle:**  
-   Eigene Tabelle `order_items (order_id, plant_id, qty)` mit Fremdschlüsseln – direkt abfragbar und konsistent.
-4. **Passender DB-Typ pro Aufgabe:**  
-   Relationale SQL-DB *(PostgreSQL, ACID)* für Bestellungen & Geld; Key-Value *(Redis)* später gezielt als Katalog-Cache.
+#### ❌ 3. Listen als Text in eine Spalte quetschen
+```sql
+-- Verstoß gegen 1. Normalform:
+items TEXT   -- Wert: "Monstera:2,Ficus:1"
+```
+* **Folge:** Nicht indizierbar, kein `JOIN` auf `plants`, fehleranfälliges String-Parsing, keine Fremdschlüssel-Prüfung.
+
+#### ❌ 4. Falscher DB-Typ für Zahlungen
+* Bestellungen und Abbuchungen nur in einem einfachen Key-Value-Store **ohne ACID-Transaktionen**.
+* **Folge:** Stürzt der Server zwischen Bestandsabzug und Zahlung ab, bleibt das System inkonsistent.
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Stufe 2: Datenbankentwurf – Gute Praxis (Positivbeispiele)
+
+<div class="two-cols">
+<div class="col">
+
+<div class="col-card">
+
+#### ✅ 1. Gezielter Index aus realen Abfragen
+```sql
+CREATE INDEX idx_orders_customer ON orders(customer_email);
+```
+* **Wirkung:** B-Tree-Suche in wenigen Millisekunden statt Full Table Scan – Kundenhistorie bleibt auch bei 1 Mio. Bestellungen schnell.
+
+#### ✅ 2. Exakte Typen & DB-Invarianten
+```sql
+price_cents INT NOT NULL CHECK (price_cents > 0),
+stock_qty   INT NOT NULL CHECK (stock_qty >= 0)
+```
+* **Wirkung:** Cent-genaue Rechnung ohne Gleitkommafehler; die Datenbank selbst verhindert negativen Lagerbestand.
+
+</div>
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### ✅ 3. Normalisierte Verknüpfungstabelle
+```sql
+CREATE TABLE order_items (
+    order_id VARCHAR(32) REFERENCES orders(id),
+    plant_id VARCHAR(32) REFERENCES plants(id),
+    qty INT NOT NULL CHECK (qty > 0),
+    PRIMARY KEY (order_id, plant_id)
+);
+```
+* **Wirkung:** Sauber abfragbar (`JOIN`), indiziert und durch Fremdschlüssel jederzeit konsistent.
+
+#### ✅ 4. Passender DB-Typ pro Aufgabe
+* **PostgreSQL (ACID)** als *Single Source of Truth* für Bestellungen & Geld; **Redis** ab Stufe 3 als schneller Lese-Cache.
 
 </div>
 
@@ -1003,9 +1223,50 @@ flowchart TD
 <div class="col-card">
 
 #### 🐮 Cloud-Native: *Cattle (Nutztiere)*
-* Instanzen haben nur technische IDs (`i-0a8b9c1d`) und starten vollautomatisch aus einem **Server-Abbild** *(z. B. Amazon Machine Image / AMI)*.
+* Instanzen haben nur technische IDs (`node-0a8b9c`) und starten vollautomatisch aus einem **Server-Abbild (Image)**.
 * Reagiert ein Server nicht mehr: **Nicht reparieren, sondern ersetzen!**
 * Der Load Balancer nimmt ihn heraus, Auto-Scaling startet eine frische Instanz.
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Stufe 3: Container – Das Werkzeug für schnelles Scale-Out
+
+<div class="two-cols">
+<div class="col">
+
+**Wie starten wir hinter dem Load Balancer in Sekunden identische „Cattle“-Instanzen?**  
+Ohne Standard-Paketierung fehlen auf neuen Servern Pakete oder Python-Versionen weichen ab (*„Auf meinem Laptop läuft es!“*).
+
+#### Die Lösung: Container & Orchestrierung
+* **Container** *(z. B. Docker)*: Wie ein genormter Schiffscontainer – verpackt unseren Code gemeinsam mit der exakten Python-Version und allen Bibliotheken.
+* **Identisches Skalieren:** Der Load Balancer verteilt Anfragen auf beliebig viele identische API-Container.
+* **Orchestrierung** *(z. B. Kubernetes)*: Der „Hallenmeister“, der bei Last neue Container startet, Health-Checks prüft und defekte Instanzen automatisch ersetzt.
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Bauplan eines Containers (`Dockerfile`)
+
+```dockerfile
+# Basis: schlankes Linux mit Python 3.12
+FROM python:3.12-slim
+WORKDIR /app
+
+# Abhängigkeiten installieren
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Eigenen Code kopieren und API starten
+COPY . .
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
 
 </div>
 
@@ -1084,21 +1345,17 @@ sequenceDiagram
 ```python
 import json, redis
 
-# db: Repository für PostgreSQL (vereinfacht)
 r = redis.Redis(host="localhost", port=6379, db=0)
 
 def hole_pflanzen_details(pflanze_id: str) -> dict:
     key = f"plant:{pflanze_id}"
-    cached = r.get(key)
-    if cached:                             # 1. Cache Hit
+    if cached := r.get(key):                 # 1. Cache Hit
         return json.loads(cached)
 
-    daten = db.query_plant_by_id(pflanze_id)  # 2. Cache Miss
-    r.setex(key, 600, json.dumps(daten))   # 3. Mit Ablaufzeit (TTL) ablegen
+    daten = db.query_plant_by_id(pflanze_id) # 2. Cache Miss -> DB
+    r.setex(key, 600, json.dumps(daten))     # 3. Mit TTL (600 s) cachen
     return daten
 ```
-
-> 🔗 **Kennen Sie schon aus Modul 3 & 4:** Statt Redis direkt in die Fachlogik zu schreiben, legt man den Cache als **Decorator** oder Adapter um das Repository.
 
 </div>
 </div>
@@ -1148,38 +1405,46 @@ def aktualisiere_pflanzen_preis(
 
 ---
 
-### Stufe 4: Container
+### Stufe 3: Bestellung – Kommunikation & Kundensicht
 
-<div class="two-cols">
+*Use Case: Am Valentinstag rufen tausende Kundinnen den Blumenkatalog auf und geben anschließend eine Express-Bestellung auf.*
+
+<div class="two-cols-wide-left">
 <div class="col">
 
-**Problem bei Ada:** Mittlerweile arbeiten 3 Entwicklerteams am Shop. *„Auf meinem Laptop läuft es!“* – aber auf dem Server fehlen Pakete oder eine andere Python-Version ist installiert.
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant LB as Load Balancer
+    participant API as API-Instanz 1..N
+    participant Cache as Redis Cache
+    participant DB as PostgreSQL
+    participant K as Kurier-API
 
-#### Die Lösung: Container *(z. B. Docker)*
-* Wie ein genormter **Schiffscontainer**: Er verpackt unseren Code gemeinsam mit der exakten Python-Version und allen Bibliotheken.
-* Läuft auf Laptop, Testsystem und Cloud-Server identisch.
-* **Orchestrierung** *(z. B. Kubernetes, AWS ECS)*: Der „Hallenmeister“, der viele Container startet, überwacht und kaputte Instanzen neu startet.
+    Kundin ->> LB: GET /plants
+    LB ->> API: leitet an freie Instanz weiter
+    API ->> Cache: GET plant:101 (Hit: < 1 ms!)
+    Cache -->> API: Pflanzendaten
+    API -->> Kundin: 200 OK (blitzschnell)
+
+    Kundin ->> LB: POST /orders
+    LB ->> API: beliebige freie Instanz
+    API ->> DB: Bestellung speichern
+    API ->> K: Kurier buchen (blockiert noch!)
+    K -->> API: ok
+    API -->> Kundin: 201 Created
+```
 
 </div>
 <div class="col">
 
 <div class="col-card">
 
-#### Bauplan eines Containers (`Dockerfile`)
-
-```dockerfile
-# Basis: schlankes Linux mit Python 3.12
-FROM python:3.12-slim
-WORKDIR /app
-
-# Abhängigkeiten installieren
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-# Eigenen Code kopieren und API starten
-COPY . .
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
+#### Was hat sich geändert?
+* **Mehr Bausteine:** `Load Balancer`, mehrere zustandslose `API-Instanzen` und `Redis Cache` kommen hinzu.
+* **Was bedeutet das für die Kundin?**
+  * Der Katalog lädt am Valentinstag **blitzschnell** *(Cache Hit)* und der Shop bleibt erreichbar, selbst wenn ein Server ausfällt.
+  * **Verbleibendes Problem:** Beim Bezahlen wartet die Kundin noch synchron auf die langsame **Kurier-API** → **Stufe 4**.
 
 </div>
 
@@ -1220,10 +1485,52 @@ flowchart LR
 
 #### Die richtige Wahl treffen
 * **Fehlvorstellung:** Microservices sind nicht automatisch „besser“. Für kleine Teams sind sie oft zu komplex.
-
-> 🔗 **Kennen Sie schon aus Modul 2 & 3:** Gute Schnittlinien für Module und spätere Services sind die **Bounded Contexts** *(Katalog, Verkauf, Lager)*.
-
+* **Schnittlinien (Modul 2 & 3):** Gute Grenzen für Module und spätere Services sind die **Bounded Contexts** *(Katalog, Verkauf, Lager)*.
 * **Merksatz:** Starten Sie als **modularer Monolith**; spalten Sie Services erst ab, wenn Teamgröße oder Lastprofil es nötig machen.
+
+</div>
+
+</div>
+</div>
+
+---
+
+### Stufe 4: Aufspaltung in Microservices – Kommunikation & Trade-offs
+
+*Use Case: Eine Kundin gibt eine Bestellung auf – Katalog, Bestellung und Lager laufen jetzt als eigenständige Services mit jeweils eigener Datenbank.*
+
+<div class="two-cols-wide-left">
+<div class="col">
+
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant LB as Load Balancer
+    participant Order as Bestell-Service
+    participant Lager as Lager-Service
+    participant Pay as Zahlungsdienst
+    participant K as Kurier-API
+
+    Kundin ->> LB: POST /orders
+    LB ->> Order: Bestellung annehmen
+    Order ->> Lager: POST /stock/reserve (HTTP!)
+    Lager -->> Order: 200 OK (Bestand reserviert)
+    Order ->> Pay: Zahlung abbuchen
+    Pay -->> Order: 200 OK
+    Order ->> K: Kurier buchen (blockiert noch!)
+    K -->> Order: ok
+    Order -->> Kundin: 201 Created
+```
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Was ändert sich durch Microservices?
+* **Database per Service:** `Bestell-Service` darf **nicht** direkt in die Lager-Datenbank schreiben – Kommunikation läuft über definierte APIs.
+* **Lokaler Aufruf → Netzwerkaufruf:** Was im Monolithen eine Python-Funktion war, kostet jetzt Netzwerklatenz und kann fehlschlagen.
+* **Was bedeutet das für die Kundin?** Teams können Katalog, Lager und Checkout unabhängig verbessern und skalieren – **aber** synchrone Ketten über viele Dienste erhöhen das Ausfallrisiko *(→ Lösung: Message Queue)*.
 
 </div>
 
@@ -1248,33 +1555,36 @@ Bei 3 Diensten mit je 99 %:
 `0,99 × 0,99 × 0,99 = 0,9703` (**97,03 %** ≈ **260 h ≈ 10,8 Tage** Ausfall/Jahr)
 
 #### Lösung: Message Queue *(„Briefkasten“)*
-Der Shop speichert die Bestellung in der DB, legt einen Auftrag in die Queue und antwortet sofort. Ein Worker benachrichtigt den Kurier später.
+Der Shop speichert die Bestellung in der DB, legt einen Auftrag in die Queue und antwortet sofort. Ein **Worker** benachrichtigt den Kurier asynchron.
 
 Ohne Kurier in der synchronen Kette: `0,99 × 0,99 = 0,9801` (**98,01 %** ≈ **174 h ≈ 7,3 Tage**).
+
+> **Was bedeutet das für die Kundin?** Sofortige Bestellbestätigung – selbst wenn der Kurierdienst gerade ausfällt oder langsam ist, geht keine Bestellung verloren.
 
 </div>
 <div class="col">
 
+#### Bestellung in Stufe 4
+
+*Use Case: Eine Kundin bestellt einen Blumenstrauß mit Express-Lieferung – auch wenn der externe Kurierdienst gerade überlastet ist.*
+
 ```mermaid
 sequenceDiagram
-    participant C as Kunde
-    participant API as Storefront API
-    participant DB as Datenbank
+    actor Kundin
+    participant LB as Load Balancer
+    participant API as API-Container
+    participant DB as PostgreSQL
     participant Q as Message Queue
+    participant W as Worker
     participant K as Kurier-API
 
-    Note over C,K: Vorher: synchron in Serie (97,03 %)
-    C ->> API: Bestellung senden
-    API ->> DB: speichern
-    API ->> K: Kurier buchen (blockiert!)
-    K -->> API: ok
-    API -->> C: 201 Created
-
-    Note over C,K: Nachher: entkoppelt mit Queue (98,01 %)
-    C ->> API: Bestellung senden
-    API ->> DB: speichern
-    API -) Q: KurierAuftrag ablegen
-    API -->> C: 201 Created (sofort!)
+    Kundin ->> LB: POST /orders
+    LB ->> API: Container-Instanz
+    API ->> DB: Bestellung speichern
+    API -) Q: KurierAuftrag (asynchron!)
+    API -->> Kundin: 201 Created (sofort!)
+    Q -) W: Auftrag abholen
+    W ->> K: Kurier buchen (mit Retry)
 ```
 
 * **Merksatz:** Was nicht sofort passieren muss, wird **asynchron** erledigt.
@@ -1284,35 +1594,36 @@ sequenceDiagram
 
 ---
 
-### Stufe 5: Serverless & ereignisgesteuert
+### Stufe 5: Managed Cloud & Serverless – Übergang von Stufe 4
 
 <div class="two-cols">
 <div class="col">
 
-**Problem:** Nachts kommen kaum Anfragen, dennoch bezahlt Ada durchlaufende Server – und jemand muss laufend Betriebssysteme aktualisieren.
+**Problem:** In Stufe 2–4 betreiben wir Server, Datenbanken und Kubernetes selbst – nachts zahlen wir Leerlauf und müssen laufend Updates einspielen.
 
-#### Serverless *(Server betreibt der Cloud-Anbieter)*:
-* **Funktionen** *(z. B. AWS Lambda)*: Kurzer Code startet pro Ereignis und endet nach Sekunden/Minuten. **Pay-per-Use** *(keine Anfragen = keine Rechenkosten)*.
-* **Container ohne eigene Server** *(z. B. AWS Fargate)*: Unsere Docker-Container aus Stufe 4 laufen, ohne dass wir virtuelle Server verwalten.
-* **Grenzen:** Kaltstart-Verzögerung beim ersten Aufruf, maximale Laufzeit, stärkere Bindung an den Anbieter.
+#### Schrittweiser Übergang in die Managed Cloud:
+1. **Managed Basisdienste:** Datenbank *(AWS RDS)*, Speicher *(S3)* und Queue *(SQS)* werden vom Cloud-Anbieter betrieben *(inkl. Backups & Patches)*.
+2. **Übergang – Serverless Container** *(AWS Fargate)*: Unsere Docker-Container aus Stufe 3/4 laufen ohne eigene Server-/Kubernetes-Wartung *(geringer Umbau, Container laufen aber dauerhaft)*.
+3. **Volles Serverless – `API Gateway` + `AWS Lambda`:** Statt dauerhafter Container nimmt ein **API Gateway** HTTP-Aufrufe an und startet pro Anfrage/Ereignis kurzlebige **Lambda-Funktionen** *(echtes **Pay-per-Use** bis auf 0)*.
 
 </div>
 <div class="col">
 
 <div class="col-card">
 
-#### Ereignisgesteuert *(Event-Driven)*
-
-Ein Ereignis stößt automatisch die nächste Verarbeitung an:
+#### Evolutionspfad innerhalb von Stufe 5
 
 ```mermaid
-flowchart LR
-    U["Kundin lädt Foto hoch"] --> S3["Objektspeicher (S3)"]
-    S3 -->|"Ereignis: FotoAngelegt"| Fn["Serverless-Funktion\n(Vorschaubild erzeugen)"]
-    Fn --> S3_2["Vorschaubild in S3"]
+flowchart TD
+    K8s["Stufe 4: Container\n(Docker / Kubernetes, selbst betrieben)"]
+    FG["Übergang: Serverless Container\n(AWS Fargate – kein Server-Betrieb)"]
+    SL["Volles Serverless\n(API Gateway + AWS Lambda, Pay-per-Use)"]
+
+    K8s -->|"Betrieb abgeben"| FG
+    FG -->|"Funktionen statt Dauer-Container"| SL
 ```
 
-* Gut geeignet für unvorhersehbare Lastspitzen oder Aufgaben, die selten auftreten.
+* **Trade-offs bei Lambda:** Kaltstart-Verzögerung, maximale Laufzeit, stärkere Bindung an den Cloud-Anbieter *(Vendor Lock-in)*.
 
 </div>
 
@@ -1321,36 +1632,32 @@ flowchart LR
 
 ---
 
-### Fallstudie: Der Checkout bei Ada als Sequenzdiagramm
+### Stufe 5: Bestellung – Vollständig Serverless (`API Gateway` & `Lambda`)
+
+*Use Case: Eine Kundin bestellt einen Strauß und lädt ein Wunsch-Foto hoch; Bestellverarbeitung, Vorschaubild und Kurierbuchung laufen ereignisgesteuert ohne dauerhaft laufende Server.*
 
 <div class="two-cols-wide-left">
 <div class="col">
 
 ```mermaid
 sequenceDiagram
-    actor Kunde
-    participant Store as Storefront API
-    participant DB as PostgreSQL
-    participant Stripe as Zahlungsdienst
-    participant Queue as Message Queue
+    actor Kundin
+    participant GW as API Gateway
+    participant OrderFn as Lambda: Bestellen
+    participant DB as Managed DB (RDS)
+    participant S3 as Managed Storage (S3)
+    participant Q as Queue (SQS)
+    participant ThumbFn as Lambda: Vorschaubild
 
-    Kunde ->> Store: POST /api/v1/orders (Warenkorb)
-    Store ->> DB: Reserviere Bestand(Artikel, Menge)
-    DB -->> Store: Bestand reserviert
-
-    Store ->> Stripe: Buche Zahlung ab(Betrag)
-    alt Zahlung erfolgreich
-        Stripe -->> Store: 200 OK (bestätigt)
-        Store ->> DB: Setze Status = "Bezahlt"
-        DB -->> Store: ok
-        Store -) Queue: AuftragFuerKurier
-        Store -->> Kunde: 201 Created (Bestellung #102)
-    else Zahlung abgelehnt
-        Stripe -->> Store: 402 Payment Required
-        Store ->> DB: Gib Bestand wieder frei
-        DB -->> Store: ok
-        Store -->> Kunde: 402 Payment Required ("Karte abgelehnt")
-    end
+    Kundin ->> GW: POST /orders (+ Foto)
+    GW ->> OrderFn: Funktion auslösen
+    OrderFn ->> DB: Bestellung speichern
+    OrderFn ->> S3: Foto ablegen
+    OrderFn -) Q: KurierAuftrag
+    OrderFn -->> GW: 201 Created
+    GW -->> Kundin: 201 Created (sofort!)
+    S3 -) ThumbFn: Ereignis FotoAngelegt
+    ThumbFn ->> S3: Vorschaubild speichern
 ```
 
 </div>
@@ -1358,17 +1665,77 @@ sequenceDiagram
 
 <div class="col-card">
 
-#### Zusammenspiel der Bausteine:
-* **Reservierung vor Zahlung:** Schützt den letzten Artikel vor Doppelverkauf.
-* **Rollback im `alt`-Zweig:** Scheitert die Zahlung, gibt PostgreSQL den Bestand frei.
-* **Asynchrone Entkopplung (`-)`):** Der Kurierauftrag landet in der Queue – der Checkout hängt nicht an der Kurier-API.
-
-> 🔗 **Kennen Sie schon aus Modul 2:** Das ist der Use Case *Bestellung aufgeben*, jetzt als Interaktion zwischen Containern.
+#### Was hat sich geändert?
+* **Kein dauerhafter API-Server mehr:** `API Gateway` ruft `Lambda: Bestellen` nur bei Bedarf auf; das `S3`-Ereignis startet `Lambda: Vorschaubild` automatisch.
+* **Was bedeutet das für die Kundin?** Konstant schnelle Antworten selbst bei plötzlichen Lastspitzen *(z. B. Valentinstag-Morgen)* – und Ada zahlt nachts bei 0 Bestellungen keine Rechenzeit.
 
 </div>
 
 </div>
 </div>
+
+---
+
+### Rückblick: Bestellung in Stufe 1 vs. Stufe 5
+
+<div class="two-cols">
+<div class="col">
+
+<div class="col-card">
+
+#### Stufe 1: Ein einziger Server
+
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant S as 1 Server (App + SQLite)
+    participant K as Kurier-API
+
+    Kundin ->> S: POST /orders
+    S ->> S: lokal in SQLite speichern
+    S ->> K: Kurier buchen (blockiert!)
+    K -->> S: ok
+    S -->> Kundin: 201 Created
+```
+
+* **1 Prozess, 1 Maschine** (~5–10 €/Monat)
+* **Single Point of Failure** – synchron blockiert
+* Ideal für Prototypen & kleine Teams
+
+</div>
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Stufe 5: Vollständig Serverless
+
+```mermaid
+sequenceDiagram
+    actor Kundin
+    participant GW as API Gateway
+    participant Fn as Lambda: Bestellen
+    participant DB as RDS / S3
+    participant Q as SQS / Lambda
+
+    Kundin ->> GW: POST /orders (+ Foto)
+    GW ->> Fn: Funktion auslösen
+    Fn ->> DB: speichern (RDS & S3)
+    Fn -) Q: Kurier & Vorschaubild (asynchron)
+    Fn -->> Kundin: 201 Created (sofort!)
+```
+
+* **Kein SPOF, Pay-per-Use**, skaliert automatisch
+* **Entkoppelt** – sofortige Antwort trotz Lastspitzen
+* Deutlich höhere Architektur- & Debugging-Komplexität
+
+</div>
+
+</div>
+</div>
+
+> **Fazit:** Für die Kundin derselbe Use Case (*„Strauß bestellen“*) – aber ein gewaltiger Sprung in Verfügbarkeit, Skalierbarkeit und Systemkomplexität.
 
 ---
 
@@ -1378,140 +1745,9 @@ sequenceDiagram
 |:---|:---|:---|:---|:---|:---|
 | **1. Ein Server** | Sehr gering | ~5–10 €/Monat | Minimal (Scale Up) | Gering (SPOF) | MVP, Prototyp, Uni-Projekt |
 | **2. Daten auslagern** | Gering | ~30–50 €/Monat | Mittel | Mittel *(Daten sicher, Webserver noch SPOF)* | Erste echte Nutzer |
-| **3. Scale Out + Cache** | Mittel | ~100–300 €/Monat | Sehr hoch | Sehr hoch *(Multi-AZ)* | Wachsende Shops, Lastspitzen |
-| **4. Container & Entkopplung** | Hoch | ~300–1.000 €/Monat | Sehr hoch | Sehr hoch | Mehrere Teams, asynchrone Lasten |
+| **3. Scale Out, Container & Cache** | Mittel | ~100–300 €/Monat | Sehr hoch | Sehr hoch *(Multi-AZ)* | Wachsende Shops, Lastspitzen |
+| **4. Microservices & Queue** | Hoch | ~300–1.000 €/Monat | Sehr hoch | Sehr hoch | Mehrere Teams, asynchrone Lasten |
 | **5. Serverless** | Mittel–Hoch | Pay-per-Use *(variabel)* | Sehr hoch | Sehr hoch | Unvorhersehbare Last, Events |
-
----
-
-### API-Spezifikation: Das 6-Punkte-Schema
-
-<div class="two-cols">
-<div class="col">
-
-In dieser Vorlesung beschreiben wir jeden Endpunkt verbindlich mit **6 Punkten** *(in der Praxis hält man das maschinenlesbar im Standard **OpenAPI** fest, den FastAPI automatisch erzeugt)*:
-
-1. **Methode & Pfad** *(+ kurzer Bezug zum Use Case)*
-2. **Auth & Header** *(z. B. `Authorization`, `Idempotency-Key` → nächste Folie)*
-3. **Request-Body** *(Felder, Typen, Regeln)*
-4. **Erfolgsantwort** *(Statuscode + Body)*
-5. **Fehlerantworten** *(Code je Fehlersituation)*
-6. **Idempotenz-Verhalten** *(Verhalten bei Wiederholung)*
-
-</div>
-<div class="col">
-
-<div class="col-card">
-
-#### Beispiel: Bestellung aufgeben
-
-```http
-1. POST /api/v1/orders   (Use Case: Bestellung aufgeben)
-2. Authorization: Bearer <jwt_token>
-   Content-Type: application/json
-   Idempotency-Key: <UUIDv4>  (Pflicht)
-3. Body: {"plant_id": "PFL-101", "menge": 2, "total_cents": 5998}
-4. 201 Created: {"order_id": "ORD-102", "total_cents": 5998}
-   (200 OK bei Wiederholung mit gleichem Key)
-5. Fehler:
-   - 400 Bad Request (Idempotency-Key fehlt / kaputtes JSON)
-   - 401 Unauthorized (Token ungültig)
-   - 422 Unprocessable Content (Menge <= 0 / Key mit anderem Body)
-   - 409 Conflict (gleiche Anfrage läuft noch)
-6. Idempotenz: Key -> (Payload-Hash, Antwort) in Redis speichern
-```
-
-</div>
-
-</div>
-</div>
-
----
-
-### Doppelklick-Schutz: Der Idempotency-Key
-
-<div class="two-cols">
-<div class="col">
-
-**Problem:** `POST` ist **nicht idempotent**. Bei einem Funkloch legt der Server die Bestellung an, die Antwort geht verloren, die App sendet erneut → **zwei Bestellungen, zwei Abbuchungen!**
-
-#### Lösung mit `Idempotency-Key`:
-1. Die App erzeugt pro Bestellversuch eine eindeutige **UUID** *(zufällige ID)* und sendet sie im Header `Idempotency-Key`.
-2. Der Server speichert `Key → (Hash des Body, Antwort)` in Redis.
-3. Gleicher Key + gleicher Inhalt → **gespeicherte Antwort zurückgeben**, keine 2. Abbuchung.
-4. Gleicher Key + **anderer** Inhalt → `422 Unprocessable Content`.
-5. Gleicher Key, erste Anfrage **läuft noch** → `409 Conflict`.
-
-*(vgl. IETF-Entwurf „The Idempotency-Key HTTP Header Field“; Zahlungsdienste wie Stripe arbeiten so.)*
-
-</div>
-<div class="col">
-
-```mermaid
-sequenceDiagram
-    actor App
-    participant API as Storefront API
-    participant Store as Redis (Idempotency-Store)
-    participant Pay as Zahlungsdienst
-
-    App ->> API: POST /orders (Idempotency-Key: 7f3a)
-    API ->> Store: Key 7f3a bekannt?
-    Store -->> API: nein
-    API ->> Pay: Zahlung 5998 Cent
-    Pay -->> API: ok
-    API ->> Store: speichere 7f3a -> (Hash, 201 #102)
-    API --x App: 201 Created (geht im Funkloch verloren)
-
-    App ->> API: POST /orders (Idempotency-Key: 7f3a)
-    API ->> Store: Key 7f3a bekannt?
-    Store -->> API: ja, gleicher Hash -> 201 #102
-    API -->> App: 201 Created #102 (keine 2. Abbuchung)
-```
-
-</div>
-</div>
-
----
-
-### Schema-Validierung mit Pydantic
-
-<div class="two-cols">
-<div class="col">
-
-In FastAPI beschreiben wir Request- und Response-Formate als **Pydantic-Klassen** statt als Freitext:
-
-* **Typprüfung & Grenzen:** `gt=0`, `le=100`, Mindestlängen direkt deklariert.
-* **Automatische `422`-Fehler:** Ungültige Eingaben werden abgewiesen, bevor sie die Fachlogik erreichen.
-* **Automatische OpenAPI-Doku (Swagger UI):** Doku und Code bleiben automatisch synchron.
-
-</div>
-<div class="col">
-
-```python
-from pydantic import BaseModel, Field
-
-class BestellPosition(BaseModel):
-    plant_id: str = Field(min_length=3, max_length=32)
-    menge: int = Field(gt=0, le=100)
-
-class BestellRequest(BaseModel):
-    kunden_email: str
-    positionen: list[BestellPosition] = Field(min_length=1)
-
-class BestellResponse(BaseModel):
-    order_id: str
-    total_cents: int
-    status: str
-
-# app und bestell_service: vereinfacht, an anderer Stelle definiert
-@app.post("/api/v1/orders", status_code=201, response_model=BestellResponse)
-def bestellung_aufgeben(req: BestellRequest) -> BestellResponse:
-    # req ist hier bereits validiert und typisiert
-    return bestell_service.aufgeben(req)
-```
-
-</div>
-</div>
 
 ---
 
@@ -1575,6 +1811,8 @@ flowchart TD
 
 ### Der asynchrone Diagnose-Job im Detail
 
+*Use Case: Eine Kundin fotografiert ihre kranke Zimmerpflanze und lädt das Bild hoch, um eine automatische Krankheitsdiagnose samt konkreten **Pflegehinweisen** zu erhalten (Dauer der KI-Auswertung: 4–8 Sekunden).*
+
 <div class="two-cols-wide-left">
 <div class="col">
 
@@ -1593,11 +1831,11 @@ sequenceDiagram
     API -->> App: 202 Accepted, job_id, Location
     Q -) W: DiagnoseAuftrag(job_id)
     W ->> AI: Foto analysieren
-    AI -->> W: Diagnose "Wassermangel" (0.94)
-    W ->> DB: Ergebnis speichern (Status FERTIG)
+    AI -->> W: "Wassermangel" + Pflegehinweis (0.94)
+    W ->> DB: Diagnose & Pflegehinweis speichern (FERTIG)
     loop Polling alle 2s bis FERTIG
         App ->> API: GET /api/v1/diagnosen/{job_id}
-        API -->> App: Status + ggf. Ergebnis
+        API -->> App: Status + Pflegehinweis
     end
 ```
 
@@ -1709,6 +1947,8 @@ flowchart LR
 ---
 
 ### Ein Agent-Lauf im Sequenzdiagramm (Vertiefung)
+
+*Use Case: Jeden Morgen um 06:00 Uhr prüft ein automatischer Einkaufs-Agent die Pflanzenbestände im Lager und schlägt Nachbestellungen für knappe Sorten vor.*
 
 <div class="two-cols-wide-left">
 <div class="col">
@@ -1849,38 +2089,40 @@ Statt Server, Netze und Datenbanken im Browser zusammenzuklicken (**„ClickOps�
 
 ---
 
-### Infrastructure as Code: Adas Stack in AWS CDK
+### Infrastructure as Code: Adas Stack in AWS CDK (1/2 – Netz, Daten & Queue)
 
 <div class="two-cols-wide-left">
 <div class="col">
 
 ```python
-from aws_cdk import Stack, Duration, aws_ec2 as ec2, aws_rds as rds
-from aws_cdk import aws_sqs as sqs, aws_ecs as ecs, aws_ecs_patterns as ecs_patterns
+from aws_cdk import (
+    Stack, Duration, aws_ec2 as ec2, aws_rds as rds, aws_s3 as s3,
+    aws_sqs as sqs, aws_elasticache as ec, aws_secretsmanager as secrets,
+)
 from constructs import Construct
 
 class AdasShopStack(Stack):
-    def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
-        super().__init__(scope, construct_id, **kwargs)
+    def __init__(self, scope: Construct, cid: str, **kwargs) -> None:
+        super().__init__(scope, cid, **kwargs)
+        vpc = ec2.Vpc(self, "ShopVpc", max_azs=2)          # Netz (2 AZs)
+        priv = ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE_WITH_EGRESS)
 
-        vpc = ec2.Vpc(self, "ShopVpc", max_azs=2)          # eigenes Netz, 2 Rechenzentren
+        # 1. Datenbank: RDS PostgreSQL im privaten Subnetz
+        db = rds.DatabaseInstance(self, "ShopDb", vpc=vpc, vpc_subnets=priv,
+            engine=rds.DatabaseInstanceEngine.postgres(version=rds.PostgresEngineVersion.VER_16))
 
-        db = rds.DatabaseInstance(self, "ShopDb",
-            engine=rds.DatabaseInstanceEngine.postgres(
-                version=rds.PostgresEngineVersion.VER_16),
-            vpc=vpc,
-            vpc_subnets=ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE_WITH_EGRESS))
+        # 2. Cache: ElastiCache (Redis) im privaten Subnetz
+        redis_sg = ec2.SecurityGroup(self, "RedisSg", vpc=vpc)
+        redis_sub = ec.CfnSubnetGroup(self, "RedisSub", description="Redis",
+            subnet_ids=[s.subnet_id for s in vpc.private_subnets])
+        redis = ec.CfnCacheCluster(self, "ShopCache", engine="redis",
+            cache_node_type="cache.t4g.micro", num_cache_nodes=1,
+            cache_subnet_group_name=redis_sub.ref, vpc_security_group_ids=[redis_sg.security_group_id])
 
-        kurier_queue = sqs.Queue(self, "KurierQueue", visibility_timeout=Duration.seconds(60))
-
-        api = ecs_patterns.ApplicationLoadBalancedFargateService(self, "StorefrontApi",
-            vpc=vpc, desired_count=2,                         # 2 zustandslose Instanzen
-            task_image_options=ecs_patterns.ApplicationLoadBalancedTaskImageOptions(
-                image=ecs.ContainerImage.from_registry("adas/storefront:1.0"),
-                container_port=8000))
-
-        db.connections.allow_default_port_from(api.service)   # API darf auf DB zugreifen
-        kurier_queue.grant_send_messages(api.task_definition.task_role)
+        # 3. Objektspeicher (S3), Message Queue (SQS) & Geheimnisse
+        fotos = s3.Bucket(self, "PflanzenFotos", block_public_access=s3.BlockPublicAccess.BLOCK_ALL)
+        queue = sqs.Queue(self, "JobQueue", visibility_timeout=Duration.seconds(60))
+        vision_secret = secrets.Secret(self, "VisionApiKey")
 ```
 
 </div>
@@ -1888,13 +2130,69 @@ class AdasShopStack(Stack):
 
 <div class="col-card">
 
-#### Codezeilen erklärt:
-* **Construct:** Baustein der CDK-Bibliothek; **Patterns** bündeln mehrere Dienste.
-* **`ec2.Vpc`:** Eigenes isoliertes Cloud-Netzwerk *(Virtual Private Cloud)* über 2 Rechenzentren.
-* **`PRIVATE_WITH_EGRESS`:** Die Datenbank liegt im privaten Subnetz und ist aus dem Internet nicht direkt erreichbar.
-* **`ApplicationLoadBalancedFargateService`:** Erstellt Load Balancer + 2 Fargate-Container in einem Block.
+#### Daten- & Basis-Komponenten:
+* **`ec2.Vpc`:** Isoliertes Cloud-Netzwerk über 2 Rechenzentren *(Multi-AZ)*.
+* **`rds.DatabaseInstance`:** PostgreSQL im privaten Subnetz – nicht direkt aus dem Internet erreichbar.
+* **`elasticache.CfnCacheCluster`:** Redis-Cache im privaten Subnetz mit eigener Security Group.
+* **`s3.Bucket`:** Privater Objektspeicher für hochgeladene Pflanzenfotos.
+* **`sqs.Queue`:** Message Queue für Kurier, KI-Diagnose & Agent.
+* **`secretsmanager.Secret`:** Verwaltet den Vision-API-Key sicher.
 
-*Redis lassen wir hier aus Platzgründen weg.*
+</div>
+
+</div>
+</div>
+
+---
+
+### Infrastructure as Code: Adas Stack in AWS CDK (2/2 – Compute, DNS & Rechte)
+
+<div class="two-cols-wide-left">
+<div class="col">
+
+```python
+        # (Fortsetzung in AdasShopStack.__init__)
+        from aws_cdk import aws_ecs as ecs, aws_ecs_patterns as ecs_p, aws_route53 as r53
+        from aws_cdk import aws_route53_targets as targets
+
+        # 4. ALB + Storefront API (ECS Fargate, 2 zustandslose Instanzen)
+        api = ecs_p.ApplicationLoadBalancedFargateService(self, "StorefrontApi",
+            vpc=vpc, desired_count=2,
+            task_image_options=ecs_p.ApplicationLoadBalancedTaskImageOptions(
+                image=ecs.ContainerImage.from_registry("adas/storefront:1.0"),
+                container_port=8000))
+
+        # 5. Hintergrund-Worker (ECS Fargate liest aus SQS -> DB & Vision-API)
+        worker = ecs_p.QueueProcessingFargateService(self, "BgWorker",
+            vpc=vpc, queue=queue, min_scaling_capacity=1, max_scaling_capacity=5,
+            image=ecs.ContainerImage.from_registry("adas/worker:1.0"),
+            secrets={"VISION_API_KEY": ecs.Secret.from_secrets_manager(vision_secret)})
+
+        # 6. DNS: Route 53 zeigt auf den Application Load Balancer
+        zone = r53.HostedZone.from_lookup(self, "AdaZone", domain_name="adas-botanicals.de")
+        r53.ARecord(self, "ShopDns", zone=zone, record_name="shop",
+            target=r53.RecordTarget.from_alias(targets.LoadBalancerTarget(api.load_balancer)))
+
+        # 7. Netz- & Zugriffsrechte (Least Privilege)
+        db.connections.allow_default_port_from(api.service)
+        db.connections.allow_default_port_from(worker.service)
+        redis_sg.add_ingress_rule(api.service.connections.security_groups[0], ec2.Port.tcp(6379))
+        fotos.grant_read_write(api.task_definition.task_role)
+        queue.grant_send_messages(api.task_definition.task_role)
+```
+
+</div>
+<div class="col">
+
+<div class="col-card">
+
+#### Compute, DNS & Verdrahtung:
+* **`ApplicationLoadBalancedFargateService`:** Erstellt **ALB** + **Storefront API** *(2 Fargate-Container)*.
+* **`QueueProcessingFargateService`:** Erstellt den **Hintergrund-Worker** inkl. Auto-Scaling an der SQS-Queue.
+* **`route53.ARecord`:** Verbindet `shop.adas-botanicals.de` mit dem ALB.
+* **Explizite Rechte:** API darf auf DB, Redis, S3 & SQS; Worker darf auf DB, SQS & `VisionApiKey` *(Secrets Manager)*.
+
+*⇒ Alle 9 Bausteine aus dem AWS-Diagramm stehen nun vollständig als ausführbarer Python-Bauplan im Git-Repository!*
 
 </div>
 
@@ -1910,7 +2208,7 @@ class AdasShopStack(Stack):
 | Ein Server fällt aus oder ist überlastet | Zustandslose Server hinter einem **Load Balancer** *(Stufe 2–3)* |
 | Datenbank wird durch Lesezugriffe überlastet | **Cache-Aside** mit Redis + aktive Invalidierung *(Stufe 3)* |
 | Langsamer Fremddienst bremst den Checkout | Entkoppeln über **Message Queue** & Worker *(Stufe 4)* |
-| Unterschiedliche Laufzeitumgebungen | Verpacken als **Container** *(Stufe 4)* |
+| Unterschiedliche Laufzeitumgebungen | Verpacken als **Container** *(Stufe 3)* |
 | Doppelte Bestellungen bei Funkloch / Doppelklick | **`Idempotency-Key`** im `POST`-Header |
 | Ungültige Eingaben in Anfragen | **Pydantic-Schemas** & Statuscode `422` |
 | AI-Modell ist langsam, teuer und kann ausfallen | **Asynchroner Job** (`202`), Timeout, Retry, Fallback, Ergebnis-Cache |
@@ -2031,7 +2329,6 @@ flowchart TD
 
 </div>
 </div>
-
 </script>
             </section>
         </div>

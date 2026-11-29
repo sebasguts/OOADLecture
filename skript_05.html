@@ -326,7 +326,7 @@
                 </div>
                 <div class="header-title" style="margin-top: 12px;">
                     <h1>Modul 5: Systemdesign – Vom Laptop zur skalierbaren Plattform</h1>
-                    <p>Alle 48 Folien auf einer Seite – Zum Lesen, Lernen und als PDF drucken</p>
+                    <p>Alle 54 Folien auf einer Seite – Zum Lesen, Lernen und als PDF drucken</p>
                 </div>
             </div>
             <div>
@@ -336,14 +336,14 @@
 
         <main>
         <article class="slide-card" id="folie-1">
-            <div class="slide-badge">Folie 1 / 48</div>
+            <div class="slide-badge">Folie 1 / 54</div>
             <div class="slide-content">
 <h1>Objektorientierte Analyse &amp; Design</h1>
 <h2>Modul 5: Systemdesign – Vom Laptop zur skalierbaren Plattform</h2>
             </div>
         </article>
         <article class="slide-card" id="folie-2">
-            <div class="slide-badge">Folie 2 / 48</div>
+            <div class="slide-badge">Folie 2 / 54</div>
             <div class="slide-content">
 <h3>Lernziele</h3>
 <div class="two-cols">
@@ -360,7 +360,7 @@
 <div class="col">
 <div class="col-card">
 <h4>Schnittstellen, AI-Bausteine &amp; Infrastruktur</h4>
-<ol start="4">
+<ol>
 <li>Sie können eine <strong>REST-Schnittstelle spezifizieren</strong>, inklusive Statuscodes, Validierung und Idempotency-Key.</li>
 <li>Sie können <strong>entscheiden</strong>, wie ein <strong>AI-Inference-Endpunkt oder Agent-Service</strong> in ein System eingebunden wird (synchron, Streaming, asynchroner Job), und Ausfälle mit Timeout, Retry und Fallback abfangen.</li>
 </ol>
@@ -373,35 +373,33 @@
             </div>
         </article>
         <article class="slide-card" id="folie-3">
-            <div class="slide-badge">Folie 3 / 48</div>
+            <div class="slide-badge">Folie 3 / 54</div>
             <div class="slide-content">
 <h3>Agenda</h3>
 <div class="two-cols">
 <div class="col">
 <ul>
 <li><strong>Teil 0 – Einstieg:</strong> Valentinstag bei Ada, Qualitätsziele in Zahlen, Entwurfshierarchie</li>
-<li><strong>Teil 1 – Werkzeugkasten:</strong></li>
-<li>6-Schritte-Vorgehen, Bausteine &amp; Klick auf „Katalog“</li>
-<li>Sequenzdiagramme, C4-Modell &amp; API an der Außengrenze</li>
-<li><strong>Teil 2 – Adas Shop wächst:</strong></li>
+<li><strong>Teil 1 – Werkzeugkasten &amp; Außengrenze:</strong></li>
+<li>6-Schritte-Vorgehen, Bausteine &amp; Sequenzdiagramme</li>
+<li>C4 Ebene 1 &amp; <strong>REST-API</strong> <em>(6-Punkte-Schema, Idempotency-Key, Pydantic)</em></li>
+<li>C4 Ebene 2: Zielbild im Überblick</li>
+<li><strong>Teil 2 – Adas Shop wächst (inkl. Sequenzdiagramm &amp; Kundensicht je Stufe):</strong></li>
 <li><strong>Stufe 1:</strong> Ein Server <em>(SPOF &amp; Scale Up)</em></li>
 <li><strong>Stufe 2:</strong> Daten auslagern, Zustandslosigkeit &amp; DB-Entwurf</li>
-<li><strong>Stufe 3:</strong> Load Balancer, <em>Pets vs. Cattle</em> &amp; Redis-Cache</li>
-<li><strong>Stufe 4:</strong> Container, Monolith vs. Services &amp; Queue</li>
-<li><strong>Stufe 5:</strong> Serverless, Checkout-Fallstudie &amp; Trade-offs</li>
+<li><strong>Stufe 3:</strong> Load Balancer, <em>Pets vs. Cattle</em>, Container &amp; Redis-Cache</li>
+<li><strong>Stufe 4:</strong> Microservices &amp; Entkopplung mit Message Queue</li>
+<li><strong>Stufe 5:</strong> Managed Cloud, Serverless &amp; Vergleich Stufe 1 vs. 5</li>
 </ul>
 </div>
 <div class="col">
 <ul>
-<li><strong>Teil 3 – Schnittstellen festlegen:</strong></li>
-<li>API-Spezifikation im 6-Punkte-Schema</li>
-<li>Doppelklick-Schutz mit <code>Idempotency-Key</code> &amp; Pydantic</li>
-<li><strong>Teil 4 – AI als Systembaustein:</strong></li>
+<li><strong>Teil 3 – AI als Systembaustein:</strong></li>
 <li>Besonderheiten von AI-Inference &amp; drei Aufrufarten</li>
 <li>Asynchroner Diagnose-Job, Retry, Fallback &amp; Cache</li>
 <li>Agent-Service als Baustein &amp; Ablauf im Sequenzdiagramm</li>
-<li><strong>Teil 5 – Abschluss:</strong></li>
-<li>Gesamtbild auf AWS &amp; Infrastructure as Code (CDK)</li>
+<li><strong>Teil 4 – Cloud-Umsetzung &amp; Abschluss:</strong></li>
+<li>Gesamtbild auf AWS &amp; vollständiges Infrastructure as Code <em>(AWS CDK)</em></li>
 <li>Zusammenfassung, Transferfragen &amp; Ausblick Modul 6</li>
 </ul>
 </div>
@@ -409,7 +407,7 @@
             </div>
         </article>
         <article class="slide-card" id="folie-4">
-            <div class="slide-badge">Folie 4 / 48</div>
+            <div class="slide-badge">Folie 4 / 54</div>
             <div class="slide-content">
 <h3>Einordnung in die Vorlesung: Vom Code zum Gesamtsystem</h3>
 <div class="two-cols">
@@ -443,7 +441,7 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-5">
-            <div class="slide-badge">Folie 5 / 48</div>
+            <div class="slide-badge">Folie 5 / 54</div>
             <div class="slide-content">
 <h3>Valentinstag bei Ada: Was ist Systemdesign?</h3>
 <div class="two-cols">
@@ -473,7 +471,7 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-6">
-            <div class="slide-badge">Folie 6 / 48</div>
+            <div class="slide-badge">Folie 6 / 54</div>
             <div class="slide-content">
 <h3>Qualitätsziele in Zahlen: Verfügbarkeit, Latenz, Skalierbarkeit</h3>
 <div class="two-cols">
@@ -531,7 +529,7 @@ Erlaubte Ausfallzeit = 525.600 Min. × (1 − Verfügbarkeit)</p>
             </div>
         </article>
         <article class="slide-card" id="folie-7">
-            <div class="slide-badge">Folie 7 / 48</div>
+            <div class="slide-badge">Folie 7 / 54</div>
             <div class="slide-content">
 <h3>Von den Anforderungen bis zur Klasse: Die Entwurfshierarchie</h3>
 <div class="two-cols">
@@ -564,7 +562,7 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-8">
-            <div class="slide-badge">Folie 8 / 48</div>
+            <div class="slide-badge">Folie 8 / 54</div>
             <div class="slide-content">
 <h3>Systemdesign in 6 Schritten</h3>
 <div class="two-cols">
@@ -594,7 +592,7 @@ flowchart LR
             </div>
         </article>
         <article class="slide-card" id="folie-9">
-            <div class="slide-badge">Folie 9 / 48</div>
+            <div class="slide-badge">Folie 9 / 54</div>
             <div class="slide-content">
 <h3>Die Bausteine eines Web-Systems</h3>
 <table>
@@ -637,7 +635,7 @@ flowchart LR
 <td style="text-align: left;">Bestellzettel-Spieß in der Küche / Briefkasten</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Objektspeicher</strong> (z. B. AWS S3)</td>
+<td style="text-align: left;"><strong>Objektspeicher</strong> <em>(Object Storage)</em></td>
 <td style="text-align: left;">Speichert große Dateien wie Pflanzenfotos</td>
 <td style="text-align: left;">Lagerhalle für Pakete</td>
 </tr>
@@ -654,7 +652,7 @@ flowchart LR
             </div>
         </article>
         <article class="slide-card" id="folie-10">
-            <div class="slide-badge">Folie 10 / 48</div>
+            <div class="slide-badge">Folie 10 / 54</div>
             <div class="slide-content">
 <h3>Was passiert beim Klick auf „Katalog“?</h3>
 <p><strong>Warum jetzt Sequenzdiagramme?</strong> Die Bausteine auf der vorigen Folie zeigen nur die <em>Struktur</em> – im Systemdesign müssen wir aber nachvollziehen, <strong>wer in welcher zeitlichen Reihenfolge über das Netz mit wem spricht</strong> (und wo Latenzen oder Fehler entstehen). Dafür sind Sequenzdiagramme unser wichtigstes Ablauf-Werkzeug.</p>
@@ -694,7 +692,7 @@ sequenceDiagram
             </div>
         </article>
         <article class="slide-card" id="folie-11">
-            <div class="slide-badge">Folie 11 / 48</div>
+            <div class="slide-badge">Folie 11 / 54</div>
             <div class="slide-content">
 <h3>Sequenzdiagramme: Die Grundelemente</h3>
 <div class="two-cols">
@@ -729,7 +727,7 @@ sequenceDiagram
             </div>
         </article>
         <article class="slide-card" id="folie-12">
-            <div class="slide-badge">Folie 12 / 48</div>
+            <div class="slide-badge">Folie 12 / 54</div>
             <div class="slide-content">
 <h3>Sequenzdiagramme: Fragmente <code>alt</code>, <code>opt</code>, <code>loop</code>, <code>par</code></h3>
 <div class="two-cols">
@@ -765,7 +763,7 @@ sequenceDiagram
             </div>
         </article>
         <article class="slide-card" id="folie-13">
-            <div class="slide-badge">Folie 13 / 48</div>
+            <div class="slide-badge">Folie 13 / 54</div>
             <div class="slide-content">
 <h3>Das C4-Modell: Zoomstufen wie bei einer Landkarte</h3>
 <div class="two-cols">
@@ -806,7 +804,7 @@ Ebene 4: Code (Modul 1 &amp; 4)
             </div>
         </article>
         <article class="slide-card" id="folie-14">
-            <div class="slide-badge">Folie 14 / 48</div>
+            <div class="slide-badge">Folie 14 / 54</div>
             <div class="slide-content">
 <h3>C4 Ebene 1: System Context von Adas Plattform</h3>
 <div class="two-cols">
@@ -839,7 +837,7 @@ flowchart TD
             </div>
         </article>
         <article class="slide-card" id="folie-15">
-            <div class="slide-badge">Folie 15 / 48</div>
+            <div class="slide-badge">Folie 15 / 54</div>
             <div class="slide-content">
 <h3>Die Außengrenze als API: Vom Use Case zu REST</h3>
 <div class="two-cols">
@@ -869,7 +867,7 @@ flowchart LR
 <h4>Warum hier auf Ebene C1?</h4>
 <ul>
 <li>Von außen zählt nur der <strong>Vertrag</strong> <em>(Eingabe/Aufruf → Wirkung)</em>, noch <strong>nicht</strong>, welcher Container im Inneren antwortet.</li>
-<li><strong>Nächster Schritt (Ebene C2):</strong> Zoom ins Innere – welche Bausteine diese API umsetzen.</li>
+<li><strong>Nächster Schritt:</strong> Wir legen diesen API-Vertrag konkret fest <em>(6-Punkte-Schema, Doppelklick-Schutz, Validierung)</em> und zoomen danach auf <strong>Ebene C2</strong> ins Innere.</li>
 </ul>
 </div>
 </div>
@@ -877,7 +875,126 @@ flowchart LR
             </div>
         </article>
         <article class="slide-card" id="folie-16">
-            <div class="slide-badge">Folie 16 / 48</div>
+            <div class="slide-badge">Folie 16 / 54</div>
+            <div class="slide-content">
+<h3>API-Spezifikation: Das 6-Punkte-Schema</h3>
+<div class="two-cols">
+<div class="col">
+<p>In dieser Vorlesung beschreiben wir jeden Endpunkt verbindlich mit <strong>6 Punkten</strong> <em>(in der Praxis hält man das maschinenlesbar im Standard <strong>OpenAPI</strong> fest, den FastAPI automatisch erzeugt)</em>:</p>
+<ol>
+<li><strong>Methode &amp; Pfad</strong> <em>(+ kurzer Bezug zum Use Case)</em></li>
+<li><strong>Auth &amp; Header</strong> <em>(z. B. <code>Authorization</code>, <code>Idempotency-Key</code> → nächste Folie)</em></li>
+<li><strong>Request-Body</strong> <em>(Felder, Typen, Regeln)</em></li>
+<li><strong>Erfolgsantwort</strong> <em>(Statuscode + Body)</em></li>
+<li><strong>Fehlerantworten</strong> <em>(Code je Fehlersituation)</em></li>
+<li><strong>Idempotenz-Verhalten</strong> <em>(Verhalten bei Wiederholung)</em></li>
+</ol>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>Beispiel: Bestellung aufgeben</h4>
+<pre><code class="language-http">1. POST /api/v1/orders   (Use Case: Bestellung aufgeben)
+2. Authorization: Bearer &lt;jwt_token&gt;
+   Content-Type: application/json
+   Idempotency-Key: &lt;UUIDv4&gt;  (Pflicht)
+3. Body: {&quot;plant_id&quot;: &quot;PFL-101&quot;, &quot;menge&quot;: 2, &quot;total_cents&quot;: 5998}
+4. 201 Created: {&quot;order_id&quot;: &quot;ORD-102&quot;, &quot;total_cents&quot;: 5998}
+   (200 OK bei Wiederholung mit gleichem Key)
+5. Fehler:
+   - 400 Bad Request (Idempotency-Key fehlt / kaputtes JSON)
+   - 401 Unauthorized (Token ungültig)
+   - 422 Unprocessable Content (Menge &lt;= 0 / Key mit anderem Body)
+   - 409 Conflict (gleiche Anfrage läuft noch)
+6. Idempotenz: Key -&gt; (Payload-Hash, Antwort) zentral im Cache speichern
+</code></pre>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-17">
+            <div class="slide-badge">Folie 17 / 54</div>
+            <div class="slide-content">
+<h3>Doppelklick-Schutz: Der Idempotency-Key</h3>
+<div class="two-cols">
+<div class="col">
+<p><strong>Problem:</strong> <code>POST</code> ist <strong>nicht idempotent</strong>. Bei einem Funkloch legt der Server die Bestellung an, die Antwort geht verloren, die App sendet erneut → <strong>zwei Bestellungen, zwei Abbuchungen!</strong></p>
+<h4>Lösung mit <code>Idempotency-Key</code>:</h4>
+<ol>
+<li>Die App erzeugt pro Bestellversuch eine eindeutige <strong>UUID</strong> <em>(zufällige ID)</em> und sendet sie im Header <code>Idempotency-Key</code>.</li>
+<li>Der Server speichert <code>Key → (Hash des Body, Antwort)</code> zentral <em>(z. B. in Redis)</em>.</li>
+<li>Gleicher Key + gleicher Inhalt → <strong>gespeicherte Antwort zurückgeben</strong>, keine 2. Abbuchung.</li>
+<li>Gleicher Key + <strong>anderer</strong> Inhalt → <code>422 Unprocessable Content</code>.</li>
+<li>Gleicher Key, erste Anfrage <strong>läuft noch</strong> → <code>409 Conflict</code>.</li>
+</ol>
+<p><em>(vgl. IETF-Entwurf „The Idempotency-Key HTTP Header Field“; Zahlungsdienste wie Stripe arbeiten so.)</em></p>
+</div>
+<div class="col">
+<div class="mermaid">
+sequenceDiagram
+    actor App
+    participant API as Storefront API
+    participant Store as Idempotency-Store (Cache)
+    participant Pay as Zahlungsdienst
+
+    App -&gt;&gt; API: POST /orders (Idempotency-Key: 7f3a)
+    API -&gt;&gt; Store: Key 7f3a bekannt?
+    Store --&gt;&gt; API: nein
+    API -&gt;&gt; Pay: Zahlung 5998 Cent
+    Pay --&gt;&gt; API: ok
+    API -&gt;&gt; Store: speichere 7f3a -&gt; (Hash, 201 #102)
+    API --x App: 201 Created (geht im Funkloch verloren)
+
+    App -&gt;&gt; API: POST /orders (Idempotency-Key: 7f3a)
+    API -&gt;&gt; Store: Key 7f3a bekannt?
+    Store --&gt;&gt; API: ja, gleicher Hash -&gt; 201 #102
+    API --&gt;&gt; App: 201 Created #102 (keine 2. Abbuchung)
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-18">
+            <div class="slide-badge">Folie 18 / 54</div>
+            <div class="slide-content">
+<h3>Schema-Validierung mit Pydantic</h3>
+<div class="two-cols">
+<div class="col">
+<p>In FastAPI beschreiben wir Request- und Response-Formate als <strong>Pydantic-Klassen</strong> statt als Freitext:</p>
+<ul>
+<li><strong>Typprüfung &amp; Grenzen:</strong> <code>gt=0</code>, <code>le=100</code>, Mindestlängen direkt deklariert.</li>
+<li><strong>Automatische <code>422</code>-Fehler:</strong> Ungültige Eingaben werden abgewiesen, bevor sie die Fachlogik erreichen.</li>
+<li><strong>Automatische OpenAPI-Doku (Swagger UI):</strong> Doku und Code bleiben automatisch synchron.</li>
+</ul>
+</div>
+<div class="col">
+<pre><code class="language-python">from pydantic import BaseModel, Field
+
+class BestellPosition(BaseModel):
+    plant_id: str = Field(min_length=3, max_length=32)
+    menge: int = Field(gt=0, le=100)
+
+class BestellRequest(BaseModel):
+    kunden_email: str
+    positionen: list[BestellPosition] = Field(min_length=1)
+
+class BestellResponse(BaseModel):
+    order_id: str
+    total_cents: int
+    status: str
+
+# app und bestell_service: vereinfacht, an anderer Stelle definiert
+@app.post(&quot;/api/v1/orders&quot;, status_code=201, response_model=BestellResponse)
+def bestellung_aufgeben(req: BestellRequest) -&gt; BestellResponse:
+    # req ist hier bereits validiert und typisiert
+    return bestell_service.aufgeben(req)
+</code></pre>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-19">
+            <div class="slide-badge">Folie 19 / 54</div>
             <div class="slide-content">
 <h3>C4 Ebene 2: Container-Diagramm – das Zielbild</h3>
 <div class="two-cols-wide-left">
@@ -911,24 +1028,23 @@ flowchart TB
 </div>
 <div class="col">
 <div class="col-card">
-<h4>So lesen wir Ebene 2:</h4>
+<h4>Das Zielbild im groben Überblick:</h4>
 <ul>
-<li>In C4 stehen an jedem Kasten die <strong>Technologie</strong> und an jedem Pfeil das <strong>Protokoll</strong>.</li>
-<li>Die gestrichelte Box markiert die <strong>Systemgrenze</strong>.</li>
-<li><strong>Load Balancer:</strong> Verteilt Anfragen auf die Server.</li>
-<li><strong>Storefront API:</strong> Nimmt Shop-Anfragen an.</li>
-<li><strong>Redis:</strong> Schneller Speicher für Katalog und Keys.</li>
-<li><strong>PostgreSQL:</strong> Dauerhafte Hauptdatenbank.</li>
-<li><strong>Message Queue &amp; Worker:</strong> Entkoppeln langsame Aufgaben.</li>
+<li><strong>Lesehilfe:</strong> Kasten = Rolle &amp; Technologie, Pfeil = Protokoll, gestrichelt = Systemgrenze.</li>
+<li><strong>Eingang &amp; Web-Logik:</strong> <code>Load Balancer</code> verteilt Anfragen; <code>Storefront API</code> setzt die REST-Schnittstelle um.</li>
+<li><strong>Daten &amp; Tempo:</strong> <code>PostgreSQL</code> speichert dauerhaft; <code>Redis</code> hält häufig Gelesenes schnell bereit.</li>
+<li><strong>Hintergrund &amp; Außenwelt:</strong> <code>Message Queue</code> &amp; <code>Worker</code> übernehmen langsame Aufgaben <em>(Kurier, KI-Diagnose)</em>; Zahlungsdienst &amp; Vision-API liegen außerhalb.</li>
 </ul>
-<p><em>Dieses Zielbild bauen wir jetzt Schritt für Schritt auf.</em></p>
+<blockquote>
+<p><em>Dieses Zielbild bauen wir in <strong>Teil 2</strong> Schritt für Schritt von 1 Server an auf.</em></p>
+</blockquote>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-17">
-            <div class="slide-badge">Folie 17 / 48</div>
+        <article class="slide-card" id="folie-20">
+            <div class="slide-badge">Folie 20 / 54</div>
             <div class="slide-content">
 <h3>Landkarte: 5 Stufen, 5 Probleme</h3>
 <div class="two-cols-wide-left">
@@ -937,13 +1053,13 @@ flowchart TB
 flowchart TD
     S1[&quot;Stufe 1: Ein einziger Server\nStart: einfach &amp; günstig&quot;]
     S2[&quot;Stufe 2: Daten auslagern\nLöst: Datenverlust bei Server-Neustart&quot;]
-    S3[&quot;Stufe 3: Horizontal skalieren + Cache\nLöst: Ein Server reicht nicht / fällt aus&quot;]
-    S4[&quot;Stufe 4: Container &amp; Entkopplung\nLöst: Team-Wachstum &amp; langsame Fremddienste&quot;]
-    S5[&quot;Stufe 5: Serverless &amp; ereignisgesteuert\nLöst: Serververwaltung &amp; Leerlaufkosten&quot;]
+    S3[&quot;Stufe 3: Scale Out, Container &amp; Cache\nLöst: Ein Server reicht nicht / fällt aus&quot;]
+    S4[&quot;Stufe 4: Microservices &amp; Message Queue\nLöst: Team-Wachstum &amp; enge Kopplung&quot;]
+    S5[&quot;Stufe 5: Managed Cloud &amp; Serverless\nLöst: Serververwaltung &amp; Leerlaufkosten&quot;]
 
     S1 --&gt;|&quot;Daten trennen&quot;| S2
-    S2 --&gt;|&quot;mehrere Server + Cache&quot;| S3
-    S3 --&gt;|&quot;verpacken + Queue&quot;| S4
+    S2 --&gt;|&quot;LB + Container + Cache&quot;| S3
+    S3 --&gt;|&quot;Services + Queue&quot;| S4
     S4 --&gt;|&quot;Betrieb abgeben&quot;| S5
 
     style S1 fill:#ffebee,stroke:#c62828
@@ -966,161 +1082,256 @@ flowchart TD
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-18">
-            <div class="slide-badge">Folie 18 / 48</div>
+        <article class="slide-card" id="folie-21">
+            <div class="slide-badge">Folie 21 / 54</div>
             <div class="slide-content">
 <h3>Stufe 1: Ein einziger Server</h3>
 <div class="two-cols">
 <div class="col">
 <p><strong>Problem bei Ada:</strong> Der Shop startet als kleines Projekt. Code, Datenbank und Pflanzenfotos liegen auf <strong>einem</strong> gemieteten Server.</p>
-<div class="mermaid">
-flowchart LR
-    K[&quot;👤 Kunden&quot;] --&gt;|&quot;HTTPS&quot;| S[&quot;1 Server\n(Python-App + SQLite + Fotos)&quot;]
-</div>
 <ul>
-<li><strong>Single Point of Failure (SPOF):</strong> Ein Teil, dessen Ausfall das ganze System lahmlegt <em>(fällt die Platte aus, ist der Shop offline)</em>.</li>
-<li><strong>Erster Reflex – Vertikale Skalierung (Scale Up):</strong> Größeren Server mieten <em>(mehr CPU, RAM, SSD)</em>.</li>
-<li><strong>Vorteil:</strong> Keine Codeänderung nötig.</li>
-<li><strong>Grenzen:</strong> Hardware-Limit, hohe Kosten, bleibt ein SPOF.</li>
+<li><strong>Single Point of Failure (SPOF):</strong> Fällt der eine Server aus, ist der ganze Shop offline.</li>
+<li><strong>Vertikale Skalierung (Scale Up):</strong> Größeren Server mieten <em>(mehr CPU, RAM, SSD)</em> – keine Codeänderung nötig, aber Hardware-Limit und bleibt ein SPOF.</li>
+<li><strong>Wann reicht Stufe 1?</strong> Für Prototypen, interne Werkzeuge oder kleine Projekte.</li>
 </ul>
+<blockquote>
+<p><strong>Was bedeutet das für die Kundin?</strong> Solange wenig los ist, funktioniert der Shop einfach. Fällt der eine Server aus oder wartet er auf den Kurier, bricht die Bestellung ab – bei einem Festplattendefekt sind sogar Daten weg.</p>
+</blockquote>
 </div>
 <div class="col">
-<div class="col-card">
-<h4>Wann reicht Stufe 1?</h4>
-<ul>
-<li>
-<p>Für Prototypen, interne Werkzeuge oder kleine Uni-Projekte mit wenigen Nutzern.</p>
-</li>
-<li>
-<p><strong>Überleitung:</strong> Daten und Webserver hängen zu eng zusammen → <strong>Stufe 2: Daten auslagern</strong>.</p>
-</li>
-</ul>
+<h4>Bestellung in Stufe 1</h4>
+<p><em>Use Case: Eine Kundin sucht im Katalog einen Blumenstrauß aus, bestellt ihn online und lässt ihn per Express-Kurier liefern.</em></p>
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant S as 1 Server (App + SQLite)
+    participant K as Kurier-API
+
+    Kundin -&gt;&gt; S: GET /plants &amp; POST /orders
+    S -&gt;&gt; S: Katalog &amp; Bestellung in lokaler SQLite
+    S -&gt;&gt; K: Kurier buchen (blockiert!)
+    K --&gt;&gt; S: ok
+    S --&gt;&gt; Kundin: 201 Created
 </div>
+<ul>
+<li><strong>Kommunikation:</strong> Alles läuft in <strong>einem</strong> Prozess; nur der Kurier ist extern.</li>
+<li><strong>Überleitung:</strong> Daten und Webserver hängen zu eng zusammen → <strong>Stufe 2</strong>.</li>
+</ul>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-19">
-            <div class="slide-badge">Folie 19 / 48</div>
+        <article class="slide-card" id="folie-22">
+            <div class="slide-badge">Folie 22 / 54</div>
             <div class="slide-content">
 <h3>Stufe 2: Daten auslagern &amp; zustandslose Server</h3>
 <div class="two-cols">
 <div class="col">
-<p><strong>Lösung:</strong> Wir ziehen den Zustand aus dem Webserver heraus:
-* <strong>Managed Datenbank</strong> <em>(z. B. Amazon RDS)</em>: Der Cloud-Anbieter übernimmt Betrieb, Backups und Updates.
-* <strong>Objektspeicher</strong> <em>(z. B. AWS S3)</em> für hochgeladene Pflanzenfotos.
-* <strong>Zustandsloser (stateless) Webserver:</strong> Speichert selbst nichts dauerhaft.</p>
-<h4>❌ Was nicht in den Webserver gehört:</h4>
-<ul>
-<li><strong>Lokale Sessions im RAM:</strong> Landet der nächste Klick auf einem anderen Server, fliegt die Kundin raus.</li>
-<li><strong>Lokale Dateien (<code>/tmp</code>):</strong> Stirbt der Server, sind die Fotos weg.</li>
-<li><strong>Lange Hintergrund-Threads:</strong> Gehören in eigene Worker <em>(→ Stufe 4)</em>.</li>
-</ul>
+<p><strong>Lösung:</strong> Wir trennen die Komponenten und ziehen den Zustand aus dem Webserver auf eigene Server/Dienste heraus <em>(noch selbst betrieben, ohne Managed Cloud)</em>:
+* <strong>Eigener Datenbank-Server</strong> <em>(PostgreSQL)</em> für Bestellungen &amp; Katalog.
+* <strong>Eigener Datei-/Objektspeicher</strong> <em>(z. B. Storage-Server / MinIO)</em> für hochgeladene Pflanzenfotos.
+* <strong>Zustandsloser (stateless) Webserver:</strong> Speichert selbst keine Sessions im RAM und keine Dateien lokal (<code>/tmp</code>).</p>
+<blockquote>
+<p><strong>Was bedeutet das für die Kundin?</strong> Ein Neustart des Webservers löscht keine Bestellungen oder Fotos mehr. Bei Lastspitzen überlastet aber weiter der <strong>eine</strong> Webserver, und die Kundin wartet noch synchron auf den Kurier.</p>
+</blockquote>
 </div>
 <div class="col">
-<div class="col-card">
-<h4>Externe Zustandsspeicherung</h4>
-<pre><code>         [ Browser / Kundin ]
-                  │
-                  ▼
-     [ Webserver (zustandslos) ]
-                  │
-      ┌───────────┼───────────┐
-      ▼           ▼           ▼
-   [Redis]      [S3]     [PostgreSQL]
- (Sessions,    (Fotos)  (Bestellungen)
-  → Stufe 3)
-</code></pre>
-<blockquote>
-<p>🔗 <strong>Kennen Sie schon aus Modul 4:</strong> Reine Funktionen ohne Seiteneffekte sind zustandslos – genau deshalb lassen sie sich später parallel auf viele Server verteilen.</p>
-</blockquote>
-<p><em>(Diese Prinzipien beschreibt u. a. die Twelve-Factor App, 12factor.net.)</em></p>
+<h4>Bestellung in Stufe 2</h4>
+<p><em>Use Case: Dieselbe Strauß-Bestellung – zusätzlich lädt die Kundin ein Wunsch-Foto hoch; Daten und Fotos sollen Neustarts des Webservers überleben.</em></p>
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant API as 1 Webserver (stateless)
+    participant DB as DB-Server (PostgreSQL)
+    participant Storage as Dateispeicher (Storage)
+    participant K as Kurier-API
+
+    Kundin -&gt;&gt; API: POST /orders (+ Foto)
+    API -&gt;&gt; Storage: Foto speichern
+    API -&gt;&gt; DB: Bestellung speichern (SQL)
+    API -&gt;&gt; K: Kurier buchen (blockiert!)
+    K --&gt;&gt; API: ok
+    API --&gt;&gt; Kundin: 201 Created
 </div>
+<ul>
+<li><strong>Neu:</strong> Klare Trennung in Webserver, DB-Server &amp; Storage – der Webserver bleibt <strong>zustandslos</strong> <em>(vgl. reine Funktionen, Modul 4; Twelve-Factor App)</em>.</li>
+</ul>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-20">
-            <div class="slide-badge">Folie 20 / 48</div>
+        <article class="slide-card" id="folie-23">
+            <div class="slide-badge">Folie 23 / 54</div>
             <div class="slide-content">
-<h3>Stufe 2: Datenbankentwurf – erst die Fragen, dann die Tabellen</h3>
+<h3>Stufe 2: Datenbankentwurf – Schlüssel &amp; Indizes verstehen</h3>
 <div class="two-cols">
 <div class="col">
 <h4>Grundregel im Systemdesign:</h4>
 <blockquote>
 <p><em>„Überlege dir zuerst, welche Abfragen das System schnell beantworten muss, bevor du Tabellen anlegst.“</em></p>
 </blockquote>
-<h4>Schritt 1: Wichtige Abfragen bei Ada</h4>
-<ol>
-<li>Zeige Details einer Pflanze anhand ihrer ID (<code>PFL-101</code>).</li>
-<li>Zeige Status und Summe einer Bestellung (<code>#102</code>).</li>
-<li>Zeige alle Bestellungen von Kundin <code>ada@example.com</code>.</li>
-</ol>
-<h4>Schritt 2: Schlüssel &amp; Index ableiten</h4>
+<h4>Was sind Schlüssel und Indizes?</h4>
 <ul>
-<li><code>plants.id</code> und <code>orders.id</code> als <code>PRIMARY KEY</code> <em>(schneller Direktzugriff)</em>.</li>
-<li>Ein <strong>Index</strong> auf <code>orders.customer_email</code> beschleunigt Abfrage 3.</li>
-<li><strong>SQL (ACID)</strong> für Bestellungen/Geld (<em>Alles-oder-Nichts</em>); <strong>Key-Value</strong> <em>(Redis)</em> für einfache Schlüssel-Abfragen.</li>
+<li><strong>Primärschlüssel (<code>PRIMARY KEY</code>):</strong> Eindeutige Kennung jeder Zeile <em>(z. B. <code>PFL-101</code>)</em>. Die DB legt automatisch einen Suchbaum an → Direktzugriff statt Durchsuchen aller Zeilen.</li>
+<li><strong>Fremdschlüssel (<code>FOREIGN KEY</code>):</strong> Verweist auf den Primärschlüssel einer anderen Tabelle und verhindert verwaiste Daten <em>(keine Bestellposition ohne gültige Pflanze)</em>.</li>
+<li><strong>Index (<code>CREATE INDEX</code>):</strong> Wie das <strong>Stichwortverzeichnis hinten im Buch</strong> <em>(meist B-Tree)</em>: beschleunigt <code>WHERE</code>- und <code>JOIN</code>-Abfragen drastisch, kostet aber etwas Speicher und minimal Zeit beim Schreiben.</li>
 </ul>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>Abgeleitete Tabellen <em>(SQL nur zum Lesen)</em></h4>
+<h4>Schrittweise Ableitung aus den Abfragen</h4>
+<ol>
+<li><strong>Abfrage 1:</strong> <em>„Zeige Pflanze <code>PFL-101</code>“</em> (<code>WHERE id = ...</code>)<br />
+   → <code>plants.id</code> wird <strong><code>PRIMARY KEY</code></strong>.</li>
+<li><strong>Abfrage 2:</strong> <em>„Zeige Bestellung <code>#102</code>“</em> (<code>WHERE id = ...</code>)<br />
+   → <code>orders.id</code> wird <strong><code>PRIMARY KEY</code></strong>.</li>
+<li><strong>Abfrage 3:</strong> <em>„Alle Bestellungen von <code>ada@example.com</code>“</em><br />
+   → Nicht der Primärschlüssel, aber häufige <code>WHERE</code>-Spalte → <strong><code>CREATE INDEX</code></strong> auf <code>orders(customer_email)</code>.</li>
+<li><strong>Abfrage 4:</strong> <em>„Welche Pflanzen sind in <code>#102</code>?“</em><br />
+   → Eigene Tabelle <code>order_items</code> mit <strong><code>FOREIGN KEY</code></strong> auf <code>orders</code> &amp; <code>plants</code> + Index auf <code>order_id</code>.</li>
+</ol>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-24">
+            <div class="slide-badge">Folie 24 / 54</div>
+            <div class="slide-content">
+<h3>Stufe 2: Datenbankentwurf – Das abgeleitete Schema</h3>
+<div class="two-cols-wide-left">
+<div class="col">
 <pre><code class="language-sql">CREATE TABLE plants (
-    id VARCHAR(32) PRIMARY KEY,       -- Abfrage 1
+    id VARCHAR(32) PRIMARY KEY,               -- Abfrage 1 (automatischer Index)
     name VARCHAR(100) NOT NULL,
-    price_cents INT NOT NULL,
+    price_cents INT NOT NULL CHECK (price_cents &gt; 0),
     stock_qty INT NOT NULL CHECK (stock_qty &gt;= 0)
 );
 
 CREATE TABLE orders (
-    id VARCHAR(32) PRIMARY KEY,       -- Abfrage 2
+    id VARCHAR(32) PRIMARY KEY,               -- Abfrage 2 (automatischer Index)
     customer_email VARCHAR(120) NOT NULL,
     total_cents INT NOT NULL,
     status VARCHAR(20) DEFAULT 'PENDING',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Index für Abfrage 3:
+CREATE TABLE order_items (
+    order_id VARCHAR(32) REFERENCES orders(id),  -- Fremdschlüssel
+    plant_id VARCHAR(32) REFERENCES plants(id),  -- Fremdschlüssel
+    qty INT NOT NULL CHECK (qty &gt; 0),
+    PRIMARY KEY (order_id, plant_id)             -- zusammengesetzter PK
+);
+
+-- Zusätzlicher Index für Abfrage 3 (Kundenhistorie ohne Full Table Scan):
 CREATE INDEX idx_orders_customer ON orders(customer_email);
 </code></pre>
 </div>
+<div class="col">
+<div class="col-card">
+<h4>Welcher DB-Typ wofür?</h4>
+<ul>
+<li><strong>SQL / Relational</strong> <em>(PostgreSQL)</em>: Für Bestellungen, Bestand und Geld – garantiert <strong>ACID</strong>-Transaktionen:</li>
+<li><strong>A</strong>tomicity <em>(Alles-oder-Nichts)</em></li>
+<li><strong>C</strong>onsistency <em>(Regeln &amp; Constraints bleiben gültig)</em></li>
+<li><strong>I</strong>solation <em>(parallele Zugriffe stören sich nicht)</em></li>
+<li><strong>D</strong>urability <em>(gespeichert bleibt gespeichert)</em></li>
+<li><strong>Key-Value</strong> <em>(Redis)</em>: Später in Stufe 3 gezielt für einfache, extrem schnelle Leseabfragen per Schlüssel.</li>
+</ul>
+<p><em>Merksatz: Jeden Index nur anlegen, wenn es eine konkrete häufige Abfrage dafür gibt – nicht blind auf jede Spalte.</em></p>
+</div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-21">
-            <div class="slide-badge">Folie 21 / 48</div>
+        <article class="slide-card" id="folie-25">
+            <div class="slide-badge">Folie 25 / 54</div>
             <div class="slide-content">
-<h3>Stufe 2: Datenbankentwurf – Positiv- &amp; Negativbeispiele</h3>
+<h3>Stufe 2: Datenbankentwurf – Typische Fehler (Negativbeispiele)</h3>
 <div class="two-cols">
 <div class="col">
 <div class="col-card">
-<h4>❌ Negativbeispiele (Anti-Patterns)</h4>
-<ol>
-<li><strong>Fehlender Index bei häufiger Suche:</strong> <code>orders</code> ohne Index auf <code>customer_email</code> → jede Kundenabfrage löst einen <em>Full Table Scan</em> über alle Zeilen aus.</li>
-<li><strong>Preise als <code>FLOAT</code>, Bestand ohne Prüfung:</strong> <code>price FLOAT</code> führt zu Rundungsfehlern (<code>29.990000000000002</code>); fehlendes <code>CHECK</code> erlaubt negativen Bestand (<code>-3</code>).</li>
-<li><strong>Listen als Text in eine Spalte quetschen:</strong> <code>items TEXT</code> mit <code>"Monstera:2,Ficus:1"</code> – kaum filterbar, nicht indizierbar, fehleranfällig beim Parsen.</li>
-<li><strong>Falscher DB-Typ für Zahlungen:</strong> Bestellungen nur in einem einfachen Key-Value-Store ohne ACID-Transaktionen → Teil-Abbuchung bei Absturz.</li>
-</ol>
+<h4>❌ 1. Fehlender Index auf Suchspalten</h4>
+<pre><code class="language-sql">-- Kein Index auf customer_email!
+SELECT * FROM orders WHERE customer_email = 'ada@example.com';
+</code></pre>
+<ul>
+<li><strong>Folge:</strong> <strong>Full Table Scan</strong> – PostgreSQL muss bei 1 Mio. Bestellungen jede einzelne Zeile lesen.</li>
+</ul>
+<h4>❌ 2. <code>FLOAT</code> für Geld &amp; fehlendes <code>CHECK</code></h4>
+<pre><code class="language-sql">price FLOAT,         -- 29.99 -&gt; 29.990000000000002
+stock_qty INT        -- erlaubt Bestand = -3!
+</code></pre>
+<ul>
+<li><strong>Folge:</strong> Cent-Rundungsfehler in der Buchhaltung und Überverkauf im Lager.</li>
+</ul>
 </div>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>✅ Positivbeispiele (Gute Praxis)</h4>
-<ol>
-<li><strong>Index gezielt aus Abfragen ableiten:</strong> <code>CREATE INDEX idx_orders_customer ON orders(customer_email)</code> beschleunigt die häufige Kundenhistorie drastisch.</li>
-<li><strong>Exakte Typen &amp; Datenbank-Invarianten:</strong> <code>price_cents INT NOT NULL</code> und <code>CHECK (stock_qty &gt;= 0)</code> sichern Geschäftsregeln direkt in der DB ab.</li>
-<li><strong>Strukturierte Verknüpfungstabelle:</strong> Eigene Tabelle <code>order_items (order_id, plant_id, qty)</code> mit Fremdschlüsseln – direkt abfragbar und konsistent.</li>
-<li><strong>Passender DB-Typ pro Aufgabe:</strong> Relationale SQL-DB <em>(PostgreSQL, ACID)</em> für Bestellungen &amp; Geld; Key-Value <em>(Redis)</em> später gezielt als Katalog-Cache.</li>
-</ol>
+<h4>❌ 3. Listen als Text in eine Spalte quetschen</h4>
+<pre><code class="language-sql">-- Verstoß gegen 1. Normalform:
+items TEXT   -- Wert: &quot;Monstera:2,Ficus:1&quot;
+</code></pre>
+<ul>
+<li><strong>Folge:</strong> Nicht indizierbar, kein <code>JOIN</code> auf <code>plants</code>, fehleranfälliges String-Parsing, keine Fremdschlüssel-Prüfung.</li>
+</ul>
+<h4>❌ 4. Falscher DB-Typ für Zahlungen</h4>
+<ul>
+<li>Bestellungen und Abbuchungen nur in einem einfachen Key-Value-Store <strong>ohne ACID-Transaktionen</strong>.</li>
+<li><strong>Folge:</strong> Stürzt der Server zwischen Bestandsabzug und Zahlung ab, bleibt das System inkonsistent.</li>
+</ul>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-22">
-            <div class="slide-badge">Folie 22 / 48</div>
+        <article class="slide-card" id="folie-26">
+            <div class="slide-badge">Folie 26 / 54</div>
+            <div class="slide-content">
+<h3>Stufe 2: Datenbankentwurf – Gute Praxis (Positivbeispiele)</h3>
+<div class="two-cols">
+<div class="col">
+<div class="col-card">
+<h4>✅ 1. Gezielter Index aus realen Abfragen</h4>
+<pre><code class="language-sql">CREATE INDEX idx_orders_customer ON orders(customer_email);
+</code></pre>
+<ul>
+<li><strong>Wirkung:</strong> B-Tree-Suche in wenigen Millisekunden statt Full Table Scan – Kundenhistorie bleibt auch bei 1 Mio. Bestellungen schnell.</li>
+</ul>
+<h4>✅ 2. Exakte Typen &amp; DB-Invarianten</h4>
+<pre><code class="language-sql">price_cents INT NOT NULL CHECK (price_cents &gt; 0),
+stock_qty   INT NOT NULL CHECK (stock_qty &gt;= 0)
+</code></pre>
+<ul>
+<li><strong>Wirkung:</strong> Cent-genaue Rechnung ohne Gleitkommafehler; die Datenbank selbst verhindert negativen Lagerbestand.</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>✅ 3. Normalisierte Verknüpfungstabelle</h4>
+<pre><code class="language-sql">CREATE TABLE order_items (
+    order_id VARCHAR(32) REFERENCES orders(id),
+    plant_id VARCHAR(32) REFERENCES plants(id),
+    qty INT NOT NULL CHECK (qty &gt; 0),
+    PRIMARY KEY (order_id, plant_id)
+);
+</code></pre>
+<ul>
+<li><strong>Wirkung:</strong> Sauber abfragbar (<code>JOIN</code>), indiziert und durch Fremdschlüssel jederzeit konsistent.</li>
+</ul>
+<h4>✅ 4. Passender DB-Typ pro Aufgabe</h4>
+<ul>
+<li><strong>PostgreSQL (ACID)</strong> als <em>Single Source of Truth</em> für Bestellungen &amp; Geld; <strong>Redis</strong> ab Stufe 3 als schneller Lese-Cache.</li>
+</ul>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-27">
+            <div class="slide-badge">Folie 27 / 54</div>
             <div class="slide-content">
 <h3>Stufe 3: Horizontal skalieren mit Load Balancer</h3>
 <div class="two-cols">
@@ -1153,8 +1364,8 @@ flowchart TD
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-23">
-            <div class="slide-badge">Folie 23 / 48</div>
+        <article class="slide-card" id="folie-28">
+            <div class="slide-badge">Folie 28 / 54</div>
             <div class="slide-content">
 <h3>Stufe 3: Pets vs. Cattle</h3>
 <p><strong>Warum diese Denkweise jetzt wichtig wird:</strong> Sobald hinter dem Load Balancer nicht mehr ein einzelner Server steht, sondern <strong>Auto-Scaling</strong> bei Lastspitzen automatisch Server startet und stoppt, lassen sich Maschinen nicht mehr einzeln von Hand pflegen. Im Cloud-Betrieb unterscheidet man daher zwei Betriebsmodelle:</p>
@@ -1173,7 +1384,7 @@ flowchart TD
 <div class="col-card">
 <h4>🐮 Cloud-Native: <em>Cattle (Nutztiere)</em></h4>
 <ul>
-<li>Instanzen haben nur technische IDs (<code>i-0a8b9c1d</code>) und starten vollautomatisch aus einem <strong>Server-Abbild</strong> <em>(z. B. Amazon Machine Image / AMI)</em>.</li>
+<li>Instanzen haben nur technische IDs (<code>node-0a8b9c</code>) und starten vollautomatisch aus einem <strong>Server-Abbild (Image)</strong>.</li>
 <li>Reagiert ein Server nicht mehr: <strong>Nicht reparieren, sondern ersetzen!</strong></li>
 <li>Der Load Balancer nimmt ihn heraus, Auto-Scaling startet eine frische Instanz.</li>
 </ul>
@@ -1182,8 +1393,43 @@ flowchart TD
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-24">
-            <div class="slide-badge">Folie 24 / 48</div>
+        <article class="slide-card" id="folie-29">
+            <div class="slide-badge">Folie 29 / 54</div>
+            <div class="slide-content">
+<h3>Stufe 3: Container – Das Werkzeug für schnelles Scale-Out</h3>
+<div class="two-cols">
+<div class="col">
+<p><strong>Wie starten wir hinter dem Load Balancer in Sekunden identische „Cattle“-Instanzen?</strong><br />
+Ohne Standard-Paketierung fehlen auf neuen Servern Pakete oder Python-Versionen weichen ab (<em>„Auf meinem Laptop läuft es!“</em>).</p>
+<h4>Die Lösung: Container &amp; Orchestrierung</h4>
+<ul>
+<li><strong>Container</strong> <em>(z. B. Docker)</em>: Wie ein genormter Schiffscontainer – verpackt unseren Code gemeinsam mit der exakten Python-Version und allen Bibliotheken.</li>
+<li><strong>Identisches Skalieren:</strong> Der Load Balancer verteilt Anfragen auf beliebig viele identische API-Container.</li>
+<li><strong>Orchestrierung</strong> <em>(z. B. Kubernetes)</em>: Der „Hallenmeister“, der bei Last neue Container startet, Health-Checks prüft und defekte Instanzen automatisch ersetzt.</li>
+</ul>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>Bauplan eines Containers (<code>Dockerfile</code>)</h4>
+<pre><code class="language-dockerfile"># Basis: schlankes Linux mit Python 3.12
+FROM python:3.12-slim
+WORKDIR /app
+
+# Abhängigkeiten installieren
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Eigenen Code kopieren und API starten
+COPY . .
+CMD [&quot;uvicorn&quot;, &quot;main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-30">
+            <div class="slide-badge">Folie 30 / 54</div>
             <div class="slide-content">
 <h3>Stufe 3: Warum ein Cache?</h3>
 <div class="two-cols">
@@ -1215,8 +1461,8 @@ z. B. 95 % Read-Hit    z. B. 5 % Miss / Write
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-25">
-            <div class="slide-badge">Folie 25 / 48</div>
+        <article class="slide-card" id="folie-31">
+            <div class="slide-badge">Folie 31 / 54</div>
             <div class="slide-content">
 <h3>Stufe 3: Das Cache-Aside-Muster</h3>
 <div class="two-cols">
@@ -1233,7 +1479,7 @@ sequenceDiagram
         Cache --&gt;&gt; API: Pflanzendaten (JSON)
     else Cache Miss (fehlt / abgelaufen)
         Cache --&gt;&gt; API: None
-        API -&gt;&gt; DB: SELECT * FROM plants WHERE id='101'
+        API -&gt;&gt; DB: SELECT * FROM plants WHERE id=&#x27;101&#x27;
         DB --&gt;&gt; API: Datensatz
         API -&gt;&gt; Cache: SETEX plant:101 (TTL 600s)
     end
@@ -1242,28 +1488,23 @@ sequenceDiagram
 <div class="col">
 <pre><code class="language-python">import json, redis
 
-# db: Repository für PostgreSQL (vereinfacht)
 r = redis.Redis(host=&quot;localhost&quot;, port=6379, db=0)
 
 def hole_pflanzen_details(pflanze_id: str) -&gt; dict:
     key = f&quot;plant:{pflanze_id}&quot;
-    cached = r.get(key)
-    if cached:                             # 1. Cache Hit
+    if cached := r.get(key):                 # 1. Cache Hit
         return json.loads(cached)
 
-    daten = db.query_plant_by_id(pflanze_id)  # 2. Cache Miss
-    r.setex(key, 600, json.dumps(daten))   # 3. Mit Ablaufzeit (TTL) ablegen
+    daten = db.query_plant_by_id(pflanze_id) # 2. Cache Miss -&gt; DB
+    r.setex(key, 600, json.dumps(daten))     # 3. Mit TTL (600 s) cachen
     return daten
 </code></pre>
-<blockquote>
-<p>🔗 <strong>Kennen Sie schon aus Modul 3 &amp; 4:</strong> Statt Redis direkt in die Fachlogik zu schreiben, legt man den Cache als <strong>Decorator</strong> oder Adapter um das Repository.</p>
-</blockquote>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-26">
-            <div class="slide-badge">Folie 26 / 48</div>
+        <article class="slide-card" id="folie-32">
+            <div class="slide-badge">Folie 32 / 54</div>
             <div class="slide-content">
 <h3>Stufe 3: Cache-Invalidierung</h3>
 <div class="two-cols">
@@ -1300,42 +1541,52 @@ def hole_pflanzen_details(pflanze_id: str) -&gt; dict:
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-27">
-            <div class="slide-badge">Folie 27 / 48</div>
+        <article class="slide-card" id="folie-33">
+            <div class="slide-badge">Folie 33 / 54</div>
             <div class="slide-content">
-<h3>Stufe 4: Container</h3>
-<div class="two-cols">
+<h3>Stufe 3: Bestellung – Kommunikation &amp; Kundensicht</h3>
+<p><em>Use Case: Am Valentinstag rufen tausende Kundinnen den Blumenkatalog auf und geben anschließend eine Express-Bestellung auf.</em></p>
+<div class="two-cols-wide-left">
 <div class="col">
-<p><strong>Problem bei Ada:</strong> Mittlerweile arbeiten 3 Entwicklerteams am Shop. <em>„Auf meinem Laptop läuft es!“</em> – aber auf dem Server fehlen Pakete oder eine andere Python-Version ist installiert.</p>
-<h4>Die Lösung: Container <em>(z. B. Docker)</em></h4>
-<ul>
-<li>Wie ein genormter <strong>Schiffscontainer</strong>: Er verpackt unseren Code gemeinsam mit der exakten Python-Version und allen Bibliotheken.</li>
-<li>Läuft auf Laptop, Testsystem und Cloud-Server identisch.</li>
-<li><strong>Orchestrierung</strong> <em>(z. B. Kubernetes, AWS ECS)</em>: Der „Hallenmeister“, der viele Container startet, überwacht und kaputte Instanzen neu startet.</li>
-</ul>
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant LB as Load Balancer
+    participant API as API-Instanz 1..N
+    participant Cache as Redis Cache
+    participant DB as PostgreSQL
+    participant K as Kurier-API
+
+    Kundin -&gt;&gt; LB: GET /plants
+    LB -&gt;&gt; API: leitet an freie Instanz weiter
+    API -&gt;&gt; Cache: GET plant:101 (Hit: &lt; 1 ms!)
+    Cache --&gt;&gt; API: Pflanzendaten
+    API --&gt;&gt; Kundin: 200 OK (blitzschnell)
+
+    Kundin -&gt;&gt; LB: POST /orders
+    LB -&gt;&gt; API: beliebige freie Instanz
+    API -&gt;&gt; DB: Bestellung speichern
+    API -&gt;&gt; K: Kurier buchen (blockiert noch!)
+    K --&gt;&gt; API: ok
+    API --&gt;&gt; Kundin: 201 Created
+</div>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>Bauplan eines Containers (<code>Dockerfile</code>)</h4>
-<pre><code class="language-dockerfile"># Basis: schlankes Linux mit Python 3.12
-FROM python:3.12-slim
-WORKDIR /app
-
-# Abhängigkeiten installieren
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-# Eigenen Code kopieren und API starten
-COPY . .
-CMD [&quot;uvicorn&quot;, &quot;main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
-</code></pre>
+<h4>Was hat sich geändert?</h4>
+<ul>
+<li><strong>Mehr Bausteine:</strong> <code>Load Balancer</code>, mehrere zustandslose <code>API-Instanzen</code> und <code>Redis Cache</code> kommen hinzu.</li>
+<li><strong>Was bedeutet das für die Kundin?</strong></li>
+<li>Der Katalog lädt am Valentinstag <strong>blitzschnell</strong> <em>(Cache Hit)</em> und der Shop bleibt erreichbar, selbst wenn ein Server ausfällt.</li>
+<li><strong>Verbleibendes Problem:</strong> Beim Bezahlen wartet die Kundin noch synchron auf die langsame <strong>Kurier-API</strong> → <strong>Stufe 4</strong>.</li>
+</ul>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-28">
-            <div class="slide-badge">Folie 28 / 48</div>
+        <article class="slide-card" id="folie-34">
+            <div class="slide-badge">Folie 34 / 54</div>
             <div class="slide-content">
 <h3>Stufe 4: Monolith, modularer Monolith oder Microservices?</h3>
 <div class="two-cols-wide-left">
@@ -1385,11 +1636,7 @@ flowchart LR
 <h4>Die richtige Wahl treffen</h4>
 <ul>
 <li><strong>Fehlvorstellung:</strong> Microservices sind nicht automatisch „besser“. Für kleine Teams sind sie oft zu komplex.</li>
-</ul>
-<blockquote>
-<p>🔗 <strong>Kennen Sie schon aus Modul 2 &amp; 3:</strong> Gute Schnittlinien für Module und spätere Services sind die <strong>Bounded Contexts</strong> <em>(Katalog, Verkauf, Lager)</em>.</p>
-</blockquote>
-<ul>
+<li><strong>Schnittlinien (Modul 2 &amp; 3):</strong> Gute Grenzen für Module und spätere Services sind die <strong>Bounded Contexts</strong> <em>(Katalog, Verkauf, Lager)</em>.</li>
 <li><strong>Merksatz:</strong> Starten Sie als <strong>modularer Monolith</strong>; spalten Sie Services erst ab, wenn Teamgröße oder Lastprofil es nötig machen.</li>
 </ul>
 </div>
@@ -1397,8 +1644,48 @@ flowchart LR
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-29">
-            <div class="slide-badge">Folie 29 / 48</div>
+        <article class="slide-card" id="folie-35">
+            <div class="slide-badge">Folie 35 / 54</div>
+            <div class="slide-content">
+<h3>Stufe 4: Aufspaltung in Microservices – Kommunikation &amp; Trade-offs</h3>
+<p><em>Use Case: Eine Kundin gibt eine Bestellung auf – Katalog, Bestellung und Lager laufen jetzt als eigenständige Services mit jeweils eigener Datenbank.</em></p>
+<div class="two-cols-wide-left">
+<div class="col">
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant LB as Load Balancer
+    participant Order as Bestell-Service
+    participant Lager as Lager-Service
+    participant Pay as Zahlungsdienst
+    participant K as Kurier-API
+
+    Kundin -&gt;&gt; LB: POST /orders
+    LB -&gt;&gt; Order: Bestellung annehmen
+    Order -&gt;&gt; Lager: POST /stock/reserve (HTTP!)
+    Lager --&gt;&gt; Order: 200 OK (Bestand reserviert)
+    Order -&gt;&gt; Pay: Zahlung abbuchen
+    Pay --&gt;&gt; Order: 200 OK
+    Order -&gt;&gt; K: Kurier buchen (blockiert noch!)
+    K --&gt;&gt; Order: ok
+    Order --&gt;&gt; Kundin: 201 Created
+</div>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>Was ändert sich durch Microservices?</h4>
+<ul>
+<li><strong>Database per Service:</strong> <code>Bestell-Service</code> darf <strong>nicht</strong> direkt in die Lager-Datenbank schreiben – Kommunikation läuft über definierte APIs.</li>
+<li><strong>Lokaler Aufruf → Netzwerkaufruf:</strong> Was im Monolithen eine Python-Funktion war, kostet jetzt Netzwerklatenz und kann fehlschlagen.</li>
+<li><strong>Was bedeutet das für die Kundin?</strong> Teams können Katalog, Lager und Checkout unabhängig verbessern und skalieren – <strong>aber</strong> synchrone Ketten über viele Dienste erhöhen das Ausfallrisiko <em>(→ Lösung: Message Queue)</em>.</li>
+</ul>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-36">
+            <div class="slide-badge">Folie 36 / 54</div>
             <div class="slide-content">
 <h3>Stufe 4: Entkoppeln mit Message Queue</h3>
 <div class="two-cols">
@@ -1410,30 +1697,32 @@ flowchart LR
 <p>Bei 3 Diensten mit je 99 %:
 <code>0,99 × 0,99 × 0,99 = 0,9703</code> (<strong>97,03 %</strong> ≈ <strong>260 h ≈ 10,8 Tage</strong> Ausfall/Jahr)</p>
 <h4>Lösung: Message Queue <em>(„Briefkasten“)</em></h4>
-<p>Der Shop speichert die Bestellung in der DB, legt einen Auftrag in die Queue und antwortet sofort. Ein Worker benachrichtigt den Kurier später.</p>
+<p>Der Shop speichert die Bestellung in der DB, legt einen Auftrag in die Queue und antwortet sofort. Ein <strong>Worker</strong> benachrichtigt den Kurier asynchron.</p>
 <p>Ohne Kurier in der synchronen Kette: <code>0,99 × 0,99 = 0,9801</code> (<strong>98,01 %</strong> ≈ <strong>174 h ≈ 7,3 Tage</strong>).</p>
+<blockquote>
+<p><strong>Was bedeutet das für die Kundin?</strong> Sofortige Bestellbestätigung – selbst wenn der Kurierdienst gerade ausfällt oder langsam ist, geht keine Bestellung verloren.</p>
+</blockquote>
 </div>
 <div class="col">
+<h4>Bestellung in Stufe 4</h4>
+<p><em>Use Case: Eine Kundin bestellt einen Blumenstrauß mit Express-Lieferung – auch wenn der externe Kurierdienst gerade überlastet ist.</em></p>
 <div class="mermaid">
 sequenceDiagram
-    participant C as Kunde
-    participant API as Storefront API
-    participant DB as Datenbank
+    actor Kundin
+    participant LB as Load Balancer
+    participant API as API-Container
+    participant DB as PostgreSQL
     participant Q as Message Queue
+    participant W as Worker
     participant K as Kurier-API
 
-    Note over C,K: Vorher: synchron in Serie (97,03 %)
-    C -&gt;&gt; API: Bestellung senden
-    API -&gt;&gt; DB: speichern
-    API -&gt;&gt; K: Kurier buchen (blockiert!)
-    K --&gt;&gt; API: ok
-    API --&gt;&gt; C: 201 Created
-
-    Note over C,K: Nachher: entkoppelt mit Queue (98,01 %)
-    C -&gt;&gt; API: Bestellung senden
-    API -&gt;&gt; DB: speichern
-    API -) Q: KurierAuftrag ablegen
-    API --&gt;&gt; C: 201 Created (sofort!)
+    Kundin -&gt;&gt; LB: POST /orders
+    LB -&gt;&gt; API: Container-Instanz
+    API -&gt;&gt; DB: Bestellung speichern
+    API -) Q: KurierAuftrag (asynchron!)
+    API --&gt;&gt; Kundin: 201 Created (sofort!)
+    Q -) W: Auftrag abholen
+    W -&gt;&gt; K: Kurier buchen (mit Retry)
 </div>
 <ul>
 <li><strong>Merksatz:</strong> Was nicht sofort passieren muss, wird <strong>asynchron</strong> erledigt.</li>
@@ -1442,89 +1731,139 @@ sequenceDiagram
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-30">
-            <div class="slide-badge">Folie 30 / 48</div>
+        <article class="slide-card" id="folie-37">
+            <div class="slide-badge">Folie 37 / 54</div>
             <div class="slide-content">
-<h3>Stufe 5: Serverless &amp; ereignisgesteuert</h3>
+<h3>Stufe 5: Managed Cloud &amp; Serverless – Übergang von Stufe 4</h3>
 <div class="two-cols">
 <div class="col">
-<p><strong>Problem:</strong> Nachts kommen kaum Anfragen, dennoch bezahlt Ada durchlaufende Server – und jemand muss laufend Betriebssysteme aktualisieren.</p>
-<h4>Serverless <em>(Server betreibt der Cloud-Anbieter)</em>:</h4>
-<ul>
-<li><strong>Funktionen</strong> <em>(z. B. AWS Lambda)</em>: Kurzer Code startet pro Ereignis und endet nach Sekunden/Minuten. <strong>Pay-per-Use</strong> <em>(keine Anfragen = keine Rechenkosten)</em>.</li>
-<li><strong>Container ohne eigene Server</strong> <em>(z. B. AWS Fargate)</em>: Unsere Docker-Container aus Stufe 4 laufen, ohne dass wir virtuelle Server verwalten.</li>
-<li><strong>Grenzen:</strong> Kaltstart-Verzögerung beim ersten Aufruf, maximale Laufzeit, stärkere Bindung an den Anbieter.</li>
-</ul>
+<p><strong>Problem:</strong> In Stufe 2–4 betreiben wir Server, Datenbanken und Kubernetes selbst – nachts zahlen wir Leerlauf und müssen laufend Updates einspielen.</p>
+<h4>Schrittweiser Übergang in die Managed Cloud:</h4>
+<ol>
+<li><strong>Managed Basisdienste:</strong> Datenbank <em>(AWS RDS)</em>, Speicher <em>(S3)</em> und Queue <em>(SQS)</em> werden vom Cloud-Anbieter betrieben <em>(inkl. Backups &amp; Patches)</em>.</li>
+<li><strong>Übergang – Serverless Container</strong> <em>(AWS Fargate)</em>: Unsere Docker-Container aus Stufe 3/4 laufen ohne eigene Server-/Kubernetes-Wartung <em>(geringer Umbau, Container laufen aber dauerhaft)</em>.</li>
+<li><strong>Volles Serverless – <code>API Gateway</code> + <code>AWS Lambda</code>:</strong> Statt dauerhafter Container nimmt ein <strong>API Gateway</strong> HTTP-Aufrufe an und startet pro Anfrage/Ereignis kurzlebige <strong>Lambda-Funktionen</strong> <em>(echtes <strong>Pay-per-Use</strong> bis auf 0)</em>.</li>
+</ol>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>Ereignisgesteuert <em>(Event-Driven)</em></h4>
-<p>Ein Ereignis stößt automatisch die nächste Verarbeitung an:</p>
+<h4>Evolutionspfad innerhalb von Stufe 5</h4>
 <div class="mermaid">
-flowchart LR
-    U[&quot;Kundin lädt Foto hoch&quot;] --&gt; S3[&quot;Objektspeicher (S3)&quot;]
-    S3 --&gt;|&quot;Ereignis: FotoAngelegt&quot;| Fn[&quot;Serverless-Funktion\n(Vorschaubild erzeugen)&quot;]
-    Fn --&gt; S3_2[&quot;Vorschaubild in S3&quot;]
+flowchart TD
+    K8s[&quot;Stufe 4: Container\n(Docker / Kubernetes, selbst betrieben)&quot;]
+    FG[&quot;Übergang: Serverless Container\n(AWS Fargate – kein Server-Betrieb)&quot;]
+    SL[&quot;Volles Serverless\n(API Gateway + AWS Lambda, Pay-per-Use)&quot;]
+
+    K8s --&gt;|&quot;Betrieb abgeben&quot;| FG
+    FG --&gt;|&quot;Funktionen statt Dauer-Container&quot;| SL
 </div>
 <ul>
-<li>Gut geeignet für unvorhersehbare Lastspitzen oder Aufgaben, die selten auftreten.</li>
+<li><strong>Trade-offs bei Lambda:</strong> Kaltstart-Verzögerung, maximale Laufzeit, stärkere Bindung an den Cloud-Anbieter <em>(Vendor Lock-in)</em>.</li>
 </ul>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-31">
-            <div class="slide-badge">Folie 31 / 48</div>
+        <article class="slide-card" id="folie-38">
+            <div class="slide-badge">Folie 38 / 54</div>
             <div class="slide-content">
-<h3>Fallstudie: Der Checkout bei Ada als Sequenzdiagramm</h3>
+<h3>Stufe 5: Bestellung – Vollständig Serverless (<code>API Gateway</code> &amp; <code>Lambda</code>)</h3>
+<p><em>Use Case: Eine Kundin bestellt einen Strauß und lädt ein Wunsch-Foto hoch; Bestellverarbeitung, Vorschaubild und Kurierbuchung laufen ereignisgesteuert ohne dauerhaft laufende Server.</em></p>
 <div class="two-cols-wide-left">
 <div class="col">
 <div class="mermaid">
 sequenceDiagram
-    actor Kunde
-    participant Store as Storefront API
-    participant DB as PostgreSQL
-    participant Stripe as Zahlungsdienst
-    participant Queue as Message Queue
+    actor Kundin
+    participant GW as API Gateway
+    participant OrderFn as Lambda: Bestellen
+    participant DB as Managed DB (RDS)
+    participant S3 as Managed Storage (S3)
+    participant Q as Queue (SQS)
+    participant ThumbFn as Lambda: Vorschaubild
 
-    Kunde -&gt;&gt; Store: POST /api/v1/orders (Warenkorb)
-    Store -&gt;&gt; DB: Reserviere Bestand(Artikel, Menge)
-    DB --&gt;&gt; Store: Bestand reserviert
-
-    Store -&gt;&gt; Stripe: Buche Zahlung ab(Betrag)
-    alt Zahlung erfolgreich
-        Stripe --&gt;&gt; Store: 200 OK (bestätigt)
-        Store -&gt;&gt; DB: Setze Status = &quot;Bezahlt&quot;
-        DB --&gt;&gt; Store: ok
-        Store -) Queue: AuftragFuerKurier
-        Store --&gt;&gt; Kunde: 201 Created (Bestellung #102)
-    else Zahlung abgelehnt
-        Stripe --&gt;&gt; Store: 402 Payment Required
-        Store -&gt;&gt; DB: Gib Bestand wieder frei
-        DB --&gt;&gt; Store: ok
-        Store --&gt;&gt; Kunde: 402 Payment Required (&quot;Karte abgelehnt&quot;)
-    end
+    Kundin -&gt;&gt; GW: POST /orders (+ Foto)
+    GW -&gt;&gt; OrderFn: Funktion auslösen
+    OrderFn -&gt;&gt; DB: Bestellung speichern
+    OrderFn -&gt;&gt; S3: Foto ablegen
+    OrderFn -) Q: KurierAuftrag
+    OrderFn --&gt;&gt; GW: 201 Created
+    GW --&gt;&gt; Kundin: 201 Created (sofort!)
+    S3 -) ThumbFn: Ereignis FotoAngelegt
+    ThumbFn -&gt;&gt; S3: Vorschaubild speichern
 </div>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>Zusammenspiel der Bausteine:</h4>
+<h4>Was hat sich geändert?</h4>
 <ul>
-<li><strong>Reservierung vor Zahlung:</strong> Schützt den letzten Artikel vor Doppelverkauf.</li>
-<li><strong>Rollback im <code>alt</code>-Zweig:</strong> Scheitert die Zahlung, gibt PostgreSQL den Bestand frei.</li>
-<li><strong>Asynchrone Entkopplung (<code>-)</code>):</strong> Der Kurierauftrag landet in der Queue – der Checkout hängt nicht an der Kurier-API.</li>
+<li><strong>Kein dauerhafter API-Server mehr:</strong> <code>API Gateway</code> ruft <code>Lambda: Bestellen</code> nur bei Bedarf auf; das <code>S3</code>-Ereignis startet <code>Lambda: Vorschaubild</code> automatisch.</li>
+<li><strong>Was bedeutet das für die Kundin?</strong> Konstant schnelle Antworten selbst bei plötzlichen Lastspitzen <em>(z. B. Valentinstag-Morgen)</em> – und Ada zahlt nachts bei 0 Bestellungen keine Rechenzeit.</li>
 </ul>
-<blockquote>
-<p>🔗 <strong>Kennen Sie schon aus Modul 2:</strong> Das ist der Use Case <em>Bestellung aufgeben</em>, jetzt als Interaktion zwischen Containern.</p>
-</blockquote>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-32">
-            <div class="slide-badge">Folie 32 / 48</div>
+        <article class="slide-card" id="folie-39">
+            <div class="slide-badge">Folie 39 / 54</div>
+            <div class="slide-content">
+<h3>Rückblick: Bestellung in Stufe 1 vs. Stufe 5</h3>
+<div class="two-cols">
+<div class="col">
+<div class="col-card">
+<h4>Stufe 1: Ein einziger Server</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant S as 1 Server (App + SQLite)
+    participant K as Kurier-API
+
+    Kundin -&gt;&gt; S: POST /orders
+    S -&gt;&gt; S: lokal in SQLite speichern
+    S -&gt;&gt; K: Kurier buchen (blockiert!)
+    K --&gt;&gt; S: ok
+    S --&gt;&gt; Kundin: 201 Created
+</div>
+<ul>
+<li><strong>1 Prozess, 1 Maschine</strong> (~5–10 €/Monat)</li>
+<li><strong>Single Point of Failure</strong> – synchron blockiert</li>
+<li>Ideal für Prototypen &amp; kleine Teams</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>Stufe 5: Vollständig Serverless</h4>
+<div class="mermaid">
+sequenceDiagram
+    actor Kundin
+    participant GW as API Gateway
+    participant Fn as Lambda: Bestellen
+    participant DB as RDS / S3
+    participant Q as SQS / Lambda
+
+    Kundin -&gt;&gt; GW: POST /orders (+ Foto)
+    GW -&gt;&gt; Fn: Funktion auslösen
+    Fn -&gt;&gt; DB: speichern (RDS &amp; S3)
+    Fn -) Q: Kurier &amp; Vorschaubild (asynchron)
+    Fn --&gt;&gt; Kundin: 201 Created (sofort!)
+</div>
+<ul>
+<li><strong>Kein SPOF, Pay-per-Use</strong>, skaliert automatisch</li>
+<li><strong>Entkoppelt</strong> – sofortige Antwort trotz Lastspitzen</li>
+<li>Deutlich höhere Architektur- &amp; Debugging-Komplexität</li>
+</ul>
+</div>
+</div>
+</div>
+<blockquote>
+<p><strong>Fazit:</strong> Für die Kundin derselbe Use Case (<em>„Strauß bestellen“</em>) – aber ein gewaltiger Sprung in Verfügbarkeit, Skalierbarkeit und Systemkomplexität.</p>
+</blockquote>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-40">
+            <div class="slide-badge">Folie 40 / 54</div>
             <div class="slide-content">
 <h3>Trade-off-Matrix: Welche Stufe wann?</h3>
 <table>
@@ -1556,7 +1895,7 @@ sequenceDiagram
 <td style="text-align: left;">Erste echte Nutzer</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>3. Scale Out + Cache</strong></td>
+<td style="text-align: left;"><strong>3. Scale Out, Container &amp; Cache</strong></td>
 <td style="text-align: left;">Mittel</td>
 <td style="text-align: left;">~100–300 €/Monat</td>
 <td style="text-align: left;">Sehr hoch</td>
@@ -1564,7 +1903,7 @@ sequenceDiagram
 <td style="text-align: left;">Wachsende Shops, Lastspitzen</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>4. Container &amp; Entkopplung</strong></td>
+<td style="text-align: left;"><strong>4. Microservices &amp; Queue</strong></td>
 <td style="text-align: left;">Hoch</td>
 <td style="text-align: left;">~300–1.000 €/Monat</td>
 <td style="text-align: left;">Sehr hoch</td>
@@ -1583,127 +1922,8 @@ sequenceDiagram
 </table>
             </div>
         </article>
-        <article class="slide-card" id="folie-33">
-            <div class="slide-badge">Folie 33 / 48</div>
-            <div class="slide-content">
-<h3>API-Spezifikation: Das 6-Punkte-Schema</h3>
-<div class="two-cols">
-<div class="col">
-<p>In dieser Vorlesung beschreiben wir jeden Endpunkt verbindlich mit <strong>6 Punkten</strong> <em>(in der Praxis hält man das maschinenlesbar im Standard <strong>OpenAPI</strong> fest, den FastAPI automatisch erzeugt)</em>:</p>
-<ol>
-<li><strong>Methode &amp; Pfad</strong> <em>(+ kurzer Bezug zum Use Case)</em></li>
-<li><strong>Auth &amp; Header</strong> <em>(z. B. <code>Authorization</code>, <code>Idempotency-Key</code> → nächste Folie)</em></li>
-<li><strong>Request-Body</strong> <em>(Felder, Typen, Regeln)</em></li>
-<li><strong>Erfolgsantwort</strong> <em>(Statuscode + Body)</em></li>
-<li><strong>Fehlerantworten</strong> <em>(Code je Fehlersituation)</em></li>
-<li><strong>Idempotenz-Verhalten</strong> <em>(Verhalten bei Wiederholung)</em></li>
-</ol>
-</div>
-<div class="col">
-<div class="col-card">
-<h4>Beispiel: Bestellung aufgeben</h4>
-<pre><code class="language-http">1. POST /api/v1/orders   (Use Case: Bestellung aufgeben)
-2. Authorization: Bearer &lt;jwt_token&gt;
-   Content-Type: application/json
-   Idempotency-Key: &lt;UUIDv4&gt;  (Pflicht)
-3. Body: {&quot;plant_id&quot;: &quot;PFL-101&quot;, &quot;menge&quot;: 2, &quot;total_cents&quot;: 5998}
-4. 201 Created: {&quot;order_id&quot;: &quot;ORD-102&quot;, &quot;total_cents&quot;: 5998}
-   (200 OK bei Wiederholung mit gleichem Key)
-5. Fehler:
-   - 400 Bad Request (Idempotency-Key fehlt / kaputtes JSON)
-   - 401 Unauthorized (Token ungültig)
-   - 422 Unprocessable Content (Menge &lt;= 0 / Key mit anderem Body)
-   - 409 Conflict (gleiche Anfrage läuft noch)
-6. Idempotenz: Key -&gt; (Payload-Hash, Antwort) in Redis speichern
-</code></pre>
-</div>
-</div>
-</div>
-            </div>
-        </article>
-        <article class="slide-card" id="folie-34">
-            <div class="slide-badge">Folie 34 / 48</div>
-            <div class="slide-content">
-<h3>Doppelklick-Schutz: Der Idempotency-Key</h3>
-<div class="two-cols">
-<div class="col">
-<p><strong>Problem:</strong> <code>POST</code> ist <strong>nicht idempotent</strong>. Bei einem Funkloch legt der Server die Bestellung an, die Antwort geht verloren, die App sendet erneut → <strong>zwei Bestellungen, zwei Abbuchungen!</strong></p>
-<h4>Lösung mit <code>Idempotency-Key</code>:</h4>
-<ol>
-<li>Die App erzeugt pro Bestellversuch eine eindeutige <strong>UUID</strong> <em>(zufällige ID)</em> und sendet sie im Header <code>Idempotency-Key</code>.</li>
-<li>Der Server speichert <code>Key → (Hash des Body, Antwort)</code> in Redis.</li>
-<li>Gleicher Key + gleicher Inhalt → <strong>gespeicherte Antwort zurückgeben</strong>, keine 2. Abbuchung.</li>
-<li>Gleicher Key + <strong>anderer</strong> Inhalt → <code>422 Unprocessable Content</code>.</li>
-<li>Gleicher Key, erste Anfrage <strong>läuft noch</strong> → <code>409 Conflict</code>.</li>
-</ol>
-<p><em>(vgl. IETF-Entwurf „The Idempotency-Key HTTP Header Field“; Zahlungsdienste wie Stripe arbeiten so.)</em></p>
-</div>
-<div class="col">
-<div class="mermaid">
-sequenceDiagram
-    actor App
-    participant API as Storefront API
-    participant Store as Redis (Idempotency-Store)
-    participant Pay as Zahlungsdienst
-
-    App -&gt;&gt; API: POST /orders (Idempotency-Key: 7f3a)
-    API -&gt;&gt; Store: Key 7f3a bekannt?
-    Store --&gt;&gt; API: nein
-    API -&gt;&gt; Pay: Zahlung 5998 Cent
-    Pay --&gt;&gt; API: ok
-    API -&gt;&gt; Store: speichere 7f3a -&gt; (Hash, 201 #102)
-    API --x App: 201 Created (geht im Funkloch verloren)
-
-    App -&gt;&gt; API: POST /orders (Idempotency-Key: 7f3a)
-    API -&gt;&gt; Store: Key 7f3a bekannt?
-    Store --&gt;&gt; API: ja, gleicher Hash -&gt; 201 #102
-    API --&gt;&gt; App: 201 Created #102 (keine 2. Abbuchung)
-</div>
-</div>
-</div>
-            </div>
-        </article>
-        <article class="slide-card" id="folie-35">
-            <div class="slide-badge">Folie 35 / 48</div>
-            <div class="slide-content">
-<h3>Schema-Validierung mit Pydantic</h3>
-<div class="two-cols">
-<div class="col">
-<p>In FastAPI beschreiben wir Request- und Response-Formate als <strong>Pydantic-Klassen</strong> statt als Freitext:</p>
-<ul>
-<li><strong>Typprüfung &amp; Grenzen:</strong> <code>gt=0</code>, <code>le=100</code>, Mindestlängen direkt deklariert.</li>
-<li><strong>Automatische <code>422</code>-Fehler:</strong> Ungültige Eingaben werden abgewiesen, bevor sie die Fachlogik erreichen.</li>
-<li><strong>Automatische OpenAPI-Doku (Swagger UI):</strong> Doku und Code bleiben automatisch synchron.</li>
-</ul>
-</div>
-<div class="col">
-<pre><code class="language-python">from pydantic import BaseModel, Field
-
-class BestellPosition(BaseModel):
-    plant_id: str = Field(min_length=3, max_length=32)
-    menge: int = Field(gt=0, le=100)
-
-class BestellRequest(BaseModel):
-    kunden_email: str
-    positionen: list[BestellPosition] = Field(min_length=1)
-
-class BestellResponse(BaseModel):
-    order_id: str
-    total_cents: int
-    status: str
-
-# app und bestell_service: vereinfacht, an anderer Stelle definiert
-@app.post(&quot;/api/v1/orders&quot;, status_code=201, response_model=BestellResponse)
-def bestellung_aufgeben(req: BestellRequest) -&gt; BestellResponse:
-    # req ist hier bereits validiert und typisiert
-    return bestell_service.aufgeben(req)
-</code></pre>
-</div>
-</div>
-            </div>
-        </article>
-        <article class="slide-card" id="folie-36">
-            <div class="slide-badge">Folie 36 / 48</div>
+        <article class="slide-card" id="folie-41">
+            <div class="slide-badge">Folie 41 / 54</div>
             <div class="slide-content">
 <h3>Ein AI-Modell im System: Was ist anders?</h3>
 <div class="two-cols">
@@ -1763,8 +1983,8 @@ def bestellung_aufgeben(req: BestellRequest) -&gt; BestellResponse:
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-37">
-            <div class="slide-badge">Folie 37 / 48</div>
+        <article class="slide-card" id="folie-42">
+            <div class="slide-badge">Folie 42 / 54</div>
             <div class="slide-content">
 <h3>Drei Arten, einen Inference-Endpunkt aufzurufen</h3>
 <div class="two-cols-wide-left">
@@ -1790,10 +2010,11 @@ flowchart TD
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-38">
-            <div class="slide-badge">Folie 38 / 48</div>
+        <article class="slide-card" id="folie-43">
+            <div class="slide-badge">Folie 43 / 54</div>
             <div class="slide-content">
 <h3>Der asynchrone Diagnose-Job im Detail</h3>
+<p><em>Use Case: Eine Kundin fotografiert ihre kranke Zimmerpflanze und lädt das Bild hoch, um eine automatische Krankheitsdiagnose samt konkreten <strong>Pflegehinweisen</strong> zu erhalten (Dauer der KI-Auswertung: 4–8 Sekunden).</em></p>
 <div class="two-cols-wide-left">
 <div class="col">
 <div class="mermaid">
@@ -1811,11 +2032,11 @@ sequenceDiagram
     API --&gt;&gt; App: 202 Accepted, job_id, Location
     Q -) W: DiagnoseAuftrag(job_id)
     W -&gt;&gt; AI: Foto analysieren
-    AI --&gt;&gt; W: Diagnose &quot;Wassermangel&quot; (0.94)
-    W -&gt;&gt; DB: Ergebnis speichern (Status FERTIG)
+    AI --&gt;&gt; W: &quot;Wassermangel&quot; + Pflegehinweis (0.94)
+    W -&gt;&gt; DB: Diagnose &amp; Pflegehinweis speichern (FERTIG)
     loop Polling alle 2s bis FERTIG
         App -&gt;&gt; API: GET /api/v1/diagnosen/{job_id}
-        API --&gt;&gt; App: Status + ggf. Ergebnis
+        API --&gt;&gt; App: Status + Pflegehinweis
     end
 </div>
 </div>
@@ -1843,8 +2064,8 @@ def hole_diagnose(job_id: str) -&gt; dict:
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-39">
-            <div class="slide-badge">Folie 39 / 48</div>
+        <article class="slide-card" id="folie-44">
+            <div class="slide-badge">Folie 44 / 54</div>
             <div class="slide-content">
 <h3>Robust bleiben, wenn das Modell langsam ist oder ausfällt</h3>
 <div class="two-cols">
@@ -1881,8 +2102,8 @@ def verarbeite(auftrag: dict) -&gt; None:
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-40">
-            <div class="slide-badge">Folie 40 / 48</div>
+        <article class="slide-card" id="folie-45">
+            <div class="slide-badge">Folie 45 / 54</div>
             <div class="slide-content">
 <h3>Der Agent-Service als Systembaustein</h3>
 <div class="two-cols">
@@ -1919,10 +2140,11 @@ flowchart LR
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-41">
-            <div class="slide-badge">Folie 41 / 48</div>
+        <article class="slide-card" id="folie-46">
+            <div class="slide-badge">Folie 46 / 54</div>
             <div class="slide-content">
 <h3>Ein Agent-Lauf im Sequenzdiagramm (Vertiefung)</h3>
+<p><em>Use Case: Jeden Morgen um 06:00 Uhr prüft ein automatischer Einkaufs-Agent die Pflanzenbestände im Lager und schlägt Nachbestellungen für knappe Sorten vor.</em></p>
 <div class="two-cols-wide-left">
 <div class="col">
 <div class="mermaid">
@@ -1961,8 +2183,8 @@ sequenceDiagram
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-42">
-            <div class="slide-badge">Folie 42 / 48</div>
+        <article class="slide-card" id="folie-47">
+            <div class="slide-badge">Folie 47 / 54</div>
             <div class="slide-content">
 <h3>Gesamtbild: Adas Plattform auf AWS</h3>
 <div class="two-cols-wide-left">
@@ -2058,8 +2280,8 @@ flowchart TB
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-43">
-            <div class="slide-badge">Folie 43 / 48</div>
+        <article class="slide-card" id="folie-48">
+            <div class="slide-badge">Folie 48 / 54</div>
             <div class="slide-content">
 <h3>Infrastructure as Code: Bauplan statt Mausklick</h3>
 <div class="two-cols">
@@ -2088,57 +2310,111 @@ flowchart TB
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-44">
-            <div class="slide-badge">Folie 44 / 48</div>
+        <article class="slide-card" id="folie-49">
+            <div class="slide-badge">Folie 49 / 54</div>
             <div class="slide-content">
-<h3>Infrastructure as Code: Adas Stack in AWS CDK</h3>
+<h3>Infrastructure as Code: Adas Stack in AWS CDK (1/2 – Netz, Daten &amp; Queue)</h3>
 <div class="two-cols-wide-left">
 <div class="col">
-<pre><code class="language-python">from aws_cdk import Stack, Duration, aws_ec2 as ec2, aws_rds as rds
-from aws_cdk import aws_sqs as sqs, aws_ecs as ecs, aws_ecs_patterns as ecs_patterns
+<pre><code class="language-python">from aws_cdk import (
+    Stack, Duration, aws_ec2 as ec2, aws_rds as rds, aws_s3 as s3,
+    aws_sqs as sqs, aws_elasticache as ec, aws_secretsmanager as secrets,
+)
 from constructs import Construct
 
 class AdasShopStack(Stack):
-    def __init__(self, scope: Construct, construct_id: str, **kwargs) -&gt; None:
-        super().__init__(scope, construct_id, **kwargs)
+    def __init__(self, scope: Construct, cid: str, **kwargs) -&gt; None:
+        super().__init__(scope, cid, **kwargs)
+        vpc = ec2.Vpc(self, &quot;ShopVpc&quot;, max_azs=2)          # Netz (2 AZs)
+        priv = ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE_WITH_EGRESS)
 
-        vpc = ec2.Vpc(self, &quot;ShopVpc&quot;, max_azs=2)          # eigenes Netz, 2 Rechenzentren
+        # 1. Datenbank: RDS PostgreSQL im privaten Subnetz
+        db = rds.DatabaseInstance(self, &quot;ShopDb&quot;, vpc=vpc, vpc_subnets=priv,
+            engine=rds.DatabaseInstanceEngine.postgres(version=rds.PostgresEngineVersion.VER_16))
 
-        db = rds.DatabaseInstance(self, &quot;ShopDb&quot;,
-            engine=rds.DatabaseInstanceEngine.postgres(
-                version=rds.PostgresEngineVersion.VER_16),
-            vpc=vpc,
-            vpc_subnets=ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE_WITH_EGRESS))
+        # 2. Cache: ElastiCache (Redis) im privaten Subnetz
+        redis_sg = ec2.SecurityGroup(self, &quot;RedisSg&quot;, vpc=vpc)
+        redis_sub = ec.CfnSubnetGroup(self, &quot;RedisSub&quot;, description=&quot;Redis&quot;,
+            subnet_ids=[s.subnet_id for s in vpc.private_subnets])
+        redis = ec.CfnCacheCluster(self, &quot;ShopCache&quot;, engine=&quot;redis&quot;,
+            cache_node_type=&quot;cache.t4g.micro&quot;, num_cache_nodes=1,
+            cache_subnet_group_name=redis_sub.ref, vpc_security_group_ids=[redis_sg.security_group_id])
 
-        kurier_queue = sqs.Queue(self, &quot;KurierQueue&quot;, visibility_timeout=Duration.seconds(60))
-
-        api = ecs_patterns.ApplicationLoadBalancedFargateService(self, &quot;StorefrontApi&quot;,
-            vpc=vpc, desired_count=2,                         # 2 zustandslose Instanzen
-            task_image_options=ecs_patterns.ApplicationLoadBalancedTaskImageOptions(
-                image=ecs.ContainerImage.from_registry(&quot;adas/storefront:1.0&quot;),
-                container_port=8000))
-
-        db.connections.allow_default_port_from(api.service)   # API darf auf DB zugreifen
-        kurier_queue.grant_send_messages(api.task_definition.task_role)
+        # 3. Objektspeicher (S3), Message Queue (SQS) &amp; Geheimnisse
+        fotos = s3.Bucket(self, &quot;PflanzenFotos&quot;, block_public_access=s3.BlockPublicAccess.BLOCK_ALL)
+        queue = sqs.Queue(self, &quot;JobQueue&quot;, visibility_timeout=Duration.seconds(60))
+        vision_secret = secrets.Secret(self, &quot;VisionApiKey&quot;)
 </code></pre>
 </div>
 <div class="col">
 <div class="col-card">
-<h4>Codezeilen erklärt:</h4>
+<h4>Daten- &amp; Basis-Komponenten:</h4>
 <ul>
-<li><strong>Construct:</strong> Baustein der CDK-Bibliothek; <strong>Patterns</strong> bündeln mehrere Dienste.</li>
-<li><strong><code>ec2.Vpc</code>:</strong> Eigenes isoliertes Cloud-Netzwerk <em>(Virtual Private Cloud)</em> über 2 Rechenzentren.</li>
-<li><strong><code>PRIVATE_WITH_EGRESS</code>:</strong> Die Datenbank liegt im privaten Subnetz und ist aus dem Internet nicht direkt erreichbar.</li>
-<li><strong><code>ApplicationLoadBalancedFargateService</code>:</strong> Erstellt Load Balancer + 2 Fargate-Container in einem Block.</li>
+<li><strong><code>ec2.Vpc</code>:</strong> Isoliertes Cloud-Netzwerk über 2 Rechenzentren <em>(Multi-AZ)</em>.</li>
+<li><strong><code>rds.DatabaseInstance</code>:</strong> PostgreSQL im privaten Subnetz – nicht direkt aus dem Internet erreichbar.</li>
+<li><strong><code>elasticache.CfnCacheCluster</code>:</strong> Redis-Cache im privaten Subnetz mit eigener Security Group.</li>
+<li><strong><code>s3.Bucket</code>:</strong> Privater Objektspeicher für hochgeladene Pflanzenfotos.</li>
+<li><strong><code>sqs.Queue</code>:</strong> Message Queue für Kurier, KI-Diagnose &amp; Agent.</li>
+<li><strong><code>secretsmanager.Secret</code>:</strong> Verwaltet den Vision-API-Key sicher.</li>
 </ul>
-<p><em>Redis lassen wir hier aus Platzgründen weg.</em></p>
 </div>
 </div>
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-45">
-            <div class="slide-badge">Folie 45 / 48</div>
+        <article class="slide-card" id="folie-50">
+            <div class="slide-badge">Folie 50 / 54</div>
+            <div class="slide-content">
+<h3>Infrastructure as Code: Adas Stack in AWS CDK (2/2 – Compute, DNS &amp; Rechte)</h3>
+<div class="two-cols-wide-left">
+<div class="col">
+<pre><code class="language-python">        # (Fortsetzung in AdasShopStack.__init__)
+        from aws_cdk import aws_ecs as ecs, aws_ecs_patterns as ecs_p, aws_route53 as r53
+        from aws_cdk import aws_route53_targets as targets
+
+        # 4. ALB + Storefront API (ECS Fargate, 2 zustandslose Instanzen)
+        api = ecs_p.ApplicationLoadBalancedFargateService(self, &quot;StorefrontApi&quot;,
+            vpc=vpc, desired_count=2,
+            task_image_options=ecs_p.ApplicationLoadBalancedTaskImageOptions(
+                image=ecs.ContainerImage.from_registry(&quot;adas/storefront:1.0&quot;),
+                container_port=8000))
+
+        # 5. Hintergrund-Worker (ECS Fargate liest aus SQS -&gt; DB &amp; Vision-API)
+        worker = ecs_p.QueueProcessingFargateService(self, &quot;BgWorker&quot;,
+            vpc=vpc, queue=queue, min_scaling_capacity=1, max_scaling_capacity=5,
+            image=ecs.ContainerImage.from_registry(&quot;adas/worker:1.0&quot;),
+            secrets={&quot;VISION_API_KEY&quot;: ecs.Secret.from_secrets_manager(vision_secret)})
+
+        # 6. DNS: Route 53 zeigt auf den Application Load Balancer
+        zone = r53.HostedZone.from_lookup(self, &quot;AdaZone&quot;, domain_name=&quot;adas-botanicals.de&quot;)
+        r53.ARecord(self, &quot;ShopDns&quot;, zone=zone, record_name=&quot;shop&quot;,
+            target=r53.RecordTarget.from_alias(targets.LoadBalancerTarget(api.load_balancer)))
+
+        # 7. Netz- &amp; Zugriffsrechte (Least Privilege)
+        db.connections.allow_default_port_from(api.service)
+        db.connections.allow_default_port_from(worker.service)
+        redis_sg.add_ingress_rule(api.service.connections.security_groups[0], ec2.Port.tcp(6379))
+        fotos.grant_read_write(api.task_definition.task_role)
+        queue.grant_send_messages(api.task_definition.task_role)
+</code></pre>
+</div>
+<div class="col">
+<div class="col-card">
+<h4>Compute, DNS &amp; Verdrahtung:</h4>
+<ul>
+<li><strong><code>ApplicationLoadBalancedFargateService</code>:</strong> Erstellt <strong>ALB</strong> + <strong>Storefront API</strong> <em>(2 Fargate-Container)</em>.</li>
+<li><strong><code>QueueProcessingFargateService</code>:</strong> Erstellt den <strong>Hintergrund-Worker</strong> inkl. Auto-Scaling an der SQS-Queue.</li>
+<li><strong><code>route53.ARecord</code>:</strong> Verbindet <code>shop.adas-botanicals.de</code> mit dem ALB.</li>
+<li><strong>Explizite Rechte:</strong> API darf auf DB, Redis, S3 &amp; SQS; Worker darf auf DB, SQS &amp; <code>VisionApiKey</code> <em>(Secrets Manager)</em>.</li>
+</ul>
+<p><em>⇒ Alle 9 Bausteine aus dem AWS-Diagramm stehen nun vollständig als ausführbarer Python-Bauplan im Git-Repository!</em></p>
+</div>
+</div>
+</div>
+            </div>
+        </article>
+        <article class="slide-card" id="folie-51">
+            <div class="slide-badge">Folie 51 / 54</div>
             <div class="slide-content">
 <h3>Zusammenfassung: Problem → Lösung</h3>
 <table>
@@ -2163,7 +2439,7 @@ class AdasShopStack(Stack):
 </tr>
 <tr>
 <td style="text-align: left;">Unterschiedliche Laufzeitumgebungen</td>
-<td style="text-align: left;">Verpacken als <strong>Container</strong> <em>(Stufe 4)</em></td>
+<td style="text-align: left;">Verpacken als <strong>Container</strong> <em>(Stufe 3)</em></td>
 </tr>
 <tr>
 <td style="text-align: left;">Doppelte Bestellungen bei Funkloch / Doppelklick</td>
@@ -2192,8 +2468,8 @@ class AdasShopStack(Stack):
 </blockquote>
             </div>
         </article>
-        <article class="slide-card" id="folie-46">
-            <div class="slide-badge">Folie 46 / 48</div>
+        <article class="slide-card" id="folie-52">
+            <div class="slide-badge">Folie 52 / 54</div>
             <div class="slide-content">
 <h3>Denkpause: Transferfragen</h3>
 <div class="two-cols">
@@ -2220,8 +2496,8 @@ class AdasShopStack(Stack):
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-47">
-            <div class="slide-badge">Folie 47 / 48</div>
+        <article class="slide-card" id="folie-53">
+            <div class="slide-badge">Folie 53 / 54</div>
             <div class="slide-content">
 <h3>Denkpause: Lösungsskizzen</h3>
 <div class="two-cols">
@@ -2254,8 +2530,8 @@ class AdasShopStack(Stack):
 </div>
             </div>
         </article>
-        <article class="slide-card" id="folie-48">
-            <div class="slide-badge">Folie 48 / 48</div>
+        <article class="slide-card" id="folie-54">
+            <div class="slide-badge">Folie 54 / 54</div>
             <div class="slide-content">
 <h3>Ausblick auf Modul 6: Threat Modeling &amp; Security by Design</h3>
 <div class="two-cols">
