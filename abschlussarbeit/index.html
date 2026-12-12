@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Abschlussarbeit – Objektorientierte Analyse und Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #1e8449;
+            --primary-soft: #e8f8f5;
+            --primary-border: #a3e4d7;
+            --secondary: #2c3e50;
+            --accent: #d35400;
+            --accent-soft: #fef5e7;
+            --accent-border: #f5cba7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #334155;
+            --text-light: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding: 36px 20px 60px;
+        }
+        .container { max-width: 1160px; margin: 0 auto; }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid var(--primary-border);
+        }
+        header h1 {
+            font-size: 2.35rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 780px;
+            margin: 0 auto 22px;
+        }
+
+        /* Quick Nav */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .nav-pill {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--secondary);
+            transition: all 0.15s ease;
+        }
+        .nav-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+        }
+        .nav-pill.primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .nav-pill.primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: #fff;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 52px;
+        }
+        .section-header {
+            margin-bottom: 22px;
+        }
+        .section-kicker {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .section-header h2 {
+            font-size: 1.7rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        .section-header p {
+            color: var(--text-light);
+            margin-top: 6px;
+            font-size: 0.98rem;
+        }
+
+        /* Stat / Rule Cards */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.025);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+        .stat-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Generic Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            margin-bottom: 22px;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        /* Callout */
+        .callout {
+            background: var(--primary-soft);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+        .callout.accent {
+            background: var(--accent-soft);
+            border-left-color: var(--accent);
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th {
+            background: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        tr:last-child td { border-bottom: none; }
+        .center { text-align: center; }
+
+        /* Pills / Tags */
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .tag-req {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid var(--primary-border);
+        }
+        .tag-opt {
+            background: #f1f5f9;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .tag-ects6 {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.86em;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--secondary);
+        }
+
+        /* Category Overview Grid */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+        .cat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .cat-card.ects6 {
+            border-color: var(--accent-border);
+            background: #fffdf9;
+        }
+        .cat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .cat-num {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .cat-card.ects6 .cat-num { color: var(--accent); }
+        .cat-card h3 {
+            font-size: 1.12rem;
+            color: var(--secondary);
+            margin: 0;
+        }
+        .cat-card ul {
+            padding-left: 18px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .cat-card li { margin-bottom: 5px; }
+
+        /* Topics Grid */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 22px;
+        }
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .topic-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.07);
+            border-color: #cbd5e1;
+        }
+        .topic-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .topic-number {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .topic-domain {
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: var(--secondary);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .topic-card h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            line-height: 1.3;
+        }
+        .topic-desc {
+            font-size: 0.93rem;
+            color: var(--text-light);
+        }
+        .topic-block {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+        }
+        .topic-block-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 6px;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .topic-block ul {
+            padding-left: 17px;
+        }
+        .topic-block li { margin-bottom: 4px; }
+
+        /* Documents Bar */
+        .docs-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--secondary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        .template-section h3 {
+            font-size: 1.28rem;
+            color: var(--secondary);
+            margin: 0 0 6px 0;
+        }
+        .template-meta {
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .template-section h4 {
+            font-size: 1.02rem;
+            color: var(--secondary);
+            margin: 18px 0 8px 0;
+        }
+        .template-section ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.94rem;
+        }
+        .template-section li {
+            margin-bottom: 5px;
+        }
+        .adr-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .adr-box strong { color: var(--secondary); }
+        .deadlines-box {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.07);
+        }
+        .deadlines-box h2 {
+            font-size: 1.15rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        .deadlines-box ol {
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+        .deadlines-box li { margin-bottom: 6px; }
+        .deadlines-box li:last-child { margin-bottom: 0; }
+        .deadlines-box a {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .deadlines-box a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        footer a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.85rem; }
+            .topics-grid, .cat-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Abschlussarbeit · Softwaredesign</div>
+            <h1>Objektorientierte Analyse und Design</h1>
+            <p>Alle Regeln, Richtwerte, Strukturvorgaben und wählbaren Themen für die Abschlussarbeit auf einen Blick – abgestimmt auf alle 6 Module der Vorlesung.</p>
+            <nav class="nav-bar" aria-label="Abschnittsnavigation">
+                <a href="#regeln" class="nav-pill primary">1. Regeln &amp; ECTS</a>
+                <a href="#richtwerte" class="nav-pill">2. Richtwerte &amp; Struktur</a>
+                <a href="#themen" class="nav-pill">3. Themenkatalog (5 Themen)</a>
+                <a href="#template" class="nav-pill">4. Design-Template</a>
+                <a href="#unterlagen" class="nav-pill">Markdown-Dateien</a>
+            </nav>
+        </header>
+
+        <!-- WICHTIGE TERMINE -->
+        <div class="deadlines-box">
+            <h2>Wichtige Termine &amp; Organisation</h2>
+            <ol>
+                <li><strong>Gruppenauswahl &amp; Themenauswahl bis 21.12.2026</strong> per E-Mail an Sebastian Gutsche (<a href="mailto:sebastian.gutsche@th-owl.de">sebastian.gutsche@th-owl.de</a>) oder per Auswahl im ILIAS (falls vorhanden).</li>
+                <li><strong>Abgabe bis 15.02.</strong> per E-Mail an <a href="mailto:sebastian.gutsche@th-owl.de">sebastian.gutsche@th-owl.de</a>.</li>
+                <li><strong>Übrige Vorlesungen werden zu Fragestunden.</strong> Anmeldung unter <a href="https://docs.google.com/document/d/1Xz3wU71R4uIeSlHGwdiiMJJ2qXt-FBDpmcr173A8gqw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Anmeldedokument (Google Docs) ↗</a></li>
+            </ol>
+        </div>
+
+        <!-- 1. REGELN & RAHMENBEDINGUNGEN -->
+        <section id="regeln">
+            <div class="section-header">
+                <div class="section-kicker">Teil 1</div>
+                <h2>Regeln &amp; Rahmenbedingungen</h2>
+                <p>Die Abschlussarbeit ist ein durchgängiges, in sich konsistentes Softwaredesign für ein realitätsnahes System.</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Gruppengröße</div>
+                    <div class="stat-value">1 – 3 Personen</div>
+                    <div class="stat-desc">Einzelarbeit oder Teamarbeit bis max. 3 Personen. Bei Gruppenarbeit ist ein eindeutiges Autorschaftsverzeichnis Pflicht.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Seitenrichtwert</div>
+                    <div class="stat-value">ca. 15 Seiten / Person</div>
+                    <div class="stat-desc">1 Pers.: ca. 15 S., 2 Pers.: ca. 30 S., 3 Pers.: ca. 45 S. (ohne Deckblatt, Inhalts-, Literaturverzeichnis &amp; Code-Anhang).</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Abgabeformat</div>
+                    <div class="stat-value">Verpflichtend PDF</div>
+                    <div class="stat-desc">Ausarbeitung immer als PDF. Bei 6 ECTS zusätzlich Git-Repository oder ZIP-Archiv mit lauffähigem Code.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Differenzierung</div>
+                    <div class="stat-value">5 ECTS vs. 6 ECTS</div>
+                    <div class="stat-desc">5 ECTS: Kategorien 1–4. 6 ECTS: zusätzlich Kategorie 5 – Prototypische Implementierung (Agents + Spec-Driven Development erlaubt).</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Pflichtkategorien nach ECTS</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kategorie</th>
+                                <th>Vorlesungsbezug &amp; Kernthemen</th>
+                                <th class="center">5 ECTS</th>
+                                <th class="center">6 ECTS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Analyse (OOA &amp; Übergang OOD)</strong></td>
+                                <td>Modul 2 – Management Summary, Anforderungen, Use Cases, 9-Punkte-Szenarien, Aktivitätsdiagramm, Mockups (Poka-Yoke), BDD, Abbott &amp; GRASP</td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Systemdesign</strong></td>
+                                <td>Modul 5 – Qualitätsziele/SLAs, Lastabschätzung, C4 (Kontext &amp; Container), Skalierung (Stufe 3/4) &amp; Caching, Sequenzdiagramme, REST-API, Speicherwahl, ggf. KI-Baustein</td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Komponentendesign (OOP &amp; Module)</strong></td>
+                                <td>Module 1, 3, 4 – Objektorientiertes Design (OOP), UML-Klassendiagramm, SOLID, freie Modul-/Architekturwahl, AOP, GoF-Patterns, FP &amp; ADRs</td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Threat Model</strong></td>
+                                <td>Modul 6 – Assets &amp; Threat Actors, DFD mit Trust Boundaries, STRIDE im Doppelpack, DREAD-Risikomatrix, Security Guardrails</td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                                <td class="center"><span class="tag tag-req">Pflicht</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Prototypische Implementierung</strong></td>
+                                <td>Module 1–6 – Lauffähiger Vertikalschnitt ausgewählter Use Cases in Modern Python, Design-Code-Mapping (KI-Agents mit Spec-Driven Development erlaubt)</td>
+                                <td class="center"><span class="tag tag-opt">Optional</span></td>
+                                <td class="center"><span class="tag tag-ects6">Pflicht</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <strong>Wichtigstes Qualitätsmerkmal (Roter Faden / Traceability):</strong> Akteure, Use Cases, C4-Container, Module, Klassen und DFD-Elemente müssen über alle Kategorien hinweg namentlich und logisch zusammenpassen. Diagramme zählen regulär zum Seitenumfang, müssen aber im Fließtext erläutert und begründet werden.
+                </div>
+                <div class="callout accent">
+                    <strong>Hinweis zur Implementierung (6 ECTS):</strong> Zur Umsetzung dürfen <strong>KI-Agents</strong> verwendet werden. Nutzen Sie hierzu gezielt <strong>Spec-Driven Development</strong> in Kombination mit den Agents.
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. RICHTWERTE & STRUKTUR -->
+        <section id="richtwerte">
+            <div class="section-header">
+                <div class="section-kicker">Teil 2</div>
+                <h2>Richtwerte &amp; Struktur (Design-Template)</h2>
+                <p>Orientierung für die prozentuale Gewichtung der Kategorien und die fachliche Skalierung bei 1, 2 oder 3 Personen.</p>
+            </div>
+
+            <div class="card">
+                <h3>Empfohlene Anteile der Kategorien (Hauptteil)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kapitel / Kategorie</th>
+                                <th class="center">Anteil (5 ECTS)</th>
+                                <th class="center">Anteil (6 ECTS)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Analyse</strong> (inkl. Management Summary)</td>
+                                <td class="center">~25–30 %</td>
+                                <td class="center">~20–25 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Systemdesign</strong></td>
+                                <td class="center">~25 %</td>
+                                <td class="center">~20 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Komponentendesign</strong> (OOP &amp; Module)</td>
+                                <td class="center">~25 %</td>
+                                <td class="center">~20 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Threat Model</strong></td>
+                                <td class="center">~20 %</td>
+                                <td class="center">~15–20 %</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Prototypische Implementierung</strong> <em>(nur 6 ECTS)</em></td>
+                                <td class="center">–</td>
+                                <td class="center">~15–20 % + Code-Repo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gesamt (Hauptteil, ca. 15 Seiten / Person)</strong></td>
+                                <td class="center"><strong>100 %</strong></td>
+                                <td class="center"><strong>100 %</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Skalierungs-Richtwerte nach Gruppengröße</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Artefakt / Element</th>
+                                <th>1 Person</th>
+                                <th>2 Personen</th>
+                                <th>3 Personen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fachliche Ausbaustufe</strong></td>
+                                <td>Kern-System (MVP)</td>
+                                <td>MVP + 1 Erweiterungsmodul</td>
+                                <td>MVP + 2 Erweiterungsmodule</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fachliche Module / Komponenten (im Detail)</strong></td>
+                                <td>ca. 1 Modul</td>
+                                <td>1–2 Module</td>
+                                <td>ca. 2 Module</td>
+                            </tr>
+                            <tr>
+                                <td><strong>9-Punkte-Szenarien (Cockburn)</strong></td>
+                                <td>ca. 2 zentrale Use Cases</td>
+                                <td>ca. 4 zentrale Use Cases</td>
+                                <td>ca. 6 zentrale Use Cases</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sequenzdiagramme (Systemebene)</strong></td>
+                                <td>ca. 2 Abläufe</td>
+                                <td>ca. 3 Abläufe</td>
+                                <td>ca. 4 Abläufe</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Architekturentscheidungen (ADRs)</strong></td>
+                                <td>ca. 3 ADRs</td>
+                                <td>ca. 5 ADRs</td>
+                                <td>ca. 7 ADRs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>STRIDE-Bedrohungen (Doppelpack)</strong></td>
+                                <td>mind. 6 (1 je Kategorie)</td>
+                                <td>ca. 10 (alle 6 abgedeckt)</td>
+                                <td>ca. 12 (ca. 2 je Kategorie)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementierung (nur 6 ECTS)</strong></td>
+                                <td>ca. 1 Kern-Use-Case</td>
+                                <td>ca. 2 Use Cases</td>
+                                <td>ca. 3 Use Cases</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cat-grid">
+                <div class="cat-card">
+                    <div class="cat-top">
+                        <span class="cat-num">Kategorie 1 · Modul 2</span>
+                        <span class="tag tag-req">Pflicht</span>
+                    </div>
+                    <h3>Analyse (OOA &amp; Übergang OOD)</h3>
+                    <ul>
+                        <li><strong>Management Summary</strong> (ca. 0,5–1 S., zählt zum Umfang), Projektkontext &amp; In-/Out-of-Scope</li>
+                        <li>Akteurs-/Rollentabelle &amp; UML Use-Case-Diagramm (<code>&lt;&lt;include&gt;&gt;</code> / <code>&lt;&lt;extend&gt;&gt;</code>)</li>
+                        <li>9-Punkte-Szenarien &amp; konkretes UML-Aktivitätsdiagramm (Aktionen, Verzweigungen, Fehlerpfade, Akteurs-/System-Spalten)</li>
+                        <li>UI-Mockups (Poka-Yoke), User Stories &amp; BDD (Gherkin)</li>
+                        <li>Übergang OOA → OOD: Abbott-Methode, Entity/Value Object/Service, GRASP Information Expert</li>
+                    </ul>
+                </div>
+
+                <div class="cat-card">
+                    <div class="cat-top">
+                        <span class="cat-num">Kategorie 2 · Modul 5</span>
+                        <span class="tag tag-req">Pflicht</span>
+                    </div>
+                    <h3>Systemdesign</h3>
+                    <ul>
+                        <li>Qualitätsziele (NFAs), SLA-Ausfallzeitrechnung &amp; Lastabschätzung</li>
+                        <li>C4-Kontextdiagramm (L1) &amp; C4-Container-Diagramm (L2)</li>
+                        <li>Skalierungsarchitektur direkt auf <strong>Stufe 3 oder 4</strong> (Container, Caching/Redis + Invalidierung, Message Queue/Worker)</li>
+                        <li>Zentrale Abläufe als UML-Sequenzdiagramme</li>
+                        <li>REST-API-Spezifikation (inkl. <code>Idempotency-Key</code>), Speichervergleich &amp; ggf. KI-Baustein</li>
+                    </ul>
+                </div>
+
+                <div class="cat-card">
+                    <div class="cat-top">
+                        <span class="cat-num">Kategorie 3 · Module 1, 3, 4</span>
+                        <span class="tag tag-req">Pflicht</span>
+                    </div>
+                    <h3>Komponentendesign (OOP &amp; Module)</h3>
+                    <ul>
+                        <li><strong>Freie Wahl der Modul-/Architekturstruktur</strong> (z. B. Bounded Contexts, Hexagonal, Schichten) – Fokus auf Kohäsion, lose Kopplung &amp; Azyklizität</li>
+                        <li><strong>Objektorientiertes Design (OOP)</strong> &amp; UML-Klassendiagramm (Kapselung, Composition over Inheritance, SOLID, „Fail early, fail fast“)</li>
+                        <li>Querschneidende Belange (AOP / <code>&lt;&lt;aspect&gt;&gt;</code>), GoF-Entwurfsmuster &amp; funktionale Anteile</li>
+                        <li>Architekturentscheidungen (ADRs) mit Optionen &amp; Trade-offs</li>
+                    </ul>
+                </div>
+
+                <div class="cat-card">
+                    <div class="cat-top">
+                        <span class="cat-num">Kategorie 4 · Modul 6</span>
+                        <span class="tag tag-req">Pflicht</span>
+                    </div>
+                    <h3>Threat Model &amp; Security by Design</h3>
+                    <ul>
+                        <li>Schutzziele (CIA+), domänenspezifische Assets &amp; Threat Actors</li>
+                        <li>Datenflussdiagramm (DFD, konsistent zu C4) mit Trust Boundaries</li>
+                        <li>STRIDE-Analyse im Doppelpack (konkretes Szenario + konkrete Gegenmaßnahme)</li>
+                        <li>DREAD-Risikomatrix &amp; Priorisierung</li>
+                        <li>AI-/LLM-Bedrohungen &amp; Security Guardrails (oder API-/Secrets-Härtung)</li>
+                    </ul>
+                </div>
+
+                <div class="cat-card ects6">
+                    <div class="cat-top">
+                        <span class="cat-num">Kategorie 5 · nur 6 ECTS</span>
+                        <span class="tag tag-ects6">Pflicht bei 6 ECTS</span>
+                    </div>
+                    <h3>Prototypische Implementierung</h3>
+                    <ul>
+                        <li>Lauffähiger Vertikalschnitt ausgewählter Use Cases in Modern Python</li>
+                        <li>Design-to-Code-Mapping &amp; saubere Package-Struktur passend zu Kapitel 3</li>
+                        <li>Umsetzung zentraler OOP-, Pattern-, AOP- &amp; Security-Konzepte</li>
+                        <li><strong>KI-Agents</strong> in Kombination mit <strong>Spec-Driven Development</strong> erlaubt</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. THEMENKATALOG -->
+        <section id="themen">
+            <div class="section-header">
+                <div class="section-kicker">Teil 3</div>
+                <h2>Themenkatalog (5 Themen zur Auswahl)</h2>
+                <p>Alle Themen sind für 1 bis 3 Personen skalierbar und decken sämtliche Vorlesungsmodule ab. Ein eigenes Thema ist nach kurzer vorheriger Absprache ebenfalls möglich.</p>
+            </div>
+
+            <div class="topics-grid">
+                <!-- Thema 1 -->
+                <article class="topic-card">
+                    <div class="topic-meta">
+                        <span class="topic-number">Thema 1</span>
+                        <span class="topic-domain">E-Mobilität &amp; Smart Energy</span>
+                    </div>
+                    <h3>VoltShare – Geteilte E-Ladeinfrastruktur &amp; Lastmanagement</h3>
+                    <p class="topic-desc">Private Wallbox-Besitzer:innen, Arbeitgeber und kleine Parkhausbetreiber teilen ungenutzte Ladepunkte. VoltShare vermittelt Ladepunkte, steuert Ladevorgänge, berechnet dynamische Tarife und rechnet kWh-/minutengenau ab.</p>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Skalierung nach Gruppengröße</div>
+                        <ul>
+                            <li><strong>MVP (1 Pers.):</strong> Ladepunkt- &amp; Kontoverwaltung, Suche/Reservierung, Start/Stop-Ladevorgang &amp; Abrechnung.</li>
+                            <li><strong>Modul A (2 Pers.):</strong> Dynamische Tarifstrategien (Zeit, Ökostrom, Stammkunde) &amp; Lastdrosselung bei Netzengpässen.</li>
+                            <li><strong>Modul B (3 Pers.):</strong> KI-Auslastungsprognose, Alternativ-Empfehlungen &amp; Event-Benachrichtigungen (z. B. Blockiergebühr).</li>
+                        </ul>
+                    </div>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Design- &amp; Security-Schwerpunkte</div>
+                        <ul>
+                            <li><strong>Systemdesign:</strong> Geo-Caching, idempotente Start/Stop- &amp; Zahlungs-APIs, asynchrone Zählerstands-Events.</li>
+                            <li><strong>Threat Modeling:</strong> Manipulation von kWh-Werten, unbefugter Ladestart, DoS, Bewegungsprofile.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Thema 2 -->
+                <article class="topic-card">
+                    <div class="topic-meta">
+                        <span class="topic-number">Thema 2</span>
+                        <span class="topic-domain">Digital Health &amp; Telemedizin</span>
+                    </div>
+                    <h3>MediTriage – Telemedizinische Ersteinschätzung &amp; Terminvermittlung</h3>
+                    <p class="topic-desc">Patient:innen erfassen Symptome strukturiert (Fragebogen + optionaler KI-Assistent). Das System stuft die Dringlichkeit ein, warnt bei Notfällen sofort („112“) und vermittelt Vor-Ort- oder Videosprechstunden.</p>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Skalierung nach Gruppengröße</div>
+                        <ul>
+                            <li><strong>MVP (1 Pers.):</strong> Geführte Symptomerfassung, regelbasierte Dringlichkeit inkl. Red-Flag-Notfallcheck, Terminbuchung.</li>
+                            <li><strong>Modul A (2 Pers.):</strong> KI-Symptom-Assistent für ärztliche Kurzanamnese mit strikten Guardrails (keine Diagnose, Notfall-Fallback).</li>
+                            <li><strong>Modul B (3 Pers.):</strong> Videosprechstunden-Warteraum, Benachrichtigungen &amp; Übergabe an externe Praxissoftware (PVS).</li>
+                        </ul>
+                    </div>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Design- &amp; Security-Schwerpunkte</div>
+                        <ul>
+                            <li><strong>Systemdesign:</strong> Deterministischer, latenzarmer Notfall-Check getrennt von asynchroner KI-Zusammenfassung + Fallback.</li>
+                            <li><strong>Threat Modeling:</strong> Art. 9 DSGVO (Gesundheitsdaten), Prompt Injection gegen Notfall-Warnung, Praxis-Zugriffsrechte.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Thema 3 -->
+                <article class="topic-card">
+                    <div class="topic-meta">
+                        <span class="topic-number">Thema 3</span>
+                        <span class="topic-domain">Smart Logistics &amp; Nachhaltigkeit</span>
+                    </div>
+                    <h3>FoodBridge – B2B-Plattform zur Rettung von Lebensmittelüberschüssen</h3>
+                    <p class="topic-desc">Supermärkte, Bäckereien und Großküchen bieten einwandfreie Überschüsse mit kurzem MHD an. FoodBridge vernetzt Spender, soziale Einrichtungen und Kuriere in Echtzeit inkl. Abholfenstern und Kühlkettendokumentation.</p>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Skalierung nach Gruppengröße</div>
+                        <ul>
+                            <li><strong>MVP (1 Pers.):</strong> Erfassung von Chargen (Menge, MHD, Kühlpflicht, Zeitfenster), Matching/Reservierung &amp; Übergabe-Bestätigung.</li>
+                            <li><strong>Modul A (2 Pers.):</strong> Kurier-Koordination, Temperatur-Checkpoints &amp; automatische Eskalation bei Kühlkettenbruch.</li>
+                            <li><strong>Modul B (3 Pers.):</strong> Steuerfähige Spendenquittungen, CO₂-/Warenwert-Bilanz &amp; KI-Überschuss-Prognose.</li>
+                        </ul>
+                    </div>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Design- &amp; Security-Schwerpunkte</div>
+                        <ul>
+                            <li><strong>Systemdesign:</strong> Lastspitzen vor Ladenschluss, Schutz gegen Doppelreservierung (Locking/Idempotenz), Event-Queue.</li>
+                            <li><strong>Threat Modeling:</strong> Manipulierte MHD-/Kühlkettendaten, Horten durch Fake-Accounts, Fälschung von Spendenbelegen.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Thema 4 -->
+                <article class="topic-card">
+                    <div class="topic-meta">
+                        <span class="topic-number">Thema 4</span>
+                        <span class="topic-domain">EdTech &amp; Hochschulbetrieb</span>
+                    </div>
+                    <h3>SafeCampus – Prüfungs-, Raum- &amp; Laborverwaltung mit KI-Assistenz</h3>
+                    <p class="topic-desc">Zentrale Hochschulplattform für hochlastfähige Prüfungsanmeldungen, Laborplatzvergabe mit Sicherheitsunterweisungs-Prüfung, Raumplanung und einen regelkonformen KI-Assistenten für Prüfungsordnungsfragen.</p>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Skalierung nach Gruppengröße</div>
+                        <ul>
+                            <li><strong>MVP (1 Pers.):</strong> Modul-, Prüfungs- &amp; Kapazitätsverwaltung sowie verbindliche An-/Abmeldung (Fristen &amp; Vorbedingungen).</li>
+                            <li><strong>Modul A (2 Pers.):</strong> Laborbuchung nur mit gültigem Sicherheitszertifikat, Wartelisten-Nachrückverfahren &amp; Raumkonflikte.</li>
+                            <li><strong>Modul B (3 Pers.):</strong> Vier-Augen-Notenverbuchung (revisionssicher) &amp; RAG-/KI-Prüfungsordnungs-Assistent mit Quellenangabe.</li>
+                        </ul>
+                    </div>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Design- &amp; Security-Schwerpunkte</div>
+                        <ul>
+                            <li><strong>Systemdesign:</strong> Extremer „Anmeldesturm“ (Load Balancer, Redis-Cache, Queue/Waiting-Room, <code>Idempotency-Key</code>).</li>
+                            <li><strong>Threat Modeling:</strong> Notenmanipulation, Umgehung der Sicherheitsunterweisung, Bot-DoS, signierte Abmelde-Quittungen.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Thema 5 -->
+                <article class="topic-card">
+                    <div class="topic-meta">
+                        <span class="topic-number">Thema 5</span>
+                        <span class="topic-domain">InsurTech &amp; FinTech</span>
+                    </div>
+                    <h3>ClaimFlow – Automatisierte Schadensmeldung &amp; -regulierung</h3>
+                    <p class="topic-desc">Versicherte melden Sachschäden digital inkl. Foto- und Beleg-Upload. ClaimFlow prüft Deckungsumfang und Plausibilität (u. a. per KI-Belegprüfung), reguliert eindeutige Kleinschäden automatisch und eskaliert komplexe Fälle.</p>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Skalierung nach Gruppengröße</div>
+                        <ul>
+                            <li><strong>MVP (1 Pers.):</strong> Policen- &amp; Schadensfall-Verwaltung (Zustandsautomat), Deckungsprüfung (Selbstbeteiligung) &amp; Auszahlungsberechnung.</li>
+                            <li><strong>Modul A (2 Pers.):</strong> Asynchrone KI-Beleg-/Bildprüfung mit Konfidenzschwelle, manuellem Fallback &amp; Betrugs-Heuristiken.</li>
+                            <li><strong>Modul B (3 Pers.):</strong> Externes Gutachter-Portal, Vier-Augen-Prinzip ab Schwellenwert, idempotente Auszahlung &amp; Audit-Trail.</li>
+                        </ul>
+                    </div>
+                    <div class="topic-block">
+                        <div class="topic-block-title">Design- &amp; Security-Schwerpunkte</div>
+                        <ul>
+                            <li><strong>Systemdesign:</strong> Object Storage (Pre-Signed URLs), asynchrone KI-Queue mit Retry/DLQ, strikte Zahlungs-Idempotenz.</li>
+                            <li><strong>Threat Modeling:</strong> Gefälschte Belege/KI-Fotos, Malware-Uploads, Indirect Prompt Injection in PDFs, Insider-Betrug.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. DESIGN-TEMPLATE (VOLLTEXT IN HTML) -->
+        <section id="template" class="template-section">
+            <div class="section-header">
+                <div class="section-kicker">Teil 4</div>
+                <h2>Design-Template &amp; Ausarbeitungsleitfaden</h2>
+                <p>Das vollständige Design-Template direkt lesbar im Überblick – als konkrete Gliederungsvorlage für Ihre Ausarbeitung.</p>
+            </div>
+
+            <!-- 0. Vorspann -->
+            <div class="card">
+                <h3>0. Vorspann <span style="font-weight:400; color:var(--text-light); font-size:0.95rem;">(zählt nicht zum Seitenumfang)</span></h3>
+                <ul>
+                    <li><strong>Deckblatt:</strong> Titel des Systems, gewähltes Thema, Namen &amp; Matrikelnummern, ECTS-Zuordnung je Person (5 oder 6 ECTS), Vorlesung, Semester, Abgabedatum.</li>
+                    <li><strong>Inhaltsverzeichnis</strong> (sowie ggf. Literaturverzeichnis im Anhang).</li>
+                    <li><strong>Autorschafts- und Beitragsverzeichnis</strong> (bei 2–3 Personen Pflicht):</li>
+                </ul>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kapitel / Abschnitt</th>
+                                <th>Hauptverantwortlich</th>
+                                <th>Mitwirkung / Review</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1.1 – 1.4 Analyse (Kern)</td>
+                                <td>Person A</td>
+                                <td>Person B</td>
+                            </tr>
+                            <tr>
+                                <td>1.5 – 1.7 Mockups, BDD, OOA→OOD</td>
+                                <td>Person B</td>
+                                <td>Person A</td>
+                            </tr>
+                            <tr>
+                                <td>…</td>
+                                <td>…</td>
+                                <td>…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Kategorie 1 -->
+            <div class="card">
+                <h3>Kategorie 1: Analyse (OOA &amp; Übergang zum Design)</h3>
+                <div class="template-meta">Vorlesungsbezug: Modul 2</div>
+
+                <h4>1.1 Management Summary, Projektkontext &amp; Scope-Abgrenzung</h4>
+                <ul>
+                    <li><strong>Management Summary (ca. 0,5–1 Seite, zählt regulär zum Seitenumfang):</strong> Kompakte Zusammenfassung der Problemstellung, der gewählten Architektur, der zentralen Sicherheitsmaßnahmen und (bei 6 ECTS) des implementierten Vertikalschnitts.</li>
+                    <li>Kurze Beschreibung der fachlichen Problemstellung (Lastenheft-Perspektive) und der konkreten Systemlösung (Pflichtenheft-Perspektive).</li>
+                    <li>Explizite <strong>In-Scope / Out-of-Scope-Tabelle</strong> (passend zur Gruppengröße: MVP vs. Erweiterungsmodule).</li>
+                </ul>
+
+                <h4>1.2 Akteure, Rollen &amp; Berechtigungsüberblick</h4>
+                <ul>
+                    <li>Tabellarische Übersicht aller menschlichen Akteure und externen Nachbarsysteme (Primär- vs. Sekundärakteure) inkl. Zielen und groben Berechtigungen.</li>
+                </ul>
+
+                <h4>1.3 Funktionale Anforderungen &amp; UML Use-Case-Diagramm</h4>
+                <ul>
+                    <li><strong>UML Use-Case-Diagramm</strong> mit Systemgrenze, Akteuren sowie sinnvollem Einsatz von <code>&lt;&lt;include&gt;&gt;</code> und <code>&lt;&lt;extend&gt;&gt;</code>.</li>
+                    <li>Nummerierte Liste der funktionalen Anforderungen (<code>FA-01</code>, <code>FA-02</code>, …) zur späteren Referenzierung (Traceability).</li>
+                </ul>
+
+                <h4>1.4 Detaillierte Use-Case-Spezifikation &amp; Ablaufmodellierung</h4>
+                <ul>
+                    <li>Ausarbeitung zentraler Use Cases im <strong>9-Punkte-Szenario-Format nach Cockburn</strong>:</li>
+                </ul>
+                <div class="table-wrap" style="margin-bottom: 14px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 34%;">Feld</th>
+                                <th>Inhalt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>1. Use Case ID &amp; Name</strong></td><td>UC-01: …</td></tr>
+                            <tr><td><strong>2. Kurzbeschreibung</strong></td><td>…</td></tr>
+                            <tr><td><strong>3. Akteure</strong></td><td>Primär: … / Sekundär: …</td></tr>
+                            <tr><td><strong>4. Vorbedingungen</strong></td><td>…</td></tr>
+                            <tr><td><strong>5. Nachbedingungen (Erfolg)</strong></td><td>…</td></tr>
+                            <tr><td><strong>6. Auslöser (Trigger)</strong></td><td>…</td></tr>
+                            <tr><td><strong>7. Hauptablauf (Standardfall)</strong></td><td>1. … 2. … 3. …</td></tr>
+                            <tr><td><strong>8. Alternativ- &amp; Fehlerabläufe</strong></td><td>3a. … 4b. …</td></tr>
+                            <tr><td><strong>9. Besondere Anforderungen / Geschäftsregeln</strong></td><td>Latenz &lt; 500 ms, Idempotenz, …</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul>
+                    <li><strong>UML-Aktivitätsdiagramm</strong> für einen zentralen Geschäftsprozess, das den konkreten Ablauf Schritt für Schritt abbildet:
+                        <ul>
+                            <li>Start- und Endknoten, einzelne Aktivitätsschritte (Aktionen),</li>
+                            <li><strong>Entscheidungsknoten</strong> (Rauten mit <code>[Bedingung]</code>) für reguläre Verzweigungen und <strong>Fehler-/Abbruchpfade</strong> (z. B. Validierungsfehler, Ablehnung, Timeout),</li>
+                            <li>klare Zuordnung der Schritte zu den beteiligten Akteuren bzw. Systembereichen (z. B. durch nebeneinanderliegende Verantwortlichkeits-Spalten für <em>Nutzer:in</em>, <em>System</em> und <em>externes Nachbarsystem</em>),</li>
+                            <li>optional parallele Abläufe (Fork/Join-Balken), falls mehrere Schritte gleichzeitig stattfinden.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h4>1.5 UI-Mockups &amp; Fehlervermeidung (Poka-Yoke)</h4>
+                <ul>
+                    <li>Aussagekräftige <strong>UI-Wireframes / Mockups</strong> der wichtigsten Masken.</li>
+                    <li>Kurze Begründung, wie durch <strong>Poka-Yoke-Prinzipien</strong> (z. B. Validierungen, eindeutige Zustandsanzeigen, Bestätigungsdialoge, deaktivierte Aktionen) Bedienfehler bereits an der Oberfläche verhindert werden.</li>
+                </ul>
+
+                <h4>1.6 User Stories &amp; BDD-Akzeptanzkriterien (Gherkin)</h4>
+                <ul>
+                    <li>Zentrale <strong>User Stories</strong> (<em>„Als [Rolle] möchte ich [Funktion], damit [Nutzen].“</em>).</li>
+                    <li>Konkrete <strong>Gherkin-Szenarien</strong> (<code>Feature</code>, <code>Scenario</code>, <code>Given</code>, <code>When</code>, <code>Then</code>) inkl. Fehler-/Randfällen.</li>
+                </ul>
+
+                <h4>1.7 Systematischer Übergang OOA → OOD</h4>
+                <ul>
+                    <li>Anwendung der <strong>Abbott-Methode</strong> (Substantive → Klassen/Attribute, Verben → Operationen) auf einen Kern-Use-Case.</li>
+                    <li>Klassifikation der gefundenen Domänenkonzepte in <strong>Entity</strong>, <strong>Value Object</strong> und <strong>Domain Service</strong>.</li>
+                    <li>Zuordnung von Verantwortlichkeiten mittels <strong>GRASP Information Expert</strong> in einer <strong>OOA-zu-OOD-Matrix</strong> (welches Analyse-Artefakt mündet in welche Klasse/Methode?).</li>
+                </ul>
+            </div>
+
+            <!-- Kategorie 2 -->
+            <div class="card">
+                <h3>Kategorie 2: Systemdesign</h3>
+                <div class="template-meta">Vorlesungsbezug: Modul 5</div>
+
+                <h4>2.1 Qualitätsziele, SLAs &amp; Lastabschätzung</h4>
+                <ul>
+                    <li>Priorisierte <strong>nicht-funktionale Anforderungen (<code>NFA-01</code>, …)</strong> (z. B. Verfügbarkeit, Latenz, Skalierbarkeit, Konsistenz, Datenschutz).</li>
+                    <li>Konkrete <strong>SLA-Rechnung</strong> (z. B. Ausfallzeitbudget pro Jahr/Monat) und <strong>Lastabschätzung</strong> (Nutzerzahlen, Requests/Sekunde im Normal- und Peak-Betrieb, Datenvolumen).</li>
+                </ul>
+
+                <h4>2.2 C4-Modell (Kontext &amp; Container)</h4>
+                <ul>
+                    <li><strong>C4 Level 1 – Systemkontextdiagramm:</strong> Das eigene System als Blackbox mit Benutzergruppen und externen Nachbarsystemen.</li>
+                    <li><strong>C4 Level 2 – Container-Diagramm:</strong> Zerlegung in deploybare Einheiten (z. B. Client, API-Gateway/Load Balancer, Backend-Services, Datenbank, Cache, Message Queue, Worker, Object Storage, KI-Service) inkl. Protokollen/Technologien.</li>
+                </ul>
+
+                <h4>2.3 Skalierungsarchitektur (Stufe 3/4) &amp; Caching-Strategie</h4>
+                <ul>
+                    <li>Entwurf einer direkt produktionsfähigen, skalierbaren Zielarchitektur auf <strong>Stufe 3 oder 4</strong> (Containerisierung &amp; horizontale Skalierung hinter Load Balancer, Caching mit Redis, Entkopplung über Message Queue und asynchrone Worker – je nach Lastprofil des Themas).</li>
+                    <li>Beschreibung der <strong>Caching-Strategie</strong> (z. B. Cache-Aside, TTL, Cache-Invalidierung bei Schreiboperationen).</li>
+                </ul>
+
+                <h4>2.4 Zentrale Abläufe als Sequenzdiagramme</h4>
+                <ul>
+                    <li>Darstellung der wichtigsten systemübergreifenden Abläufe als <strong>UML-Sequenzdiagramme</strong> (z. B. Lese-/Schreibpfade, Cache-Zugriffe, asynchrone Verarbeitung, Fehler- und Retry-Verhalten).</li>
+                </ul>
+
+                <h4>2.5 REST-API-Spezifikation</h4>
+                <ul>
+                    <li>Übersicht der wichtigsten REST-Endpunkte (Methode, Pfad, Zweck, Authentifizierung, Statuscodes) sowie exemplarische Detail-Spezifikation (JSON Request/Response, Fehlerformat, Einsatz von <code>Idempotency-Key</code> bei schreibenden/kritischen Operationen).</li>
+                </ul>
+
+                <h4>2.6 Datenhaltung &amp; Speicheralternativen</h4>
+                <ul>
+                    <li>Vergleich geeigneter Speichertechnologien (z. B. Relational, NoSQL, Cache, Object Storage) anhand der Zugriffs- und Konsistenzmuster des Systems und begründete Auswahl.</li>
+                </ul>
+
+                <h4>2.7 KI-Baustein / AI-Inference-Service <em>(falls im Thema enthalten)</em></h4>
+                <ul>
+                    <li>Einbindung eines AI-Inference-/Agent-Services inkl. Latenz-/Kostenkontrolle, Timeout, Caching und deterministischem Fallback bei Nichtverfügbarkeit oder niedriger Konfidenz.</li>
+                </ul>
+            </div>
+
+            <!-- Kategorie 3 -->
+            <div class="card">
+                <h3>Kategorie 3: Komponentendesign (OOP &amp; Modul-/Architekturstruktur)</h3>
+                <div class="template-meta">Vorlesungsbezug: Module 1, 3 und 4</div>
+
+                <div class="callout" style="margin-top: 0; margin-bottom: 16px;">
+                    <strong>Gestaltungsfreiheit beim Modulaufbau:</strong> Wie Sie Ihre Anwendung intern in Module, Pakete oder Schichten strukturieren (z. B. fachlicher Schnitt nach Bounded Contexts, Hexagonale Architektur / Ports &amp; Adapters, klassische Schichtenarchitektur oder eine andere begründete Paketstruktur), ist <strong>Ihnen freigestellt</strong>. Entscheidend sind ein sauberes objektorientiertes Design (OOP), hohe Kohäsion, lose Kopplung, keine zirkulären Abhängigkeiten und eine nachvollziehbare Begründung Ihrer Strukturwahl.
+                </div>
+
+                <h4>3.1 Modul- &amp; Architekturstruktur</h4>
+                <ul>
+                    <li>Zerlegung der Anwendung in kohärente fachliche/technische Module.</li>
+                    <li>Paket- bzw. Komponentendiagramm mit Abhängigkeitsrichtungen (hohe Kohäsion, lose Kopplung, keine zirkulären Abhängigkeiten).</li>
+                    <li>Kurze Begründung des gewählten Architekturstils (z. B. Trennung von Domänenlogik und Infrastruktur über Interfaces, Ports &amp; Adapters, Dependency Injection oder Schichtung).</li>
+                </ul>
+
+                <h4>3.2 Objektorientiertes Design (OOP) &amp; UML-Klassendiagramm</h4>
+                <ul>
+                    <li><strong>Objektorientierte Modellierung:</strong> Klassen, Objekte, Kapselung / Information Hiding, Vererbung vs. <strong>Composition over Inheritance</strong>, Polymorphie über Interfaces/<code>Protocol</code>.</li>
+                    <li><strong>UML-Notation:</strong> Assoziation, Aggregation, Komposition, Vererbung/Realisierung, Multiplizitäten, Attributtypen und Sichtbarkeiten.</li>
+                    <li><strong>Entwurfsprinzipien:</strong> <strong>SOLID</strong>, <strong>„Fail early, fail fast“</strong> (Guard Clauses, Validierung), unveränderliche Value Objects (z. B. <code>Geldbetrag</code> in Cent) und Domänen-Invarianten.</li>
+                </ul>
+
+                <h4>3.3 Querschneidende Belange (AOP), Entwurfsmuster &amp; Funktionale Anteile</h4>
+                <ul>
+                    <li><strong>AOP / Cross-Cutting Concerns:</strong> Modellierung (z. B. mit <code>&lt;&lt;aspect&gt;&gt;</code>) und Einbindung querschneidender Belange (wie Audit-Logging, Retry, Caching oder Autorisierung) als Decorators/Middleware.</li>
+                    <li><strong>Entwurfsmuster (GoF):</strong> Sinnvoller Einsatz relevanter Muster aus der Vorlesung (z. B. <strong>Strategy</strong>, <strong>Factory</strong>, <strong>Observer / EventBus</strong>).</li>
+                    <li><strong>Funktionale Programmierung:</strong> Identifikation passender Bereiche für <strong>Pure Functions</strong>, <strong>Immutability</strong> oder <strong>Daten-Pipelines</strong> (z. B. Tarif-/Preisberechnung, Reporting, Validierungsketten).</li>
+                </ul>
+
+                <h4>3.4 Architekturentscheidungen (ADRs)</h4>
+                <p style="font-size: 0.94rem; margin-bottom: 8px;">Dokumentation der wichtigsten Entwurfsentscheidungen im kompakten <strong>ADR-Format</strong>:</p>
+                <div class="adr-box">
+                    <strong>ADR-01: [Titel der Entscheidung]</strong>
+                    <ul style="margin: 8px 0 0 0;">
+                        <li><strong>Kontext:</strong> Welche technische oder fachliche Fragestellung liegt vor?</li>
+                        <li><strong>Betrachtete Optionen:</strong> Option A, Option B, Option C</li>
+                        <li><strong>Entscheidung:</strong> Gewählte Option + knappe, objektive Begründung</li>
+                        <li><strong>Konsequenzen (Trade-offs):</strong> Vorteile, Nachteile / Risiken und Gegenmaßnahmen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kategorie 4 -->
+            <div class="card">
+                <h3>Kategorie 4: Threat Model &amp; Security by Design</h3>
+                <div class="template-meta">Vorlesungsbezug: Modul 6</div>
+
+                <h4>4.1 Schutzziele, Assets &amp; Threat Actors</h4>
+                <ul>
+                    <li>Identifikation der wichtigsten <strong>Assets</strong> (z. B. Gesundheits-/Zahlungsdaten, Noten, API-Keys, Zählerstände, Systemverfügbarkeit) und ihrer Schutzziele (Vertraulichkeit, Integrität, Verfügbarkeit, Nachvollziehbarkeit).</li>
+                    <li><strong>Threat Actor Profiling:</strong> Relevante Angreifertypen (z. B. opportunistischer Angreifer, betrügerischer Endnutzer, Insider, automatisierte Bots) inkl. Motivation und Fähigkeiten.</li>
+                </ul>
+
+                <h4>4.2 Datenflussdiagramm (DFD) mit Trust Boundaries</h4>
+                <ul>
+                    <li>Ein zum C4-Container-Diagramm konsistentes <strong>Datenflussdiagramm (DFD)</strong> mit External Entities, Prozessen, Data Stores, nummerierten Datenflüssen (<code>DF-01</code>, <code>DF-02</code>, …) und klar eingezeichneten <strong>Trust Boundaries</strong>.</li>
+                </ul>
+
+                <h4>4.3 Systematische STRIDE-Analyse im Doppelpack</h4>
+                <ul>
+                    <li>Analyse über alle 6 STRIDE-Kategorien (<strong>S</strong>poofing, <strong>T</strong>ampering, <strong>R</strong>epudiation, <strong>I</strong>nformation Disclosure, <strong>D</strong>enial of Service, <strong>E</strong>levation of Privilege) – jeweils im Doppelpack (konkretes Angriffsszenario am eigenen DFD + konkrete Gegenmaßnahme):</li>
+                </ul>
+                <div class="table-wrap" style="margin-bottom: 12px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="center">ID</th>
+                                <th>DFD-Element / Grenze</th>
+                                <th class="center">STRIDE</th>
+                                <th>Konkretes Bedrohungsszenario</th>
+                                <th>Gegenmaßnahme (Security by Design)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="center">T-01</td>
+                                <td>DF-03 (API-Gateway)</td>
+                                <td class="center"><strong>S</strong></td>
+                                <td>…</td>
+                                <td>OIDC/JWT mit Signaturprüfung, kurze TTL, …</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>4.4 Risikobewertung &amp; Priorisierung (DREAD)</h4>
+                <ul>
+                    <li>Bewertung der identifizierten Bedrohungen mittels <strong>DREAD</strong> (<strong>D</strong>amage, <strong>R</strong>eproducibility, <strong>E</strong>xploitability, <strong>A</strong>ffected Users, <strong>D</strong>iscoverability) in einer sortierten Risiko-Matrix inkl. Ableitung der wichtigsten Sofortmaßnahmen.</li>
+                </ul>
+
+                <h4>4.5 AI-/LLM-Bedrohungen &amp; Security Guardrails <em>(falls KI-Komponente vorhanden)</em></h4>
+                <ul>
+                    <li>Analyse KI-spezifischer Risiken (z. B. Prompt Injection, Data Leakage, Halluzination, Token-Exhaustion) sowie konkreter <strong>Security Guardrails</strong> (Input-Validierung, Output-Schema-Prüfung, Least Privilege, Fallback). <em>(Ohne KI-Baustein stattdessen API-/Secrets-Härtung.)</em></li>
+                </ul>
+            </div>
+
+            <!-- Kategorie 5 -->
+            <div class="card" style="border-color: var(--accent-border); background: #fffdf9;">
+                <h3>Kategorie 5: Prototypische Implementierung <span class="tag tag-ects6" style="vertical-align: middle; margin-left: 6px;">Pflicht bei 6 ECTS</span></h3>
+                <div class="template-meta" style="color: var(--accent);">Vorlesungsbezug: Module 1–6 (Modern Python)</div>
+
+                <div class="callout accent" style="margin-top: 0; margin-bottom: 16px;">
+                    <strong>Hinweis:</strong> Diese Kategorie ist für Studierende mit <strong>6 ECTS verpflichtend</strong> und für Studierende mit <strong>5 ECTS optional</strong>. Ziel ist ein lauffähiger <strong>Vertikalschnitt</strong> ausgewählter Use Cases, der die Tragfähigkeit Ihres Designs zeigt. <strong>KI-Agents dürfen zur Implementierung eingesetzt werden</strong> – nutzen Sie hierfür <strong>Spec-Driven Development</strong> in Kombination mit den Agents, sodass Ihre Design-Spezifikation direkt als Grundlage für den generierten Code dient.
+                </div>
+
+                <h4>5.1 Abgrenzung des Vertikalschnitts &amp; Design-to-Code-Mapping</h4>
+                <ul>
+                    <li>Angabe der implementierten Use Cases aus Kapitel 1 sowie der umgesetzten Komponenten aus Kapitel 3.</li>
+                    <li><strong>Traceability-Tabelle:</strong> Zuordnung zwischen Klassen, Schnittstellen, Mustern und Sicherheitsmaßnahmen aus dem Design und den konkreten Python-Dateien im Repository.</li>
+                </ul>
+
+                <h4>5.2 Umsetzung &amp; Projektstruktur (Modern Python)</h4>
+                <ul>
+                    <li>Saubere, zur eigenen Modulstruktur aus Kapitel 3 passende Package-Struktur ohne zirkuläre Importe inkl. kurzer Startanleitung (<code>README.md</code>).</li>
+                    <li>Umsetzung der zentralen Design-Konzepte in <strong>Modern Python</strong> (Type Hints, <code>dataclasses</code>, <code>Protocol</code>/Interfaces, OOP-Prinzipien, Entwurfsmuster/AOP und Sicherheitsmaßnahmen aus dem Threat Model).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. WEITERFÜHRENDE UNTERLAGEN -->
+        <section id="unterlagen">
+            <div class="card">
+                <h3>Markdown-Dateien zum Download / Weiterverarbeiten</h3>
+                <p style="color: var(--text-light); font-size: 0.94rem;">Alle Inhalte stehen zusätzlich auch als reine Markdown-Dateien zur Verfügung:</p>
+                <div class="docs-links">
+                    <a href="DESIGN_TEMPLATE.md" class="btn btn-primary" target="_blank">Design-Template (MD)</a>
+                    <a href="THEMENKATALOG.md" class="btn btn-secondary" target="_blank">Themenkatalog (MD)</a>
+                    <a href="README.md" class="btn btn-secondary" target="_blank">Kurzübersicht (README)</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Abschlussarbeit für <em>Objektorientierte Analyse und Design</em> · <a href="../index.html">Zum Vorlesungsportal</a> · <a href="../uebungen.html">Zu den Übungen</a></p>
+        </footer>
+    </div>
+</body>
+</html>

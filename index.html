@@ -125,6 +125,60 @@
             background: #e2e8f0;
             color: var(--secondary);
         }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            padding: 28px 30px;
+            margin-bottom: 45px;
+            box-shadow: 0 6px 18px rgba(39, 174, 96, 0.08);
+        }
+        .project-card .card-number {
+            color: var(--accent);
+        }
+        .project-card h2 {
+            font-size: 1.55rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        .project-card p {
+            font-size: 0.98rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+        .project-info-list {
+            list-style: none;
+            margin: 0 0 22px 0;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .project-info-list li {
+            position: relative;
+            padding-left: 26px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .project-info-list li:last-child {
+            margin-bottom: 0;
+        }
+        .project-info-list li .step-num {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .project-info-list a {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .project-info-list a:hover {
+            text-decoration: underline;
+        }
         footer {
             text-align: center;
             color: var(--text-light);
@@ -221,6 +275,21 @@
                 </div>
             </div>
         </div>
+
+        <!-- Abschlussarbeit -->
+        <section class="project-card" aria-label="Abschlussarbeit">
+            <div class="card-number">Prüfungsleistung · Abschlussarbeit</div>
+            <h2>Abschlussarbeit – Softwaredesign</h2>
+            <p>Alle Regeln, Richtwerte, wählbaren Themen sowie das vollständige Design-Template finden Sie auf der Übersichtsseite zur Abschlussarbeit.</p>
+            <ol class="project-info-list">
+                <li><span class="step-num">1.</span> <strong>Gruppenauswahl &amp; Themenauswahl bis 21.12.2026</strong> per E-Mail an Sebastian Gutsche (<a href="mailto:sebastian.gutsche@th-owl.de">sebastian.gutsche@th-owl.de</a>) oder per Auswahl im ILIAS (falls vorhanden).</li>
+                <li><span class="step-num">2.</span> <strong>Abgabe bis 15.02.</strong> per E-Mail an <a href="mailto:sebastian.gutsche@th-owl.de">sebastian.gutsche@th-owl.de</a>.</li>
+                <li><span class="step-num">3.</span> <strong>Übrige Vorlesungen werden zu Fragestunden.</strong> Anmeldung unter <a href="https://docs.google.com/document/d/1Xz3wU71R4uIeSlHGwdiiMJJ2qXt-FBDpmcr173A8gqw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Anmeldedokument (Google Docs) ↗</a></li>
+            </ol>
+            <div class="card-links">
+                <a href="abschlussarbeit/index.html" class="btn btn-primary">Zur Abschlussarbeit (Regeln, Themen &amp; Template) ↗</a>
+            </div>
+        </section>
 
         <footer>
             <p>Vorlesungsmaterialien für <em>Objektorientierte Analyse und Design</em>.</p>
