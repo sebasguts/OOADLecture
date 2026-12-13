@@ -4,8 +4,6 @@
 
 In der Abschlussarbeit entwerfen Sie ein vollständiges, in sich konsistentes **Softwaredesign** für ein realitätsnahes Softwaresystem. Dabei wenden Sie die Methoden, Notationen und Architekturprinzipien aus allen sechs Modulen der Vorlesung durchgängig an – von der Anforderungsanalyse über System- und Komponentendesign bis hin zum Threat Modeling und (bei 6 ECTS) einer prototypischen Implementierung.
 
-> **Wichtigstes Qualitätsmerkmal ist der rote Faden (Traceability):** Anforderungen aus der Analyse müssen im Systemdesign und im Komponentendesign wiederzufinden sein, und genau diese Komponenten, Datenflüsse und Schnittstellen bilden die Grundlage für das Threat Model (und ggf. die Implementierung).
-
 ---
 
 ## 2. Gruppengröße, Umfang & Abgabeformat
@@ -20,9 +18,9 @@ In der Abschlussarbeit entwerfen Sie ein vollständiges, in sich konsistentes **
 
 ## 3. Differenzierung: 5 ECTS vs. 6 ECTS
 
-Die Abschlussarbeit gliedert sich in **fünf inhaltliche Kategorien**. Studierende mit **6 ECTS** bearbeiten **eine Kategorie mehr** als Studierende mit **5 ECTS**:
+Die Abschlussarbeit gliedert sich in **fünf inhaltliche Kapitel**. Studierende mit **6 ECTS** bearbeiten **ein Kapitel mehr** als Studierende mit **5 ECTS**:
 
-| Kategorie | Inhalt / Vorlesungsbezug | 5 ECTS | 6 ECTS |
+| Kapitel | Inhalt / Vorlesungsbezug | 5 ECTS | 6 ECTS |
 | :--- | :--- | :---: | :---: |
 | **1. Analyse (OOA & Übergang OOD)** | Modul 2 (Management Summary, Anforderungen, Use Cases, Szenarien, Aktivitätsdiagramm, Mockups, BDD, Abbott/GRASP) | **Pflicht** | **Pflicht** |
 | **2. Systemdesign** | Modul 5 (Qualitätsziele/SLAs, C4, Skalierung/Caching, Sequenzdiagramme, REST-API, Speicherwahl, ggf. KI-Baustein) | **Pflicht** | **Pflicht** |

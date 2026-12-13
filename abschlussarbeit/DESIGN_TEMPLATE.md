@@ -1,10 +1,10 @@
 # Design-Template & Ausarbeitungsleitfaden
 
-## Empfohlene Anteile der Kategorien (Richtwerte)
+## Empfohlene Anteile der Kapitel (Richtwerte)
 
 Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anhang).
 
-| Kapitel / Kategorie | Anteil (5 ECTS) | Anteil (6 ECTS) |
+| Kapitel | Anteil (5 ECTS) | Anteil (6 ECTS) |
 | :--- | :---: | :---: |
 | **1. Analyse (inkl. Management Summary, OOA & Übergang OOD)** | ~25–30 % | ~20–25 % |
 | **2. Systemdesign** | ~25 % | ~20 % |
@@ -31,7 +31,7 @@ Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anh
 
 ---
 
-## Kategorie 1: Analyse (OOA & Übergang zum Design)
+## Kapitel 1: Analyse (OOA & Übergang zum Design)
 *Vorlesungsbezug: Modul 2*
 
 ### 1.1 Management Summary, Projektkontext & Scope-Abgrenzung
@@ -84,7 +84,7 @@ Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anh
 
 ---
 
-## Kategorie 2: Systemdesign
+## Kapitel 2: Systemdesign
 *Vorlesungsbezug: Modul 5*
 
 ### 2.1 Qualitätsziele, SLAs & Lastabschätzung
@@ -113,7 +113,7 @@ Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anh
 
 ---
 
-## Kategorie 3: Komponentendesign (OOP & Modul-/Architekturstruktur)
+## Kapitel 3: Komponentendesign (OOP & Modul-/Architekturstruktur)
 *Vorlesungsbezug: Module 1, 3 und 4*
 
 > **Gestaltungsfreiheit beim Modulaufbau:** Wie Sie Ihre Anwendung intern in Module, Pakete oder Schichten strukturieren (z. B. fachlicher Schnitt nach Bounded Contexts, Hexagonale Architektur / Ports & Adapters, klassische Schichtenarchitektur oder eine andere begründete Paketstruktur), ist **Ihnen freigestellt**. Entscheidend sind ein sauberes objektorientiertes Design (OOP), hohe Kohäsion, lose Kopplung, keine zirkulären Abhängigkeiten und eine nachvollziehbare Begründung Ihrer Strukturwahl.
@@ -147,7 +147,7 @@ Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anh
 
 ---
 
-## Kategorie 4: Threat Model & Security by Design
+## Kapitel 4: Threat Model & Security by Design
 *Vorlesungsbezug: Modul 6*
 
 ### 4.1 Schutzziele, Assets & Threat Actors
@@ -174,10 +174,10 @@ Basis: **ca. 15 Seiten pro Person** (exkl. Deckblatt, Verzeichnisse und Code-Anh
 
 ---
 
-## Kategorie 5: Prototypische Implementierung *(Pflicht bei 6 ECTS)*
+## Kapitel 5: Prototypische Implementierung *(Pflicht bei 6 ECTS)*
 *Vorlesungsbezug: Module 1–6 (Modern Python)*
 
-> **Hinweis:** Diese Kategorie ist für Studierende mit **6 ECTS verpflichtend** und für Studierende mit **5 ECTS optional**. Ziel ist ein lauffähiger **Vertikalschnitt** ausgewählter Use Cases, der die Tragfähigkeit Ihres Designs zeigt. **KI-Agents dürfen zur Implementierung eingesetzt werden** – nutzen Sie hierfür **Spec-Driven Development** in Kombination mit den Agents, sodass Ihre Design-Spezifikation direkt als Grundlage für den generierten Code dient.
+> **Hinweis:** Dieses Kapitel ist für Studierende mit **6 ECTS verpflichtend** und für Studierende mit **5 ECTS optional**. Ziel ist ein lauffähiger **Vertikalschnitt** ausgewählter Use Cases, der die Tragfähigkeit Ihres Designs zeigt. **KI-Agents dürfen zur Implementierung eingesetzt werden** – nutzen Sie hierfür **Spec-Driven Development** in Kombination mit den Agents, sodass Ihre Design-Spezifikation direkt als Grundlage für den generierten Code dient.
 
 ### 5.1 Abgrenzung des Vertikalschnitts & Design-to-Code-Mapping
 - Angabe der implementierten Use Cases aus Kapitel 1 sowie der umgesetzten Komponenten aus Kapitel 3.
